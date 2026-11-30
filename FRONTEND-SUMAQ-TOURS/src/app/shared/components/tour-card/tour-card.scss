@@ -1,236 +1,421 @@
-.tour-card {
-    height: 100%;
 
-    overflow: hidden;
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap');
 
-    border:
-        1px solid #e9e2d7;
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
 
-    border-radius: 14px;
-
-    background: white;
-
-    box-shadow:
-        0 8px 24px rgba(34, 48, 43, 0.06);
-
-    transition:
-        transform 220ms ease,
-        box-shadow 220ms ease;
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
+// ==========================================
+// TARJETA PRINCIPAL - GLASSMORPHISM
+// ==========================================
+
+.tour-card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 19px !important;
+
+  background: rgba(255, 255, 255, 0.30) !important;
+
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+  box-shadow:
+    0 12px 35px rgba(31, 45, 55, 0.09),
+    0 4px 16px rgba(95, 79, 135, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
 
 .tour-card:hover {
-    transform:
-        translateY(-4px);
+  transform: translateY(-5px);
 
-    box-shadow:
-        0 16px 34px rgba(34, 48, 43, 0.12);
+  border-color: rgba(255, 255, 255, 0.98) !important;
+
+  box-shadow:
+    0 18px 42px rgba(31, 45, 55, 0.14),
+    0 5px 18px rgba(95, 79, 135, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
+// ==========================================
+// CONTENEDOR DE IMAGEN
+// ==========================================
 
 .image-wrapper {
-    position: relative;
-
-    height: 220px;
-
-    overflow: hidden;
-
-    background:
-        #dce5df;
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #dce5df;
 }
-
 
 .tour-image {
-    width: 100%;
-    height: 100%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 
-    object-fit: cover;
-
-    transition:
-        transform 600ms ease;
+  transition:
+    transform 750ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-
 
 .tour-card:hover .tour-image {
-    transform:
-        scale(1.05);
+  transform: scale(1.055);
 }
 
+// ==========================================
+// IMAGEN DE RESPALDO
+// ==========================================
 
 .image-placeholder {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    display: grid;
+  display: grid;
+  place-items: center;
 
-    place-items: center;
+  background: linear-gradient(
+    135deg,
+    #d6e5df,
+    #a9c5bb
+  );
 
-    color: #668178;
-
-    font-size: 0.7rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.13em;
+  color: #42685d;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
+// ==========================================
+// ETIQUETA DE ACTIVIDAD - GLASS
+// ==========================================
 
 .activity {
-    position: absolute;
+  position: absolute;
+  top: 15px;
+  left: 15px;
 
-    top: 14px;
-    left: 14px;
+  padding: 7px 14px;
 
-    padding:
-        6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 30px;
 
-    border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
 
-    background:
-        rgba(251, 247, 237, 0.92);
+  color: #075e50;
 
-    color: #0b5f52;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
 
-    font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 
-    font-weight: 800;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
 
-    text-transform: uppercase;
+  box-shadow:
+    0 4px 12px rgba(20, 40, 35, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
+// ==========================================
+// CONTENIDO - CRISTAL TRANSLÚCIDO
+// ==========================================
 
 mat-card-content {
-    padding:
-        20px;
+  position: relative;
+
+  padding: 20px 22px !important;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38),
+    rgba(239, 237, 255, 0.25)
+  );
+
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.70);
 }
 
+// ==========================================
+// DESTINO
+// ==========================================
 
 .destination {
-    display: block;
+  display: block;
+  margin-bottom: 7px;
 
-    margin-bottom: 7px;
+  color: #08705e;
 
-    color: #0b5f52;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.90rem;
+  font-weight: 700;
 
-    font-size: 0.7rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.1em;
-
-    text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
+// ==========================================
+// NOMBRE DEL TOUR
+// ==========================================
 
 h2 {
-    margin:
-        0 0 10px;
+  margin: 0 0 10px;
 
-    color: #172521;
+  color: #172c24;
 
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
 
-    font-size: 1.45rem;
-
-    line-height: 1.1;
+  line-height: 1.08;
 }
 
+// ==========================================
+// DESCRIPCIÓN
+// ==========================================
 
 .description {
-    min-height: 48px;
+  min-height: 48px;
+  margin: 0;
 
-    margin: 0;
+  color: #64736d;
 
-    color: #68736f;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
 
-    font-size: 0.88rem;
+  line-height: 1.45;
 
-    line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 
-    display: -webkit-box;
-
-    -webkit-line-clamp: 2;
-
-    -webkit-box-orient: vertical;
-
-    overflow: hidden;
+  overflow: hidden;
 }
 
+// ==========================================
+// INFORMACIÓN DEL TOUR
+// ==========================================
 
 .tour-info {
-    margin-top: 18px;
+  margin-top: 19px;
 
-    display: flex;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    justify-content: space-between;
+  gap: 16px;
 
-    gap: 16px;
+  color: #61746b;
 
-    color: #67736e;
-
-    font-size: 0.76rem;
-
-    font-weight: 600;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
+.tour-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+// ==========================================
+// PRECIO
+// ==========================================
 
 .price {
-    margin-top: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
 
-    padding-top: 16px;
+  border-top: 1px solid rgba(125, 145, 133, 0.20);
 
-    border-top:
-        1px solid #eee8df;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 
-    display: flex;
-
-    align-items: flex-end;
-
-    justify-content: space-between;
-
-    gap: 16px;
+  gap: 16px;
 }
 
-
-.price>div {
-    display: grid;
-
-    gap: 2px;
+.price > div {
+  display: grid;
+  gap: 2px;
 }
-
 
 .price span {
-    color: #7b8580;
+  color: #7b8982;
 
-    font-size: 0.67rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
 
-    font-weight: 700;
-
-    text-transform: uppercase;
+  text-transform: uppercase;
 }
-
 
 .price strong {
-    color: #0b5f52;
+  color: #08705e;
 
-    font-size: 1.45rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+
+  line-height: 1;
 }
 
+// ==========================================
+// BOTÓN VER DETALLE
+// ==========================================
 
 .price a {
-    border-radius:
-        8px !important;
+  min-height: 43px;
+  padding: 0 23px;
 
-    background:
-        #0b5f52 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    color:
-        white !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 9px !important;
 
-    font-size: 0.75rem;
+  background: rgba(7, 105, 88, 0.94) !important;
+  color: #ffffff !important;
 
-    font-weight: 800;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 13px rgba(7, 105, 88, 0.16) !important;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.price a:hover {
+  transform: translateY(-2px);
+
+  background: #064f43 !important;
+
+  box-shadow:
+    0 8px 18px rgba(7, 105, 88, 0.23) !important;
+}
+
+// ==========================================
+// TABLETS
+// ==========================================
+
+@media (max-width: 900px) {
+  .image-wrapper {
+    height: 205px;
+  }
+
+  mat-card-content {
+    padding: 18px !important;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .price strong {
+    font-size: 1.7rem;
+  }
+}
+
+// ==========================================
+// MÓVILES
+// ==========================================
+
+@media (max-width: 600px) {
+  .tour-card {
+    border-radius: 15px !important;
+  }
+
+  .image-wrapper {
+    height: 190px;
+  }
+
+  mat-card-content {
+    padding: 16px !important;
+  }
+
+  .activity {
+    top: 11px;
+    left: 11px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+
+  .destination {
+    font-size: 0.82rem;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  .description {
+    min-height: 0;
+    font-size: 0.96rem;
+  }
+
+  .tour-info {
+    margin-top: 14px;
+    font-size: 0.88rem;
+  }
+
+  .price {
+    margin-top: 15px;
+    padding-top: 13px;
+    gap: 10px;
+  }
+
+  .price strong {
+    font-size: 1.6rem;
+  }
+
+  .price a {
+    min-height: 39px;
+    padding: 0 17px;
+    font-size: 0.9rem;
+  }
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-card,
+  .tour-image,
+  .price a {
+    transition: none !important;
+  }
 }

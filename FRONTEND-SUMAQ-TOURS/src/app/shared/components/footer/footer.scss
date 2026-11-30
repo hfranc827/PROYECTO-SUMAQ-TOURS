@@ -1,224 +1,275 @@
+
+/* =========================================
+   FOOTER - SUMAQ TOURS
+========================================= */
+
 .site-footer {
-    padding:
-        64px 30px 24px;
-
-    border-top:
-        1px solid #e6ded1;
-
-    background: #f8f2e6;
-
-    color: #293832;
+  width: 100%;
+  background: #ffffff;
+  color: #263b36;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
+/* CONTENEDOR */
 
 .footer-container {
-    width: min(1320px,
-            100%);
-
-    margin: 0 auto;
+  width: min(1240px, calc(100% - 60px));
+  margin: 0 auto;
 }
 
+/* =========================================
+   CABECERA
+========================================= */
 
-.footer-main {
-    padding-bottom: 48px;
-
-    display: grid;
-
-    grid-template-columns:
-        1.7fr 0.7fr 0.7fr;
-
-    gap: 70px;
+.footer-header {
+  min-height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 25px 0;
+  border-bottom: 1px solid #e9eeeb;
 }
 
+/* LOGO */
 
 .footer-logo {
-    width: fit-content;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    color: inherit;
-
-    text-decoration: none;
+  width: 205px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-
-.logo-mark {
-    width: 44px;
-
-    height: 44px;
-
-    border-radius:
-        12px 12px 16px 8px;
-
-    background:
-        #073f3a;
-
-    color: #f4a62a;
-
-    display: grid;
-
-    place-items: center;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-weight: 800;
+.footer-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left center;
 }
 
+/* MENSAJE DE INVITACIÓN */
 
-.footer-logo>span:last-child {
-    display: grid;
-
-    gap: 2px;
+.footer-cta {
+  text-align: right;
 }
 
-
-.footer-logo strong {
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-size: 1.3rem;
+.footer-cta > span {
+  color: #08745d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
 }
 
-
-.footer-logo em {
-    color: #0b5f52;
-
-    font-style: normal;
+.footer-cta p {
+  margin: 6px 0 10px;
+  color: #173b4a;
+  font-size: 15px;
+  font-weight: 600;
 }
 
-
-.footer-logo small {
-    color: #7a837f;
-
-    font-size: 0.47rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.18em;
+.footer-contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: #08745d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
 }
 
-
-.footer-brand p {
-    max-width: 420px;
-
-    margin:
-        20px 0 0;
-
-    color: #68736f;
-
-    line-height: 1.7;
+.footer-contact-button:hover {
+  background: #065b49;
+  transform: translateY(-2px);
 }
 
+.footer-contact-button span {
+  font-size: 17px;
+}
+
+/* =========================================
+   COLUMNAS
+========================================= */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr 1fr;
+  gap: 45px;
+  padding: 35px 0 42px;
+}
 
 .footer-column {
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: flex-start;
-
-    gap: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
 }
 
-
-.footer-column strong {
-    margin-bottom: 4px;
-
-    color: #0b5f52;
-
-    font-size: 0.76rem;
-
-    letter-spacing: 0.11em;
-
-    text-transform: uppercase;
+.footer-column h3 {
+  margin: 0 0 7px;
+  color: #173b4a;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-
-.footer-column a {
-    color: #53605b;
-
-    text-decoration: none;
-
-    transition:
-        color 180ms ease;
+.footer-column > a {
+  color: #687780;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-
-.footer-column a:hover {
-    color: #0b5f52;
+.footer-column > a:hover {
+  color: #08745d;
 }
 
+/* =========================================
+   REDES SOCIALES
+========================================= */
+
+.footer-social-column p {
+  max-width: 220px;
+  margin: 0;
+  color: #687780;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.footer-socials a {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #f0f4f2;
+  color: #53645d;
+  transition: all 0.25s ease;
+}
+
+.footer-socials svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.footer-socials a:hover {
+  background: #08745d;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   FRANJA INFERIOR AZUL MARINO
+========================================= */
 
 .footer-bottom {
-    padding-top: 22px;
-
-    border-top:
-        1px solid #ded6c9;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 24px;
-
-    color: #7d8581;
-
-    font-size: 0.78rem;
+  background: #17806e;
+  color: #ffffff;
+  padding: 19px 30px;
 }
 
-
-@media (max-width: 800px) {
-
-    .footer-main {
-        grid-template-columns:
-            1fr 1fr;
-
-        gap: 40px;
-    }
-
-
-    .footer-brand {
-        grid-column:
-            1 / -1;
-    }
-
+.footer-bottom-container {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
+.footer-bottom-container > span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+}
 
-@media (max-width: 550px) {
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
 
-    .site-footer {
-        padding:
-            50px 20px 22px;
-    }
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
 
+.footer-bottom-links a:hover {
+  color: #a8d69a;
+}
 
-    .footer-main {
-        grid-template-columns:
-            1fr;
-    }
+/* =========================================
+   TABLETS
+========================================= */
 
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
 
-    .footer-brand {
-        grid-column: auto;
-    }
+  .footer-header {
+    min-height: 105px;
+  }
+}
 
+/* =========================================
+   MÓVILES
+========================================= */
 
-    .footer-bottom {
-        align-items: flex-start;
+@media (max-width: 600px) {
+  .footer-container {
+    width: calc(100% - 40px);
+  }
 
-        flex-direction: column;
-    }
+  .footer-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 0;
+  }
 
+  .footer-cta {
+    text-align: left;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    padding: 30px 0;
+  }
+
+  .footer-bottom {
+    padding: 22px 20px;
+  }
+
+  .footer-bottom-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .footer-bottom-links {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
 }
