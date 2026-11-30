@@ -1,109 +1,186 @@
 
-<header class="site-header">
+<header
+  class="site-header"
+  [class.header-home]="isHome"
+  [class.header-scrolled]="isScrolled"
+  [class.header-inner]="!isHome"
+  [class.menu-open]="menuAbierto"
+>
+  <div class="header-container">
 
-    <div class="header-container">
+    <!-- LOGO DINÁMICO -->
+    <a
+      routerLink="/"
+      class="brand"
+      (click)="cerrarMenu()"
+    >
+      @if (isHome && !isScrolled) {
+        <img
+          src="/images/logo-sumaq-tours.png"
+          alt="Sumaq Tours"
+          class="brand-logo"
+        />
+      } @else {
+        <img
+          src="/images/home/branding/sumaq-logo.png"
+          alt="Sumaq Tours"
+          class="brand-logo"
+        />
+      }
+    </a>
 
-        <!-- LOGO SUMAQ TOURS -->
-        <a routerLink="/" class="brand">
-            <img
-                src="/images/logo-sumaq-tours.png"
-                alt="Sumaq Tours - Turismo peruano"
-                class="brand-logo"
-            />
+    <!-- NAVEGACIÓN Y AUTENTICACIÓN -->
+    <div class="header-menu">
+
+      <!-- NAVEGACIÓN -->
+      <nav class="navigation">
+
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="cerrarMenu()"
+        >
+          Inicio
         </a>
 
-        <!-- NAVEGACIÓN -->
-        <nav class="navigation">
+        <a
+          routerLink="/destinos"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Destinos
+        </a>
 
-            <a routerLink="/" routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }">
-                Inicio
-            </a>
+        <a
+          routerLink="/tours"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Tours
+        </a>
 
-            <a routerLink="/destinos" routerLinkActive="active">
-                Destinos
-            </a>
+        <a
+          routerLink="/paquetes"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Paquetes
+        </a>
 
-            <a routerLink="/tours" routerLinkActive="active">
-                Tours
-            </a>
+        <a
+          routerLink="/promociones"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Promociones
+        </a>
 
-            <a routerLink="/paquetes" routerLinkActive="active">
-                Paquetes
-            </a>
+        <a
+          routerLink="/nosotros"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Nosotros
+        </a>
 
-            <a routerLink="/promociones" routerLinkActive="active">
-                Promociones
-            </a>
+        <a
+          routerLink="/contacto"
+          routerLinkActive="active"
+          (click)="cerrarMenu()"
+        >
+          Contacto
+        </a>
 
-            <a routerLink="/nosotros" routerLinkActive="active">
-                Nosotros
-            </a>
+        @if (isAuthenticated() && getRole() === 'ROLE_CLIENTE') {
+          <a
+            routerLink="/mi-cuenta"
+            routerLinkActive="active"
+            (click)="cerrarMenu()"
+          >
+            Mi cuenta
+          </a>
+        }
 
-            <a routerLink="/contacto" routerLinkActive="active">
-                Contacto
-            </a>
+        @if (isAuthenticated() && getRole() === 'ROLE_ADMIN') {
+          <a
+            routerLink="/admin"
+            routerLinkActive="active"
+            (click)="cerrarMenu()"
+          >
+            Administración
+          </a>
+        }
 
-            @if (
-                isAuthenticated() &&
-                getRole() === 'ROLE_CLIENTE'
-            ) {
-                <a routerLink="/mi-cuenta" routerLinkActive="active">
-                    Mi cuenta
-                </a>
-            }
+        @if (isAuthenticated() && getRole() === 'ROLE_ASESOR') {
+          <a
+            routerLink="/asesor"
+            routerLinkActive="active"
+            (click)="cerrarMenu()"
+          >
+            Asesor
+          </a>
+        }
 
-            @if (
-                isAuthenticated() &&
-                getRole() === 'ROLE_ADMIN'
-            ) {
-                <a routerLink="/admin" routerLinkActive="active">
-                    Administración
-                </a>
-            }
+      </nav>
 
-            @if (
-                isAuthenticated() &&
-                getRole() === 'ROLE_ASESOR'
-            ) {
-                <a routerLink="/asesor" routerLinkActive="active">
-                    Asesor
-                </a>
-            }
+      <!-- AUTENTICACIÓN -->
+      <div class="auth-actions">
 
-        </nav>
+        @if (!isAuthenticated()) {
 
-        <!-- AUTENTICACIÓN -->
-        <div class="auth-actions">
+          <a
+            mat-button
+            routerLink="/login"
+            class="login-button"
+            (click)="cerrarMenu()"
+          >
+            Iniciar sesión
+          </a>
 
-            @if (!isAuthenticated()) {
+          <a
+            mat-flat-button
+            routerLink="/registro"
+            class="register-button"
+            (click)="cerrarMenu()"
+          >
+            Crear cuenta
+          </a>
 
-                <a mat-button routerLink="/login" class="login-button">
-                    Iniciar sesión
-                </a>
+        } @else {
 
-                <a mat-flat-button routerLink="/registro" class="register-button">
-                    Crear cuenta
-                </a>
+          <span class="user-label">
+            {{ getUserLabel() }}
+          </span>
 
-            } @else {
+          <button
+            mat-button
+            type="button"
+            class="logout-button"
+            (click)="logout()"
+          >
+            Cerrar sesión
+          </button>
 
-                <span class="user-email">
-                    {{ getEmail() }}
-                </span>
+        }
 
-                <button
-                    mat-button
-                    type="button"
-                    class="logout-button"
-                    (click)="logout()">
-                    Cerrar sesión
-                </button>
-
-            }
-
-        </div>
+      </div>
 
     </div>
 
+    <!-- BOTÓN HAMBURGUESA -->
+    <button
+      type="button"
+      class="menu-toggle"
+      [class.active]="menuAbierto"
+      [attr.aria-expanded]="menuAbierto"
+      [attr.aria-label]="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
 </header>
