@@ -1,25 +1,37 @@
+
 <mat-card class="promotion-card">
 
+    <!-- CABECERA VISUAL -->
     <div class="discount-section">
 
-        <span class="product-type">
-            {{ promocion().tipoProducto }}
-        </span>
+        <div class="discount-overlay"></div>
 
-        <strong class="discount">
-            {{
-            promocion().porcentajeDescuento
-            | number:'1.0-2'
-            }}%
-        </strong>
+        <div class="discount-content">
 
-        <span class="discount-label">
-            DE DESCUENTO
-        </span>
+            <span class="product-type">
+                {{ promocion().tipoProducto }}
+            </span>
+
+            <div class="discount-information">
+
+                <strong class="discount">
+                    {{
+                        promocion().porcentajeDescuento
+                        | number:'1.0-2'
+                    }}%
+                </strong>
+
+                <span class="discount-label">
+                    DE DESCUENTO
+                </span>
+
+            </div>
+
+        </div>
 
     </div>
 
-
+    <!-- INFORMACIÓN DE LA PROMOCIÓN -->
     <mat-card-content>
 
         <span class="product-name">
@@ -30,26 +42,25 @@
             {{ promocion().titulo }}
         </h2>
 
-
         @if (promocion().descripcion) {
 
-        <p class="description">
-            {{ promocion().descripcion }}
-        </p>
+            <p class="description">
+                {{ promocion().descripcion }}
+            </p>
 
         }
-
 
         <div class="validity">
 
             <span>
+                ◷
                 Válido hasta
             </span>
 
             <strong>
                 {{
-                promocion().fechaFin
-                | date:'dd/MM/yyyy'
+                    promocion().fechaFin
+                    | date:'dd/MM/yyyy'
                 }}
             </strong>
 
@@ -57,14 +68,21 @@
 
     </mat-card-content>
 
-
+    <!-- BOTÓN -->
     <mat-card-actions>
 
-        <a mat-button [routerLink]="[
-        '/promociones',
-        promocion().id
-      ]">
+        <a
+            mat-flat-button
+            class="promotion-button"
+            [routerLink]="[
+                '/promociones',
+                promocion().id
+            ]">
+
+            <span class="button-arrow">→</span>
+
             Ver promoción
+
         </a>
 
     </mat-card-actions>

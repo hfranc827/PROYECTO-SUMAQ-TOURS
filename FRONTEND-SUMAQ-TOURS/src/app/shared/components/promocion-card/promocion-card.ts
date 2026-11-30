@@ -1,3 +1,4 @@
+
 import {
   Component,
   input
@@ -20,6 +21,10 @@ import {
 } from '@angular/material/card';
 
 import {
+  MatIconModule
+} from '@angular/material/icon';
+
+import {
   PromocionResponse
 } from '../../models/promocion.model';
 
@@ -31,7 +36,8 @@ import {
     CommonModule,
     RouterLink,
     MatButtonModule,
-    MatCardModule
+    MatCardModule,
+    MatIconModule
   ],
 
   templateUrl: './promocion-card.html',
