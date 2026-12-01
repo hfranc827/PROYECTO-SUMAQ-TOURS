@@ -1,288 +1,233 @@
+
 <section class="promotion-form-page">
+  <div class="container">
 
-    <div class="container">
+    <!-- NAVEGACIÓN ADMINISTRATIVA -->
+    <nav class="admin-modules">
+      <a mat-button routerLink="/admin">Dashboard</a>
+      <a mat-button routerLink="/admin/destinos">Destinos</a>
+      <a mat-button routerLink="/admin/tours">Tours</a>
+      <a mat-button routerLink="/admin/paquetes">Paquetes</a>
+      <a mat-button routerLink="/admin/disponibilidades">Disponibilidades</a>
+      <a mat-flat-button routerLink="/admin/promociones" class="active">Promociones</a>
+      <a mat-button routerLink="/admin/itinerarios">Itinerarios</a>
+    </nav>
 
-        <header class="heading">
+    <!-- ENCABEZADO -->
+    <header class="heading">
+      <div class="heading-content">
+        <span class="eyebrow">ADMINISTRACIÓN / MARKETING</span>
 
-            <span class="eyebrow">
-                ADMINISTRACIÓN
-            </span>
+        @if (editingId() === null) {
+          <h1>Nueva promoción</h1>
+          <p>Crea un descuento especial para un tour o paquete turístico.</p>
+        } @else {
+          <h1>Editar promoción</h1>
+          <p>Actualiza el descuento, la vigencia y el producto asociado.</p>
+        }
+      </div>
 
+      <a
+        mat-button
+        routerLink="/admin/promociones"
+        class="back-button">
+        Volver a promociones
+      </a>
+    </header>
 
-            @if (
-            editingId() === null
-            ) {
+    <!-- CARGA -->
+    @if (loading()) {
+      <div class="state">
+        <mat-spinner diameter="44"></mat-spinner>
+        <p>Cargando información...</p>
+      </div>
+    } @else {
 
-            <h1>
-                Nueva promoción
-            </h1>
+      <!-- FORMULARIO -->
+      <form [formGroup]="form" (ngSubmit)="guardar()">
 
-            <p>
-                Crea un descuento para
-                un tour o paquete.
-            </p>
+        <div class="form-heading">
+          <div>
+            <span class="form-eyebrow">INFORMACIÓN GENERAL</span>
 
-            } @else {
+            <h2>
+              {{ editingId() === null ? 'Datos de la promoción' : 'Actualizar promoción' }}
+            </h2>
 
-            <h1>
-                Editar promoción
-            </h1>
+            <p>Completa los datos del descuento y su periodo de vigencia.</p>
+          </div>
 
-            <p>
-                Actualiza el descuento,
-                vigencia y producto asociado.
-            </p>
+          <span class="required-note">* Campos obligatorios</span>
+        </div>
 
+        <div class="form-grid">
+
+          <!-- TÍTULO -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Título de la promoción</mat-label>
+            <input matInput formControlName="titulo">
+
+            @if (form.controls.titulo.hasError('required')) {
+              <mat-error>El título es obligatorio.</mat-error>
             }
+          </mat-form-field>
 
-        </header>
+          <!-- DESCRIPCIÓN -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Descripción</mat-label>
+            <textarea
+              matInput
+              rows="4"
+              formControlName="descripcion">
+            </textarea>
+            <mat-hint>Describe brevemente el beneficio de esta promoción.</mat-hint>
+          </mat-form-field>
 
+          <!-- DESCUENTO -->
+          <mat-form-field appearance="outline">
+            <mat-label>Porcentaje de descuento</mat-label>
+            <input
+              matInput
+              type="number"
+              min="0.01"
+              max="100"
+              step="0.01"
+              formControlName="porcentajeDescuento">
+            <span matTextSuffix>%</span>
+            <mat-hint>Ingresa un valor entre 0 y 100.</mat-hint>
+          </mat-form-field>
 
-        @if (loading()) {
+          <!-- TIPO DE PRODUCTO -->
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de producto</mat-label>
+            <mat-select
+              formControlName="tipoProducto"
+              (selectionChange)="cambiarTipoProducto()">
 
-        <div class="state">
+              <mat-option value="TOUR">Tour</mat-option>
+              <mat-option value="PAQUETE">Paquete</mat-option>
 
-            <mat-spinner diameter="44"></mat-spinner>
+            </mat-select>
+          </mat-form-field>
 
-            <p>
-                Cargando información...
-            </p>
+          <!-- PRODUCTO ASOCIADO -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>
+              {{
+                form.controls.tipoProducto.value === 'TOUR'
+                  ? 'Seleccionar tour'
+                  : 'Seleccionar paquete'
+              }}
+            </mat-label>
+
+            <mat-select formControlName="productoId">
+
+              @if (form.controls.tipoProducto.value === 'TOUR') {
+                @for (tour of toursActivos(); track tour.id) {
+                  <mat-option [value]="tour.id">
+                    {{ tour.nombre }} — {{ tour.destinoNombre }}
+                  </mat-option>
+                }
+              } @else {
+                @for (paquete of paquetesActivos(); track paquete.id) {
+                  <mat-option [value]="paquete.id">
+                    {{ paquete.nombre }}
+                  </mat-option>
+                }
+              }
+
+            </mat-select>
+
+            <mat-hint>Selecciona el producto al que se aplicará el descuento.</mat-hint>
+
+            @if (form.controls.productoId.hasError('min')) {
+              <mat-error>Selecciona un producto.</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- FECHAS -->
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de inicio</mat-label>
+            <input
+              matInput
+              type="date"
+              formControlName="fechaInicio">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de fin</mat-label>
+            <input
+              matInput
+              type="date"
+              formControlName="fechaFin">
+          </mat-form-field>
+
+          <!-- ESTADO -->
+          @if (editingId() !== null) {
+            <div class="status-field full">
+              <div class="status-information">
+                <strong>Estado de la promoción</strong>
+                <p>Controla si la promoción se encuentra disponible.</p>
+              </div>
+
+              <mat-slide-toggle formControlName="activo">
+                Promoción activa
+              </mat-slide-toggle>
+            </div>
+          }
+
+          <!-- INFORMACIÓN -->
+          <div class="information full">
+            <div class="information-icon">i</div>
+
+            <div class="information-content">
+              <strong>Asociación de producto</strong>
+              <p>
+                Una promoción puede pertenecer a un tour o a un paquete,
+                pero no a ambos simultáneamente. Selecciona el tipo de producto
+                y luego el elemento correspondiente.
+              </p>
+            </div>
+          </div>
+
+          <!-- ERROR -->
+          @if (errorMessage()) {
+            <div class="error-message full">
+              <span class="error-icon">!</span>
+              <p>{{ errorMessage() }}</p>
+            </div>
+          }
 
         </div>
 
-        } @else {
+        <!-- ACCIONES -->
+        <div class="form-actions">
+          <a
+            mat-button
+            routerLink="/admin/promociones"
+            class="cancel-button">
+            Cancelar
+          </a>
 
-        <form [formGroup]="form" (ngSubmit)="guardar()">
+          <button
+            mat-flat-button
+            type="submit"
+            class="submit-button"
+            [disabled]="saving() || form.invalid">
 
-            <mat-form-field appearance="outline" class="full">
-
-                <mat-label>
-                    Título
-                </mat-label>
-
-                <input matInput formControlName="titulo">
-
-                @if (
-                form.controls.titulo
-                .hasError('required')
-                ) {
-
-                <mat-error>
-                    El título es obligatorio.
-                </mat-error>
-
-                }
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline" class="full">
-
-                <mat-label>
-                    Descripción
-                </mat-label>
-
-                <textarea matInput rows="4" formControlName="descripcion"></textarea>
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Descuento
-                </mat-label>
-
-                <input matInput type="number" min="0.01" max="100" step="0.01" formControlName="porcentajeDescuento">
-
-                <span matTextSuffix>
-                    %
-                </span>
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Tipo de producto
-                </mat-label>
-
-                <mat-select formControlName="tipoProducto" (selectionChange)="
-                        cambiarTipoProducto()
-                    ">
-
-                    <mat-option value="TOUR">
-                        Tour
-                    </mat-option>
-
-                    <mat-option value="PAQUETE">
-                        Paquete
-                    </mat-option>
-
-                </mat-select>
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline" class="full">
-
-                <mat-label>
-                    {{
-                    form.controls
-                    .tipoProducto
-                    .value === 'TOUR'
-                    ? 'Tour'
-                    : 'Paquete'
-                    }}
-                </mat-label>
-
-
-                <mat-select formControlName="productoId">
-
-                    @if (
-                    form.controls
-                    .tipoProducto
-                    .value === 'TOUR'
-                    ) {
-
-                    @for (
-                    tour of toursActivos();
-                    track tour.id
-                    ) {
-
-                    <mat-option [value]="tour.id">
-                        {{ tour.nombre }}
-                        — {{ tour.destinoNombre }}
-                    </mat-option>
-
-                    }
-
-                    } @else {
-
-                    @for (
-                    paquete
-                    of paquetesActivos();
-                    track paquete.id
-                    ) {
-
-                    <mat-option [value]="paquete.id">
-                        {{ paquete.nombre }}
-                    </mat-option>
-
-                    }
-
-                    }
-
-                </mat-select>
-
-                @if (
-                form.controls.productoId
-                .hasError('min')
-                ) {
-
-                <mat-error>
-                    Selecciona un producto.
-                </mat-error>
-
-                }
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Fecha de inicio
-                </mat-label>
-
-                <input matInput type="date" formControlName="fechaInicio">
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Fecha de fin
-                </mat-label>
-
-                <input matInput type="date" formControlName="fechaFin">
-
-            </mat-form-field>
-
-
-            @if (
-            editingId() !== null
-            ) {
-
-            <mat-slide-toggle formControlName="activo" class="full">
-                Promoción activa
-            </mat-slide-toggle>
-
+            @if (saving()) {
+              Guardando...
+            } @else if (editingId() === null) {
+              Crear promoción
+            } @else {
+              Guardar cambios
             }
 
+          </button>
+        </div>
 
-            <div class="information full">
+      </form>
+    }
 
-                <strong>
-                    Asociación de producto
-                </strong>
-
-                <p>
-                    Una promoción puede pertenecer
-                    a un Tour o a un Paquete,
-                    pero no a ambos simultáneamente.
-                </p>
-
-            </div>
-
-
-            @if (errorMessage()) {
-
-            <p class="error full">
-                {{ errorMessage() }}
-            </p>
-
-            }
-
-
-            <div class="actions full">
-
-                <a mat-button routerLink="/admin/promociones">
-                    Cancelar
-                </a>
-
-
-                <button mat-flat-button type="submit" [disabled]="
-                        saving() ||
-                        form.invalid
-                    ">
-
-                    @if (saving()) {
-
-                    Guardando...
-
-                    } @else if (
-                    editingId() === null
-                    ) {
-
-                    Crear promoción
-
-                    } @else {
-
-                    Guardar cambios
-
-                    }
-
-                </button>
-
-            </div>
-
-        </form>
-
-        }
-
-    </div>
-
+  </div>
 </section>

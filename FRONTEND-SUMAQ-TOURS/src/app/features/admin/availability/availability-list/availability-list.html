@@ -1,503 +1,346 @@
-<section class="availability-page">
 
-    <div class="container">
-
-        <header class="heading">
-
-            <div>
-
-                <span class="eyebrow">
-                    ADMINISTRACIÓN
-                </span>
-
-                <h1>
-                    Disponibilidades
-                </h1>
-
-                <p>
-                    Gestiona fechas, capacidades
-                    y cupos disponibles.
-                </p>
-
-            </div>
-
-
-            <a mat-button routerLink="/admin">
-                Volver
-            </a>
-
-        </header>
-
-
-        <div class="type-selector">
-
-            <button mat-flat-button type="button" [class.selected]="
-                    tipo() === 'TOUR'
-                " (click)="
-                    cambiarTipo('TOUR')
-                ">
-                Tours
-            </button>
-
-
-            <button mat-flat-button type="button" [class.selected]="
-                    tipo() === 'PAQUETE'
-                " (click)="
-                    cambiarTipo('PAQUETE')
-                ">
-                Paquetes
-            </button>
-
-        </div>
-
-
-        @if (loading()) {
-
-        <div class="state">
-
-            <mat-spinner diameter="44"></mat-spinner>
-
-            <p>
-                Cargando información...
-            </p>
-
-        </div>
-
-        } @else {
-
-        @if (
-        tipo() === 'TOUR'
-        ) {
-
-        <section class="management-panel">
-
-            <div class="selector-row">
-
-                <mat-form-field appearance="outline">
-
-                    <mat-label>
-                        Seleccionar tour
-                    </mat-label>
-
-                    <mat-select [value]="
-                                tourSeleccionadoId()
-                            " (selectionChange)="
-                                seleccionarTour(
-                                    $event.value
-                                )
-                            ">
-
-                        @for (
-                        tour of tours();
-                        track tour.id
-                        ) {
-
-                        <mat-option [value]="tour.id">
-                            {{ tour.nombre }}
-
-                            @if (!tour.activo) {
-                            — INACTIVO
-                            }
-
-                        </mat-option>
-
-                        }
-
-                    </mat-select>
-
-                </mat-form-field>
-
-
-                <a mat-flat-button routerLink="/admin/disponibilidades/tour/nueva">
-                    Nueva disponibilidad
-                </a>
-
-            </div>
-
-
-            @if (
-            loadingDisponibilidades()
-            ) {
-
-            <div class="state small">
-
-                <mat-spinner diameter="36"></mat-spinner>
-
-            </div>
-
-            } @else if (
-            tourSeleccionadoId() === null
-            ) {
-
-            <div class="empty">
-
-                Selecciona un tour para
-                consultar sus disponibilidades.
-
-            </div>
-
-            } @else {
-
-            <div class="availability-grid">
-
-                @for (
-                disponibilidad
-                of disponibilidadesTour();
-                track disponibilidad.id
-                ) {
-
-                <mat-card class="availability-card">
-
-                    <mat-card-content>
-
-                        <div class="card-header">
-
-                            <div>
-
-                                <span class="date">
-                                    {{
-                                    disponibilidad.fecha
-                                    | date:'dd/MM/yyyy'
-                                    }}
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad.tourNombre
-                                    }}
-                                </strong>
-
-                            </div>
-
-
-                            <span class="status" [class.available]="
-                                        disponibilidad.estado ===
-                                        'DISPONIBLE'
-                                    " [class.sold-out]="
-                                        disponibilidad.estado ===
-                                        'AGOTADO'
-                                    " [class.blocked]="
-                                        disponibilidad.estado ===
-                                        'BLOQUEADO'
-                                    ">
-                                {{
-                                disponibilidad.estado
-                                }}
-                            </span>
-
-                        </div>
-
-
-                        <div class="capacity">
-
-                            <div>
-                                <span>
-                                    Capacidad
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad
-                                    .capacidadTotal
-                                    }}
-                                </strong>
-                            </div>
-
-                            <div>
-                                <span>
-                                    Cupos
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad
-                                    .cuposDisponibles
-                                    }}
-                                </strong>
-                            </div>
-
-                        </div>
-
-                    </mat-card-content>
-
-
-                    <mat-card-actions>
-
-                        <a mat-flat-button [routerLink]="[
-                                    '/admin/disponibilidades',
-                                    'tour',
-                                    disponibilidad.id,
-                                    'editar'
-                                ]">
-                            Editar
-                        </a>
-
-
-                        <button mat-button type="button" [disabled]="
-        deletingId() === disponibilidad.id ||
-        disponibilidad.estado === 'BLOQUEADO'
-    " (click)="bloquearTour(disponibilidad)">
-                            @if (
-                            deletingId() === disponibilidad.id
-                            ) {
-                            Procesando...
-                            } @else if (
-                            disponibilidad.estado === 'BLOQUEADO'
-                            ) {
-                            Bloqueado
-                            } @else {
-                            Bloquear
-                            }
-                        </button>
-
-                    </mat-card-actions>
-
-                </mat-card>
-
-                } @empty {
-
-                <div class="empty">
-
-                    Este tour todavía no tiene
-                    disponibilidades próximas.
-
-                </div>
-
-                }
-
-            </div>
-
-            }
-
-        </section>
-
-        } @else {
-
-        <section class="management-panel">
-
-            <div class="selector-row">
-
-                <mat-form-field appearance="outline">
-
-                    <mat-label>
-                        Seleccionar paquete
-                    </mat-label>
-
-                    <mat-select [value]="
-                                paqueteSeleccionadoId()
-                            " (selectionChange)="
-                                seleccionarPaquete(
-                                    $event.value
-                                )
-                            ">
-
-                        @for (
-                        paquete of paquetes();
-                        track paquete.id
-                        ) {
-
-                        <mat-option [value]="paquete.id">
-                            {{ paquete.nombre }}
-
-                            @if (!paquete.activo) {
-                            — INACTIVO
-                            }
-
-                        </mat-option>
-
-                        }
-
-                    </mat-select>
-
-                </mat-form-field>
-
-
-                <a mat-flat-button routerLink="/admin/disponibilidades/paquete/nueva">
-                    Nueva disponibilidad
-                </a>
-
-            </div>
-
-
-            @if (
-            loadingDisponibilidades()
-            ) {
-
-            <div class="state small">
-
-                <mat-spinner diameter="36"></mat-spinner>
-
-            </div>
-
-            } @else if (
-            paqueteSeleccionadoId() === null
-            ) {
-
-            <div class="empty">
-
-                Selecciona un paquete para
-                consultar sus disponibilidades.
-
-            </div>
-
-            } @else {
-
-            <div class="availability-grid">
-
-                @for (
-                disponibilidad
-                of disponibilidadesPaquete();
-                track disponibilidad.id
-                ) {
-
-                <mat-card class="availability-card">
-
-                    <mat-card-content>
-
-                        <div class="card-header">
-
-                            <div>
-
-                                <span class="date">
-                                    {{
-                                    disponibilidad.fecha
-                                    | date:'dd/MM/yyyy'
-                                    }}
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad
-                                    .paqueteNombre
-                                    }}
-                                </strong>
-
-                            </div>
-
-
-                            <span class="status" [class.available]="
-                                        disponibilidad.estado ===
-                                        'DISPONIBLE'
-                                    " [class.sold-out]="
-                                        disponibilidad.estado ===
-                                        'AGOTADO'
-                                    " [class.blocked]="
-                                        disponibilidad.estado ===
-                                        'BLOQUEADO'
-                                    ">
-                                {{
-                                disponibilidad.estado
-                                }}
-                            </span>
-
-                        </div>
-
-
-                        <div class="capacity">
-
-                            <div>
-                                <span>
-                                    Capacidad
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad
-                                    .capacidadTotal
-                                    }}
-                                </strong>
-                            </div>
-
-                            <div>
-                                <span>
-                                    Cupos
-                                </span>
-
-                                <strong>
-                                    {{
-                                    disponibilidad
-                                    .cuposDisponibles
-                                    }}
-                                </strong>
-                            </div>
-
-                        </div>
-
-                    </mat-card-content>
-
-
-                    <mat-card-actions>
-
-                        <a mat-flat-button [routerLink]="[
-                                    '/admin/disponibilidades',
-                                    'paquete',
-                                    disponibilidad.id,
-                                    'editar'
-                                ]">
-                            Editar
-                        </a>
-
-
-                        <button mat-button type="button" [disabled]="
-        deletingId() === disponibilidad.id ||
-        disponibilidad.estado === 'BLOQUEADO'
-    " (click)="bloquearPaquete(disponibilidad)">
-                            @if (
-                            deletingId() === disponibilidad.id
-                            ) {
-                            Procesando...
-                            } @else if (
-                            disponibilidad.estado === 'BLOQUEADO'
-                            ) {
-                            Bloqueado
-                            } @else {
-                            Bloquear
-                            }
-                        </button>
-
-                    </mat-card-actions>
-
-                </mat-card>
-
-                } @empty {
-
-                <div class="empty">
-
-                    Este paquete todavía no tiene
-                    disponibilidades próximas.
-
-                </div>
-
-                }
-
-            </div>
-
-            }
-
-        </section>
-
-        }
-
-        }
-
-
-        @if (errorMessage()) {
-
-        <p class="error">
-            {{ errorMessage() }}
-        </p>
-
-        }
-
-
-        @if (actionError()) {
-
-        <p class="error">
-            {{ actionError() }}
-        </p>
-
-        }
-
+<section class="admin-availability">
+  <div class="container">
+
+    <!-- NAVEGACIÓN ADMINISTRATIVA -->
+    <nav class="admin-modules">
+      <a mat-button routerLink="/admin">Dashboard</a>
+      <a mat-button routerLink="/admin/destinos">Destinos</a>
+      <a mat-button routerLink="/admin/tours">Tours</a>
+      <a mat-button routerLink="/admin/paquetes">Paquetes</a>
+      <a mat-flat-button routerLink="/admin/disponibilidades" class="active">Disponibilidades</a>
+      <a mat-button routerLink="/admin/promociones">Promociones</a>
+      <a mat-button routerLink="/admin/itinerarios">Itinerarios</a>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="heading">
+      <div class="heading-content">
+        <span class="eyebrow">ADMINISTRACIÓN / OPERACIONES</span>
+        <h1>Disponibilidades registradas</h1>
+        <p>Gestiona las fechas, capacidades y cupos de tus experiencias en Sumaq Tours.</p>
+      </div>
+    </header>
+
+    <!-- SELECTOR DE TIPO -->
+    <div class="type-selector">
+      <button
+        mat-flat-button
+        type="button"
+        [class.selected]="tipo() === 'TOUR'"
+        (click)="cambiarTipo('TOUR')">
+        Tours
+      </button>
+
+      <button
+        mat-flat-button
+        type="button"
+        [class.selected]="tipo() === 'PAQUETE'"
+        (click)="cambiarTipo('PAQUETE')">
+        Paquetes
+      </button>
     </div>
 
+    @if (loading()) {
+      <div class="state">
+        <mat-spinner diameter="44"></mat-spinner>
+        <p>Cargando información...</p>
+      </div>
+    } @else {
+
+      <!-- TOURS -->
+      @if (tipo() === 'TOUR') {
+        <section class="availability-section">
+
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">CATÁLOGO / TOURS</span>
+              <h2>Disponibilidad de tours</h2>
+              <p>Consulta y administra las fechas disponibles de cada experiencia.</p>
+            </div>
+
+            <a
+              mat-flat-button
+              routerLink="/admin/disponibilidades/tour/nueva"
+              class="create-button">
+              <span class="button-symbol">+</span>
+              Nueva disponibilidad
+            </a>
+          </div>
+
+          <div class="management-panel">
+            <div class="selector-row">
+              <div class="selector-description">
+                <strong>Seleccionar tour</strong>
+                <span>Elige una experiencia para consultar sus disponibilidades.</span>
+              </div>
+
+              <mat-form-field appearance="outline" class="resource-select">
+                <mat-label>Seleccionar tour</mat-label>
+                <mat-select
+                  [value]="tourSeleccionadoId()"
+                  (selectionChange)="seleccionarTour($event.value)">
+
+                  @for (tour of tours(); track tour.id) {
+                    <mat-option [value]="tour.id">
+                      {{ tour.nombre }}
+                      @if (!tour.activo) {
+                        — INACTIVO
+                      }
+                    </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            @if (loadingDisponibilidades()) {
+              <div class="state small">
+                <mat-spinner diameter="36"></mat-spinner>
+                <p>Consultando disponibilidades...</p>
+              </div>
+            } @else if (tourSeleccionadoId() === null) {
+              <div class="empty">
+                <div class="empty-icon">▦</div>
+                <h3>Selecciona un tour</h3>
+                <p>Elige un tour para visualizar sus fechas y cupos disponibles.</p>
+              </div>
+            } @else {
+              <div class="availability-grid">
+                @for (
+                  disponibilidad of disponibilidadesTour();
+                  track disponibilidad.id
+                ) {
+                  <mat-card class="availability-card">
+                    <mat-card-content>
+                      <div class="card-header">
+                        <div class="card-title">
+                          <span class="date">
+                            {{ disponibilidad.fecha | date:'dd/MM/yyyy' }}
+                          </span>
+                          <strong>{{ disponibilidad.tourNombre }}</strong>
+                        </div>
+
+                        <span
+                          class="status"
+                          [class.available]="disponibilidad.estado === 'DISPONIBLE'"
+                          [class.sold-out]="disponibilidad.estado === 'AGOTADO'"
+                          [class.blocked]="disponibilidad.estado === 'BLOQUEADO'">
+                          {{ disponibilidad.estado }}
+                        </span>
+                      </div>
+
+                      <div class="capacity">
+                        <div class="capacity-item">
+                          <span>Capacidad total</span>
+                          <strong>{{ disponibilidad.capacidadTotal }}</strong>
+                        </div>
+
+                        <div class="capacity-item">
+                          <span>Cupos disponibles</span>
+                          <strong>{{ disponibilidad.cuposDisponibles }}</strong>
+                        </div>
+                      </div>
+                    </mat-card-content>
+
+                    <mat-card-actions class="card-actions">
+                      <a
+                        mat-flat-button
+                        class="edit-button"
+                        [routerLink]="[
+                          '/admin/disponibilidades',
+                          'tour',
+                          disponibilidad.id,
+                          'editar'
+                        ]">
+                        Editar
+                      </a>
+
+                      <button
+                        mat-button
+                        type="button"
+                        class="block-button"
+                        [disabled]="
+                          deletingId() === disponibilidad.id ||
+                          disponibilidad.estado === 'BLOQUEADO'
+                        "
+                        (click)="bloquearTour(disponibilidad)">
+
+                        @if (deletingId() === disponibilidad.id) {
+                          Procesando...
+                        } @else if (disponibilidad.estado === 'BLOQUEADO') {
+                          Bloqueado
+                        } @else {
+                          Bloquear
+                        }
+                      </button>
+                    </mat-card-actions>
+                  </mat-card>
+                } @empty {
+                  <div class="empty grid-empty">
+                    <div class="empty-icon">▦</div>
+                    <h3>Sin disponibilidades registradas</h3>
+                    <p>Este tour todavía no tiene fechas disponibles.</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      } @else {
+
+        <!-- PAQUETES -->
+        <section class="availability-section">
+
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">CATÁLOGO / PAQUETES</span>
+              <h2>Disponibilidad de paquetes</h2>
+              <p>Consulta y administra las fechas disponibles de tus paquetes turísticos.</p>
+            </div>
+
+            <a
+              mat-flat-button
+              routerLink="/admin/disponibilidades/paquete/nueva"
+              class="create-button">
+              <span class="button-symbol">+</span>
+              Nueva disponibilidad
+            </a>
+          </div>
+
+          <div class="management-panel">
+            <div class="selector-row">
+              <div class="selector-description">
+                <strong>Seleccionar paquete</strong>
+                <span>Elige un paquete para consultar sus disponibilidades.</span>
+              </div>
+
+              <mat-form-field appearance="outline" class="resource-select">
+                <mat-label>Seleccionar paquete</mat-label>
+                <mat-select
+                  [value]="paqueteSeleccionadoId()"
+                  (selectionChange)="seleccionarPaquete($event.value)">
+
+                  @for (paquete of paquetes(); track paquete.id) {
+                    <mat-option [value]="paquete.id">
+                      {{ paquete.nombre }}
+                      @if (!paquete.activo) {
+                        — INACTIVO
+                      }
+                    </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            @if (loadingDisponibilidades()) {
+              <div class="state small">
+                <mat-spinner diameter="36"></mat-spinner>
+                <p>Consultando disponibilidades...</p>
+              </div>
+            } @else if (paqueteSeleccionadoId() === null) {
+              <div class="empty">
+                <div class="empty-icon">▦</div>
+                <h3>Selecciona un paquete</h3>
+                <p>Elige un paquete para visualizar sus fechas y cupos disponibles.</p>
+              </div>
+            } @else {
+              <div class="availability-grid">
+                @for (
+                  disponibilidad of disponibilidadesPaquete();
+                  track disponibilidad.id
+                ) {
+                  <mat-card class="availability-card">
+                    <mat-card-content>
+                      <div class="card-header">
+                        <div class="card-title">
+                          <span class="date">
+                            {{ disponibilidad.fecha | date:'dd/MM/yyyy' }}
+                          </span>
+                          <strong>{{ disponibilidad.paqueteNombre }}</strong>
+                        </div>
+
+                        <span
+                          class="status"
+                          [class.available]="disponibilidad.estado === 'DISPONIBLE'"
+                          [class.sold-out]="disponibilidad.estado === 'AGOTADO'"
+                          [class.blocked]="disponibilidad.estado === 'BLOQUEADO'">
+                          {{ disponibilidad.estado }}
+                        </span>
+                      </div>
+
+                      <div class="capacity">
+                        <div class="capacity-item">
+                          <span>Capacidad total</span>
+                          <strong>{{ disponibilidad.capacidadTotal }}</strong>
+                        </div>
+
+                        <div class="capacity-item">
+                          <span>Cupos disponibles</span>
+                          <strong>{{ disponibilidad.cuposDisponibles }}</strong>
+                        </div>
+                      </div>
+                    </mat-card-content>
+
+                    <mat-card-actions class="card-actions">
+                      <a
+                        mat-flat-button
+                        class="edit-button"
+                        [routerLink]="[
+                          '/admin/disponibilidades',
+                          'paquete',
+                          disponibilidad.id,
+                          'editar'
+                        ]">
+                        Editar
+                      </a>
+
+                      <button
+                        mat-button
+                        type="button"
+                        class="block-button"
+                        [disabled]="
+                          deletingId() === disponibilidad.id ||
+                          disponibilidad.estado === 'BLOQUEADO'
+                        "
+                        (click)="bloquearPaquete(disponibilidad)">
+
+                        @if (deletingId() === disponibilidad.id) {
+                          Procesando...
+                        } @else if (disponibilidad.estado === 'BLOQUEADO') {
+                          Bloqueado
+                        } @else {
+                          Bloquear
+                        }
+                      </button>
+                    </mat-card-actions>
+                  </mat-card>
+                } @empty {
+                  <div class="empty grid-empty">
+                    <div class="empty-icon">▦</div>
+                    <h3>Sin disponibilidades registradas</h3>
+                    <p>Este paquete todavía no tiene fechas disponibles.</p>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      }
+    }
+
+    @if (errorMessage()) {
+      <div class="action-error">
+        <span class="error-icon">!</span>
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
+
+    @if (actionError()) {
+      <div class="action-error">
+        <span class="error-icon">!</span>
+        <p>{{ actionError() }}</p>
+      </div>
+    }
+
+  </div>
 </section>

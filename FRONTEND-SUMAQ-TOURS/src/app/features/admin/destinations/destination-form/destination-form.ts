@@ -1,3 +1,4 @@
+
 import {
   Component,
   inject,
@@ -38,6 +39,10 @@ import {
 } from '@angular/material/slide-toggle';
 
 import {
+  MatProgressSpinnerModule
+} from '@angular/material/progress-spinner';
+
+import {
   Destino
 } from '../../../../core/services/destino';
 
@@ -58,172 +63,158 @@ import {
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatProgressSpinnerModule
   ],
 
   templateUrl: './destination-form.html',
   styleUrl: './destination-form.scss'
 })
-export class DestinationForm
-  implements OnInit {
+export class DestinationForm implements OnInit {
 
-  private readonly fb =
-    inject(FormBuilder);
+  // ==========================================
+  // INYECCIÓN DE DEPENDENCIAS
+  // ==========================================
 
-  private readonly route =
-    inject(ActivatedRoute);
-
-  private readonly router =
-    inject(Router);
-
-  private readonly destinoService =
-    inject(Destino);
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destinoService = inject(Destino);
 
 
-  readonly editingId =
-    signal<number | null>(
-      null
-    );
+  // ==========================================
+  // ESTADOS
+  // ==========================================
 
-  readonly loading =
-    signal(false);
+  readonly editingId = signal<number | null>(null);
 
-  readonly saving =
-    signal(false);
+  readonly loading = signal(false);
 
-  readonly errorMessage =
-    signal('');
+  readonly saving = signal(false);
+
+  readonly errorMessage = signal('');
 
 
-  readonly form =
-    this.fb.nonNullable.group({
+  // ==========================================
+  // FORMULARIO
+  // ==========================================
 
-      nombre: [
-        '',
-        [
-          Validators.required,
-          Validators.maxLength(150)
-        ]
-      ],
+  readonly form = this.fb.nonNullable.group({
 
-      descripcion: [
-        '',
-        [
-          Validators.required
-        ]
-      ],
-
-      ubicacion: [
-        '',
-        [
-          Validators.required,
-          Validators.maxLength(150)
-        ]
-      ],
-
-      imagenPrincipalUrl: [
-        ''
-      ],
-
-      activo: [
-        true
+    nombre: [
+      '',
+      [
+        Validators.required,
+        Validators.maxLength(150)
       ]
+    ],
 
-    });
+    descripcion: [
+      '',
+      [
+        Validators.required
+      ]
+    ],
 
+    ubicacion: [
+      '',
+      [
+        Validators.required,
+        Validators.maxLength(150)
+      ]
+    ],
+
+    imagenPrincipalUrl: [
+      ''
+    ],
+
+    activo: [
+      true
+    ]
+
+  });
+
+
+  // ==========================================
+  // INICIALIZACIÓN
+  // ==========================================
 
   ngOnInit(): void {
 
-    const idTexto =
-      this.route.snapshot
-        .paramMap
-        .get('id');
+    const idTexto = this.route.snapshot.paramMap.get('id');
 
-
+    // Si no existe ID, se trata de un nuevo destino.
     if (!idTexto) {
       return;
     }
 
+    const id = Number(idTexto);
 
-    const id =
-      Number(idTexto);
+    // Validar el identificador.
+    if (!Number.isInteger(id) || id <= 0) {
 
-
-    if (
-      !Number.isInteger(id) ||
-      id <= 0
-    ) {
-
-      this.router.navigate([
-        '/admin/destinos'
-      ]);
+      this.router.navigate(['/admin/destinos']);
 
       return;
     }
 
+    this.editingId.set(id);
 
-    this.editingId.set(
-      id
-    );
-
-    this.cargarDestino(
-      id
-    );
+    this.cargarDestino(id);
   }
 
 
-  private cargarDestino(
-    id: number
-  ): void {
+  // ==========================================
+  // CARGAR DESTINO PARA EDITAR
+  // ==========================================
+
+  private cargarDestino(id: number): void {
 
     this.loading.set(true);
+    this.errorMessage.set('');
 
+    this.destinoService.obtenerPorId(id).subscribe({
 
-    this.destinoService
-      .obtenerPorId(id)
-      .subscribe({
+      next: destino => {
 
-        next: destino => {
+        this.form.setValue({
 
-          this.form.setValue({
+          nombre: destino.nombre,
 
-            nombre:
-              destino.nombre,
+          descripcion: destino.descripcion,
 
-            descripcion:
-              destino.descripcion,
+          ubicacion: destino.ubicacion,
 
-            ubicacion:
-              destino.ubicacion,
+          imagenPrincipalUrl: destino.imagenPrincipalUrl ?? '',
 
-            imagenPrincipalUrl:
-              destino.imagenPrincipalUrl ?? '',
+          activo: destino.activo
 
-            activo:
-              destino.activo
+        });
 
-          });
+        this.loading.set(false);
 
-          this.loading.set(false);
-        },
+      },
 
-        error: error => {
+      error: error => {
 
-          console.error(
-            'Error cargando destino:',
-            error
-          );
+        console.error('Error cargando destino:', error);
 
-          this.loading.set(false);
+        this.loading.set(false);
 
-          this.errorMessage.set(
-            'No fue posible cargar el destino.'
-          );
-        }
+        this.errorMessage.set(
+          'No fue posible cargar el destino.'
+        );
 
-      });
+      }
+
+    });
+
   }
 
+
+  // ==========================================
+  // GUARDAR DESTINO
+  // ==========================================
 
   guardar(): void {
 
@@ -234,128 +225,109 @@ export class DestinationForm
       return;
     }
 
-
-    const value =
-      this.form.getRawValue();
-
+    const value = this.form.getRawValue();
 
     const imagenPrincipalUrl =
       value.imagenPrincipalUrl.trim()
         ? value.imagenPrincipalUrl.trim()
         : null;
 
-
-    const id =
-      this.editingId();
-
+    const id = this.editingId();
 
     this.saving.set(true);
-
     this.errorMessage.set('');
 
 
+    // ========================================
+    // CREAR DESTINO
+    // ========================================
+
     if (id === null) {
 
-      const request:
-        CreateDestinoRequest = {
+      const request: CreateDestinoRequest = {
 
-        nombre:
-          value.nombre.trim(),
+        nombre: value.nombre.trim(),
 
-        descripcion:
-          value.descripcion.trim(),
+        descripcion: value.descripcion.trim(),
 
-        ubicacion:
-          value.ubicacion.trim(),
+        ubicacion: value.ubicacion.trim(),
 
         imagenPrincipalUrl
+
       };
 
+      this.destinoService.crear(request).subscribe({
 
-      this.destinoService
-        .crear(request)
-        .subscribe({
+        next: () => {
 
-          next: () => {
+          this.router.navigate(['/admin/destinos']);
 
-            this.router.navigate([
-              '/admin/destinos'
-            ]);
-          },
+        },
 
-          error: error => {
+        error: error => {
 
-            this.procesarError(
-              error
-            );
-          }
+          this.procesarError(error);
 
-        });
+        }
+
+      });
 
       return;
     }
 
 
-    const request:
-      UpdateDestinoRequest = {
+    // ========================================
+    // ACTUALIZAR DESTINO
+    // ========================================
 
-      nombre:
-        value.nombre.trim(),
+    const request: UpdateDestinoRequest = {
 
-      descripcion:
-        value.descripcion.trim(),
+      nombre: value.nombre.trim(),
 
-      ubicacion:
-        value.ubicacion.trim(),
+      descripcion: value.descripcion.trim(),
+
+      ubicacion: value.ubicacion.trim(),
 
       imagenPrincipalUrl,
 
-      activo:
-        value.activo
+      activo: value.activo
+
     };
 
+    this.destinoService.actualizar(id, request).subscribe({
 
-    this.destinoService
-      .actualizar(
-        id,
-        request
-      )
-      .subscribe({
+      next: () => {
 
-        next: () => {
+        this.router.navigate(['/admin/destinos']);
 
-          this.router.navigate([
-            '/admin/destinos'
-          ]);
-        },
+      },
 
-        error: error => {
+      error: error => {
 
-          this.procesarError(
-            error
-          );
-        }
+        this.procesarError(error);
 
-      });
+      }
+
+    });
+
   }
 
 
-  private procesarError(
-    error: any
-  ): void {
+  // ==========================================
+  // MANEJO DE ERRORES
+  // ==========================================
 
-    console.error(
-      'Error guardando destino:',
-      error
-    );
+  private procesarError(error: any): void {
+
+    console.error('Error guardando destino:', error);
 
     this.saving.set(false);
-
 
     this.errorMessage.set(
       error.error?.message ??
       'No fue posible guardar el destino.'
     );
+
   }
 
 }

@@ -1,676 +1,950 @@
-.admin-page {
-    min-height:
-        calc(100vh - 72px);
 
-    padding:
-        64px 24px 100px;
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap');
 
-    background: #f7f7f5;
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100%;
 }
 
+.admin-page {
+    min-height: calc(100vh - 72px);
+    padding: 125px 28px 80px;
+    background: #f7faf8;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #173e49;
+}
 
 .container {
-    width: min(1200px,
-            100%);
-
+    width: min(1200px, 100%);
     margin: 0 auto;
 }
 
+// ==========================================
+// NAVEGACIÓN ADMINISTRATIVA
+// ==========================================
 
-/* =========================
-   CABECERA
-   ========================= */
+.admin-modules {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 14px;
+    margin-bottom: 52px;
+
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+
+    a {
+        min-height: 42px;
+        padding: 0 18px;
+        border-radius: 999px;
+
+        color: #71808a;
+        font-size: 0.84rem;
+        font-weight: 600;
+
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: #edf4f0;
+            color: #08705f;
+        }
+
+        &.active,
+        &.mdc-button--unelevated {
+            background: #173e49;
+            color: #ffffff;
+
+            &:hover {
+                background: #08705f;
+            }
+        }
+    }
+}
+
+// ==========================================
+// CABECERA
+// ==========================================
 
 .heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+
     margin-bottom: 32px;
 }
 
+.heading-content {
+    max-width: 700px;
+}
 
 .eyebrow {
     display: block;
+    margin-bottom: 12px;
 
-    margin-bottom: 10px;
-
-    font-size: 0.72rem;
+    color: #64877d;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
     font-weight: 700;
-
-    letter-spacing: 0.16em;
-
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-
-    color: #777;
 }
 
-
 .heading h1 {
-    margin:
-        0 0 12px;
+    margin: 0;
 
-    font-size: clamp(2.8rem,
-            6vw,
-            5rem);
+    color: #173e49;
 
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
     line-height: 0.95;
-
     letter-spacing: -0.035em;
 }
 
-
 .heading p {
-    margin: 0;
-
     max-width: 650px;
+    margin: 12px 0 0;
 
-    color: #666;
-
-    line-height: 1.6;
+    color: #71808a;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
+// ==========================================
+// RESUMEN DE RESERVAS
+// ==========================================
 
-/* =========================
-   MÓDULOS ADMIN
-   ========================= */
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 
-.admin-modules {
     margin-bottom: 52px;
+}
 
-    padding:
-        14px;
-
-    border-radius: 18px;
-
-    background: white;
+.summary-card {
+    position: relative;
 
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
-    flex-wrap: wrap;
+    min-width: 0;
+    min-height: 145px;
+    padding: 22px;
 
-    gap: 8px;
+    overflow: hidden;
 
-    box-shadow:
-        0 10px 35px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5ece8;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 35px rgba(23, 62, 73, 0.08);
+    }
+
+    p {
+        margin: 8px 0 0;
+        color: #87939a;
+        font-size: 12px;
+        line-height: 1.5;
+    }
 }
 
-
-.admin-modules a {
-    border-radius: 999px;
-
-    padding:
-        0 18px;
+.summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
+.summary-label {
+    color: #71808a;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
 
-/* =========================
-   SECCIÓN RESERVAS
-   ========================= */
+.summary-indicator {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+
+    border-radius: 50%;
+    background: #64877d;
+}
+
+.summary-number {
+    display: block;
+    margin-top: 12px;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+// ==========================================
+// COLORES DE RESUMEN
+// ==========================================
+
+.summary-card.main {
+    border-top: 3px solid #173e49;
+}
+
+.summary-card.pending {
+    border-top: 3px solid #d9a441;
+
+    .summary-indicator {
+        background: #d9a441;
+    }
+}
+
+.summary-card.confirmed {
+    border-top: 3px solid #64877d;
+
+    .summary-indicator {
+        background: #64877d;
+    }
+}
+
+.summary-card.paid {
+    border-top: 3px solid #4c8d75;
+
+    .summary-indicator {
+        background: #4c8d75;
+    }
+}
+
+.summary-card.finished {
+    border-top: 3px solid #80a88b;
+
+    .summary-indicator {
+        background: #80a88b;
+    }
+}
+
+.summary-card.cancelled {
+    border-top: 3px solid #c77979;
+
+    .summary-indicator {
+        background: #c77979;
+    }
+}
+
+// ==========================================
+// SECCIÓN DE RESERVAS
+// ==========================================
 
 .reservations-section {
     display: grid;
-
     gap: 28px;
-}
 
+    padding: 27px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
+}
 
 .section-heading {
     display: flex;
-
-    align-items: flex-end;
-
+    align-items: center;
     justify-content: space-between;
+    gap: 20px;
 
-    gap: 24px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #edf1ee;
 }
 
+.section-title .eyebrow {
+    margin-bottom: 6px;
+}
 
 .section-heading h2 {
     margin: 0;
 
-    font-size: clamp(2rem,
-            4vw,
-            3rem);
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
 }
 
+.section-title p {
+    margin: 7px 0 0;
+
+    color: #849198;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+// ==========================================
+// CONTADOR DE RESERVAS
+// ==========================================
 
 .reservation-count {
-    padding:
-        7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 
+    padding: 9px 13px;
+
+    border: 1px solid #e5ece8;
     border-radius: 999px;
 
-    background: #e9eae5;
+    background: #f3f7f4;
+    white-space: nowrap;
 
-    font-size: 0.85rem;
+    strong {
+        color: #173e49;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+    }
 
-    font-weight: 700;
+    span {
+        color: #71808a;
+        font-size: 11px;
+        font-weight: 600;
+    }
 }
 
+// ==========================================
+// FILTROS
+// ==========================================
 
-/* =========================
-   FILTROS
-   ========================= */
+.filter-container {
+    padding: 21px 0 24px;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 11px;
+
+    color: #71808a;
+    font-size: 12px;
+    font-weight: 700;
+}
 
 .filters {
     display: flex;
-
+    align-items: center;
     flex-wrap: wrap;
-
     gap: 8px;
+
+    button {
+        min-height: 36px;
+        padding: 0 16px;
+
+        border: 1px solid #e4ebe7;
+        border-radius: 999px;
+
+        background: #ffffff;
+        color: #71808a;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: #f2f7f4;
+            border-color: #b9ccc2;
+            color: #173e49;
+        }
+
+        &.active {
+            background: #173e49;
+            border-color: #173e49;
+            color: #ffffff;
+        }
+    }
 }
 
-
-.filters button {
-    border-radius: 999px;
-
-    padding:
-        0 16px;
-}
-
-
-.filters button.active {
-    background: #1d1e1a;
-
-    color: white;
-}
-
-
-/* =========================
-   GRID DE RESERVAS
-   ========================= */
+// ==========================================
+// GRID DE RESERVAS
+// ==========================================
 
 .reservation-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(3,
-            minmax(0, 1fr));
-
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
 }
 
+// ==========================================
+// TARJETAS DE RESERVA
+// ==========================================
 
 .reservation-card {
-    height: 100%;
+    display: flex;
+    flex-direction: column;
 
-    border-radius: 20px;
-
-    background: #f6f6f8;
-
+    min-width: 0;
     overflow: hidden;
 
+    border: 1px solid #e5ece8;
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 20px rgba(23, 62, 73, 0.035);
+
     transition:
-        transform 180ms ease,
-        box-shadow 180ms ease;
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: #c8d8cf;
+        box-shadow: 0 12px 28px rgba(23, 62, 73, 0.07);
+    }
 }
 
-
-.reservation-card:hover {
-    transform:
-        translateY(-4px);
-
-    box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.08);
+.reservation-header {
+    padding: 19px 20px 15px;
+    border-bottom: 1px solid #edf1ee;
 }
 
-
-.reservation-card mat-card-header {
-    padding:
-        22px 22px 0;
+.reservation-heading {
+    width: 100%;
 }
 
+.reservation-reference {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #64877d;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
 
 .reservation-card mat-card-title {
-    font-size: 1.3rem;
+    margin: 0;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
 }
 
+.reservation-card mat-card-content {
+    flex: 1;
+    padding: 18px 20px 12px;
+}
 
-.reservation-card mat-card-subtitle {
-    margin-top: 4px;
+// ==========================================
+// CLIENTE
+// ==========================================
 
-    color: #555;
+.client {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 
+    padding-bottom: 16px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.data-label {
+    color: #849198;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.client strong {
+    color: #173e49;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+// ==========================================
+// INFORMACIÓN DE LA RESERVA
+// ==========================================
+
+.reservation-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 14px;
+
+    padding: 17px 0;
+}
+
+.data-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    min-width: 0;
+
+    > span {
+        color: #87939a;
+        font-size: 11px;
+    }
+
+    > strong:not(.status-badge) {
+        color: #344d55;
+        font-size: 13px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+}
+
+// ==========================================
+// ESTADOS DE RESERVA
+// ==========================================
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.status-badge.pending {
+    background: #fff5df;
+    color: #a97719;
+}
+
+.status-badge.confirmed {
+    background: #eaf2ed;
+    color: #47765e;
+}
+
+.status-badge.paid {
+    background: #e8f4ee;
+    color: #367957;
+}
+
+.status-badge.finished {
+    background: #edf3ee;
+    color: #64816b;
+}
+
+.status-badge.cancelled {
+    background: #f9eded;
+    color: #b45f5f;
+}
+
+// ==========================================
+// RESUMEN DE PAGO
+// ==========================================
+
+.price-section {
+    padding-top: 14px;
+    border-top: 1px solid #edf1ee;
+}
+
+.price-section-title {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #849198;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    span {
+        color: #849198;
+        font-size: 12px;
+    }
+
+    strong {
+        color: #344d55;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .discount-value {
+        color: #4c8d75;
+    }
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 13px;
+    padding: 12px 13px;
+
+    border-radius: 10px;
+    background: #f3f7f4;
+
+    span {
+        color: #536b70;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    strong {
+        color: #173e49;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+}
+
+// ==========================================
+// PROMOCIÓN
+// ==========================================
+
+.promotion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-top: 13px;
+    padding: 12px 14px;
+
+    border-left: 3px solid #80b77e;
+    border-radius: 8px;
+
+    background: #f5f8f5;
+
+    span {
+        color: #64877d;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    strong {
+        color: #536b60;
+        font-size: 12px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+}
+
+// ==========================================
+// ACCIONES
+// ==========================================
+
+.reservation-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 12px 20px 17px;
+    margin: 0;
+
+    border-top: 1px solid #edf1ee;
+
+    a {
+        min-height: 38px;
+        padding: 0 18px;
+
+        border-radius: 999px;
+
+        background: #173e49;
+        color: #ffffff;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #08705f;
+        }
+    }
+}
+
+// ==========================================
+// ESTADOS GENERALES
+// ==========================================
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 260px;
+    padding: 35px 20px;
+
+    border: 1px dashed #dce7e0;
+    border-radius: 16px;
+
+    background: #fbfcfb;
+    text-align: center;
+
+    h3 {
+        margin: 0;
+
+        color: #173e49;
+
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+
+        color: #849198;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    button {
+        min-height: 40px;
+        padding: 0 20px;
+
+        border-radius: 999px;
+
+        background: #173e49;
+        color: #ffffff;
+        font-weight: 600;
+    }
+}
+
+.loading-state mat-spinner {
+    margin-bottom: 5px;
+}
+
+.empty-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+    background: #edf3ee;
+
+    color: #64877d;
+    font-size: 25px;
     font-weight: 600;
 }
 
-
-.reservation-card mat-card-content {
-    padding:
-        0 22px 22px;
+.error-state .error {
+    color: #b45f5f;
 }
 
-
-/* =========================
-   CLIENTE
-   ========================= */
-
-.client {
-    margin-top: 22px;
-
-    padding-bottom: 18px;
-
-    border-bottom:
-        1px solid rgba(0, 0, 0, 0.08);
-
-    display: grid;
-
-    gap: 5px;
-}
-
-
-.client span {
-    font-size: 0.72rem;
-
-    letter-spacing: 0.1em;
-
-    text-transform: uppercase;
-
-    color: #777;
-}
-
-
-.client strong {
-    color: #1d1e1a;
-}
-
-
-/* =========================
-   DATOS RESERVA
-   ========================= */
-
-.reservation-data {
-    margin-top: 20px;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
-
-    gap: 20px;
-}
-
-
-.reservation-data div {
-    display: grid;
-
-    gap: 5px;
-}
-
-
-.reservation-data span,
-.price span,
-.price-breakdown span {
-    font-size: 0.72rem;
-
-    letter-spacing: 0.08em;
-
-    text-transform: uppercase;
-
-    color: #777;
-}
-
-
-/* =========================
-   BADGES
-   ========================= */
-
-.status-badge {
-    width: fit-content;
-
-    padding:
-        5px 9px;
-
-    border-radius: 999px;
-
-    font-size: 0.72rem;
-}
-
-
-.status-badge.pending {
-    background: #fff2cf;
-    color: #735716;
-}
-
-
-.status-badge.confirmed {
-    background: #e6effb;
-    color: #245b92;
-}
-
-
-.status-badge.paid {
-    background: #e3f1e6;
-    color: #28663a;
-}
-
-
-.status-badge.finished {
-    background: #e8e8e8;
-    color: #555;
-}
-
-
-.status-badge.cancelled {
-    background: #f7e4e4;
-    color: #8e2929;
-}
-
-
-/* =========================
-   PRECIOS
-   ========================= */
-
-.price-breakdown {
-    margin-top: 24px;
-
-    padding-top: 18px;
-
-    border-top:
-        1px solid rgba(0, 0, 0, 0.08);
-
-    display: grid;
-
-    gap: 10px;
-}
-
-
-.price-breakdown div {
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 18px;
-}
-
-
-.discount-value {
-    color: #347143;
-}
-
-
-.price {
-    margin-top: 18px;
-
-    padding-top: 18px;
-
-    border-top:
-        1px solid rgba(0, 0, 0, 0.08);
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-
-.price strong {
-    font-size: 1.4rem;
-}
-
-
-/* =========================
-   PROMOCIÓN
-   ========================= */
-
-.promotion-info {
-    margin-top: 16px;
-
-    padding: 14px;
-
-    border-radius: 12px;
-
-    background: #edf4eb;
-
-    display: grid;
-
-    gap: 4px;
-}
-
-
-.promotion-info span {
-    font-size: 0.68rem;
-
-    letter-spacing: 0.08em;
-
-    color: #347143;
-}
-
-
-.promotion-info strong {
-    color: #347143;
-}
-
-
-/* =========================
-   ACCIONES
-   ========================= */
-
-.reservation-card mat-card-actions {
-    padding:
-        0 14px 14px;
-
-    margin-top: auto;
-}
-
-
-.reservation-card mat-card-actions a {
-    border-radius: 999px;
-}
-
-
-/* =========================
-   ESTADOS GENERALES
-   ========================= */
-
-.state {
-    min-height: 300px;
-
-    display: grid;
-
-    place-items: center;
-
-    align-content: center;
-
-    gap: 18px;
-
-    text-align: center;
-}
-
-
-.state h3 {
-    margin: 0;
-
-    font-size: 1.6rem;
-}
-
-
-.state p {
-    margin: 0;
-
-    color: #666;
-}
-
-
-.error {
-    color: #9c1c1c;
-}
-
-
-/* =========================
-   RESPONSIVE
-   ========================= */
+// ==========================================
+// RESPONSIVE - TABLETS
+// ==========================================
 
 @media (max-width: 1000px) {
 
-    .reservation-grid {
-        grid-template-columns:
-            repeat(2,
-                minmax(0, 1fr));
+    .summary-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .summary-section {
-        grid-template-columns:
-            repeat(2,
-                minmax(0, 1fr));
+    .reservation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
 
+// ==========================================
+// RESPONSIVE - MÓVILES
+// ==========================================
 
-@media (max-width: 650px) {
-
-    .summary-section {
-        grid-template-columns: 1fr;
-    }
-
+@media (max-width: 700px) {
 
     .admin-page {
-        padding:
-            48px 18px 80px;
+        padding: 48px 18px 80px;
     }
 
+    .admin-modules {
+        flex-direction: column;
+        align-items: stretch;
+
+        margin-bottom: 38px;
+
+        a {
+            justify-content: flex-start;
+            width: 100%;
+        }
+    }
+
+    .heading {
+        margin-bottom: 28px;
+    }
+
+    .heading h1 {
+        font-size: 42px;
+    }
+
+    .heading p {
+        font-size: 13px;
+    }
+
+    .summary-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        min-height: 130px;
+        padding: 16px;
+    }
+
+    .summary-label {
+        font-size: 11px;
+    }
+
+    .summary-number {
+        font-size: 34px;
+    }
+
+    .summary-card p {
+        font-size: 11px;
+    }
+
+    .reservations-section {
+        padding: 20px 16px;
+        gap: 22px;
+    }
 
     .section-heading {
         align-items: flex-start;
-
         flex-direction: column;
+        gap: 14px;
     }
 
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .reservation-count {
+        padding: 7px 11px;
+    }
+
+    .filter-container {
+        padding: 16px 0;
+    }
+
+    .filters {
+        gap: 6px;
+
+        button {
+            min-height: 34px;
+            padding: 0 11px;
+            font-size: 11px;
+        }
+    }
 
     .reservation-grid {
         grid-template-columns: 1fr;
     }
 
+    .reservation-card mat-card-title {
+        font-size: 21px;
+    }
+
+    .reservation-header {
+        padding: 16px 15px 13px;
+    }
+
+    .reservation-card mat-card-content {
+        padding: 15px 15px 10px;
+    }
 
     .reservation-data {
+        gap: 15px 10px;
+    }
+
+    .reservation-actions {
+        padding: 11px 15px 14px;
+
+        a {
+            width: 100%;
+        }
+    }
+
+    .price strong {
+        font-size: 22px;
+    }
+
+}
+
+// ==========================================
+// PANTALLAS MUY PEQUEÑAS
+// ==========================================
+
+@media (max-width: 380px) {
+
+    .summary-section {
         grid-template-columns: 1fr;
     }
 
-
-    .admin-modules {
-        align-items: stretch;
-
-        flex-direction: column;
+    .reservation-data {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-
-    .admin-modules a {
-        width: 100%;
+    .filters button {
+        padding: 0 8px;
+        font-size: 10px;
     }
 
-}
-
-/* =========================
-   RESUMEN ADMIN
-   ========================= */
-
-.summary-section {
-    margin-bottom: 52px;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(3,
-            minmax(0, 1fr));
-
-    gap: 18px;
-}
-
-
-.summary-card {
-    min-height: 145px;
-
-    padding: 22px;
-
-    border-radius: 20px;
-
-    background: white;
-
-    box-shadow:
-        0 10px 35px rgba(0, 0, 0, 0.05);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-}
-
-
-.summary-card span {
-    font-size: 0.7rem;
-
-    font-weight: 700;
-
-    letter-spacing: 0.12em;
-
-    color: #777;
-}
-
-
-.summary-card strong {
-    margin:
-        8px 0;
-
-    font-size: 2.7rem;
-
-    line-height: 1;
-}
-
-
-.summary-card p {
-    margin: 0;
-
-    color: #777;
-
-    font-size: 0.85rem;
-}
-
-
-.summary-card.main {
-    background: #1d1e1a;
-
-    color: white;
-}
-
-
-.summary-card.main span,
-.summary-card.main p {
-    color:
-        rgba(255,
-            255,
-            255,
-            0.7);
-}
-
-
-.summary-card.pending {
-    border-top:
-        4px solid #d7aa3e;
-}
-
-
-.summary-card.confirmed {
-    border-top:
-        4px solid #5385b5;
-}
-
-
-.summary-card.paid {
-    border-top:
-        4px solid #4f9160;
-}
-
-
-.summary-card.finished {
-    border-top:
-        4px solid #777;
-}
-
-
-.summary-card.cancelled {
-    border-top:
-        4px solid #b65757;
 }

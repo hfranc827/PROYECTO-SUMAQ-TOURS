@@ -1,17 +1,62 @@
+
 <section class="admin-packages">
 
     <div class="container">
 
+        <!-- =====================================
+             NAVEGACIÓN ADMINISTRATIVA
+        ====================================== -->
+
+        <nav class="admin-modules">
+
+            <a mat-button routerLink="/admin">
+                Dashboard
+            </a>
+
+            <a mat-button routerLink="/admin/destinos">
+                Destinos
+            </a>
+
+            <a mat-button routerLink="/admin/tours">
+                Tours
+            </a>
+
+            <a
+                mat-flat-button
+                routerLink="/admin/paquetes"
+                class="active">
+                Paquetes
+            </a>
+
+            <a mat-button routerLink="/admin/disponibilidades">
+                Disponibilidades
+            </a>
+
+            <a mat-button routerLink="/admin/promociones">
+                Promociones
+            </a>
+
+            <a mat-button routerLink="/admin/itinerarios">
+                Itinerarios
+            </a>
+
+        </nav>
+
+
+        <!-- =====================================
+             CABECERA
+        ====================================== -->
+
         <header class="heading">
 
-            <div>
+            <div class="heading-content">
 
                 <span class="eyebrow">
-                    ADMINISTRACIÓN
+                    ADMINISTRACIÓN / CATÁLOGO
                 </span>
 
                 <h1>
-                    Paquetes
+                    Paquetes registrados
                 </h1>
 
                 <p>
@@ -24,12 +69,10 @@
 
             <div class="heading-actions">
 
-                <a mat-button routerLink="/admin">
-                    Volver
-                </a>
-
-                <a mat-flat-button routerLink="/admin/paquetes/nuevo">
-                    Nuevo paquete
+                <a
+                    mat-flat-button
+                    routerLink="/admin/paquetes/nuevo">
+                    + Nuevo paquete
                 </a>
 
             </div>
@@ -37,180 +80,274 @@
         </header>
 
 
+        <!-- =====================================
+             ERROR DE ACCIÓN
+        ====================================== -->
+
         @if (actionError()) {
 
-        <p class="action-error">
-            {{ actionError() }}
-        </p>
+            <div class="action-error">
+                {{ actionError() }}
+            </div>
 
         }
 
 
-        @if (loading()) {
+        <!-- =====================================
+             SECCIÓN DE PAQUETES
+        ====================================== -->
 
-        <div class="state">
+        <section class="packages-section">
 
-            <mat-spinner diameter="44"></mat-spinner>
+            <header class="section-heading">
 
-            <p>
-                Cargando paquetes...
-            </p>
+                <div>
 
-        </div>
+                    <span class="eyebrow">
+                        CATÁLOGO
+                    </span>
 
-        } @else if (errorMessage()) {
-
-        <div class="state">
-
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
-
-            <button mat-flat-button type="button" (click)="cargarPaquetes()">
-                Reintentar
-            </button>
-
-        </div>
-
-        } @else if (
-        paquetes().length === 0
-        ) {
-
-        <div class="state">
-
-            <h2>
-                No hay paquetes
-            </h2>
-
-            <p>
-                Crea el primer paquete turístico.
-            </p>
-
-        </div>
-
-        } @else {
-
-        <div class="package-grid">
-
-            @for (
-            paquete of paquetes();
-            track paquete.id
-            ) {
-
-            <mat-card class="package-card">
-
-                @if (paquete.imagenPrincipalUrl) {
-
-                <img mat-card-image [src]="paquete.imagenPrincipalUrl" [alt]="paquete.nombre">
-
-                }
-
-
-                <mat-card-header>
-
-                    <mat-card-title>
-                        {{ paquete.nombre }}
-                    </mat-card-title>
-
-                </mat-card-header>
-
-
-                <mat-card-content>
-
-                    <div class="badges">
-
-                        <span class="status-badge" [class.active]="
-                                paquete.activo
-                            " [class.inactive]="
-                                !paquete.activo
-                            ">
-                            {{
-                            paquete.activo
-                            ? 'ACTIVO'
-                            : 'INACTIVO'
-                            }}
-                        </span>
-
-                    </div>
-
+                    <h2>
+                        Paquetes turísticos
+                    </h2>
 
                     <p>
-                        {{ paquete.descripcion }}
+                        Administra las experiencias y combinaciones
+                        turísticas disponibles para tus clientes.
                     </p>
 
+                </div>
 
-                    <div class="package-info">
+                <span class="package-count">
+                    {{ paquetes().length }}
+                    {{ paquetes().length === 1 ? 'paquete' : 'paquetes' }}
+                </span>
 
-                        <div>
-
-                            <span>
-                                Precio
-                            </span>
-
-                            <strong>
-                                S/
-                                {{
-                                paquete.precio
-                                | number:'1.2-2'
-                                }}
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </mat-card-content>
+            </header>
 
 
-                <mat-card-actions>
+            <!-- =====================================
+                 CARGANDO
+            ====================================== -->
 
-                    <a mat-flat-button [routerLink]="[
-                            '/admin/paquetes',
-                            paquete.id,
-                            'editar'
-                        ]">
-                        Editar
-                    </a>
+            @if (loading()) {
 
+                <div class="state">
 
-                    <button mat-button type="button" [disabled]="
-                            deletingId() === paquete.id ||
-                            !paquete.activo
-                        " (click)="
-                            eliminarPaquete(
-                                paquete
-                            )
-                        ">
+                    <mat-spinner diameter="44"></mat-spinner>
 
-                        @if (
-                        deletingId() === paquete.id
-                        ) {
+                    <p>
+                        Cargando paquetes...
+                    </p>
 
-                        Procesando...
-
-                        } @else if (
-                        !paquete.activo
-                        ) {
-
-                        Desactivado
-
-                        } @else {
-
-                        Desactivar
-
-                        }
-
-                    </button>
-
-                </mat-card-actions>
-
-            </mat-card>
+                </div>
 
             }
 
-        </div>
 
-        }
+            <!-- =====================================
+                 ERROR
+            ====================================== -->
+
+            @else if (errorMessage()) {
+
+                <div class="state">
+
+                    <p class="error">
+                        {{ errorMessage() }}
+                    </p>
+
+                    <button
+                        mat-flat-button
+                        type="button"
+                        (click)="cargarPaquetes()">
+                        Reintentar
+                    </button>
+
+                </div>
+
+            }
+
+
+            <!-- =====================================
+                 SIN PAQUETES
+            ====================================== -->
+
+            @else if (paquetes().length === 0) {
+
+                <div class="state">
+
+                    <h3>
+                        No hay paquetes registrados
+                    </h3>
+
+                    <p>
+                        Comienza creando el primer paquete
+                        turístico del catálogo.
+                    </p>
+
+                    <a
+                        mat-flat-button
+                        routerLink="/admin/paquetes/nuevo">
+                        Crear primer paquete
+                    </a>
+
+                </div>
+
+            }
+
+
+            <!-- =====================================
+                 LISTADO DE PAQUETES
+            ====================================== -->
+
+            @else {
+
+                <div class="package-grid">
+
+                    @for (
+                        paquete of paquetes();
+                        track paquete.id
+                    ) {
+
+                        <mat-card class="package-card">
+
+
+                            <!-- IMAGEN -->
+
+                            <div class="package-image">
+
+                                @if (paquete.imagenPrincipalUrl) {
+
+                                    <img
+                                        [src]="paquete.imagenPrincipalUrl"
+                                        [alt]="paquete.nombre">
+
+                                } @else {
+
+                                    <div class="image-placeholder">
+                                        <span>SUMAQ TOURS</span>
+                                    </div>
+
+                                }
+
+                            </div>
+
+
+                            <!-- CABECERA DE TARJETA -->
+
+                            <mat-card-header>
+
+                                <mat-card-title>
+                                    {{ paquete.nombre }}
+                                </mat-card-title>
+
+                            </mat-card-header>
+
+
+                            <!-- CONTENIDO -->
+
+                            <mat-card-content>
+
+                                <div class="package-status">
+
+                                    <span
+                                        class="status-badge"
+                                        [class.active]="paquete.activo"
+                                        [class.inactive]="!paquete.activo">
+
+                                        {{
+                                            paquete.activo
+                                                ? 'ACTIVO'
+                                                : 'INACTIVO'
+                                        }}
+
+                                    </span>
+
+                                </div>
+
+
+                                <p class="package-description">
+                                    {{ paquete.descripcion }}
+                                </p>
+
+
+                                <!-- INFORMACIÓN -->
+
+                                <div class="package-info">
+
+                                    <div class="price-information">
+
+                                        <span>
+                                            PRECIO DEL PAQUETE
+                                        </span>
+
+                                        <strong>
+                                            S/
+                                            {{
+                                                paquete.precio
+                                                    | number:'1.2-2'
+                                            }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </mat-card-content>
+
+
+                            <!-- ACCIONES -->
+
+                            <mat-card-actions>
+
+                                <a
+                                    mat-flat-button
+                                    [routerLink]="[
+                                        '/admin/paquetes',
+                                        paquete.id,
+                                        'editar'
+                                    ]">
+                                    Editar
+                                </a>
+
+
+                                <button
+                                    mat-button
+                                    type="button"
+                                    [disabled]="
+                                        deletingId() === paquete.id ||
+                                        !paquete.activo
+                                    "
+                                    (click)="eliminarPaquete(paquete)">
+
+                                    @if (deletingId() === paquete.id) {
+
+                                        Procesando...
+
+                                    } @else if (!paquete.activo) {
+
+                                        Desactivado
+
+                                    } @else {
+
+                                        Desactivar
+
+                                    }
+
+                                </button>
+
+                            </mat-card-actions>
+
+                        </mat-card>
+
+                    }
+
+                </div>
+
+            }
+
+        </section>
 
     </div>
 
