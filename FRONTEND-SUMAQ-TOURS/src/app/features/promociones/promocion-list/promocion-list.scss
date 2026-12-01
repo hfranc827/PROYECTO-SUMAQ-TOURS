@@ -1,86 +1,499 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+
+  font-family: 'Barlow Condensed', sans-serif;
+
+  background: #ffffff;
+  color: #173e49;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
+
 .promotions-page {
-    min-height:
-        calc(100vh - 72px);
+  width: 100%;
+  min-height: calc(100vh - 76px);
 
-    padding:
-        80px 24px;
+  padding-bottom: 100px;
 
-    background: #f7f7f5;
+  background: #ffffff;
 }
 
-.container {
-    width: min(1200px,
-            100%);
 
-    margin: 0 auto;
-}
+/* =========================================
+   CABECERA PRINCIPAL
+========================================= */
 
-.page-heading {
-    max-width: 760px;
+.page-hero {
+  position: relative;
 
-    margin-bottom: 48px;
+  padding: 125px 24px 66px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
 }
 
 .eyebrow {
-    display: block;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
-    margin-bottom: 12px;
+  margin-bottom: 17px;
 
-    font-size: 0.75rem;
-    font-weight: 700;
+  color: #80b77e;
 
-    letter-spacing: 0.18em;
-
-    opacity: 0.55;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
 }
 
-h1 {
-    margin:
-        0 0 18px;
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
 
-    font-size: clamp(2.5rem,
-            6vw,
-            5rem);
+  width: 43px;
+  height: 2px;
 
-    line-height: 0.95;
+  background: #80b77e;
 }
 
-.page-heading p {
-    margin: 0;
+.page-hero h1 {
+  margin: 0 0 13px;
 
-    max-width: 620px;
+  color: #173e49;
 
-    color: #666;
+  font-family: 'Barlow Condensed', sans-serif;
 
-    font-size: 1.1rem;
+  font-size: clamp(3.2rem, 6vw, 4.7rem);
+  font-weight: 800;
 
-    line-height: 1.7;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
+
+.page-hero p {
+  max-width: 690px;
+
+  margin: 0 auto;
+
+  color: #71808a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+
+/* =========================================
+   DECORACIÓN DEL HERO
+========================================= */
+
+.hero-decoration {
+  width: 55px;
+  height: 4px;
+
+  margin-top: 29px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #e7f0e7;
+}
+
+.hero-decoration span {
+  display: block;
+
+  width: 27px;
+  height: 100%;
+
+  margin: 0 auto;
+
+  border-radius: inherit;
+
+  background: #80b77e;
+}
+
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.promotions-container {
+  width: min(1440px, calc(100% - 84px));
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CABECERA DEL LISTADO
+========================================= */
+
+.list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.heading-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.section-label {
+  color: #80b77e;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+}
+
+.list-heading h2 {
+  margin: 0;
+
+  color: #173e49;
+
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.promotion-count {
+  padding-bottom: 5px;
+
+  color: #87949a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   GRID DE PROMOCIONES
+========================================= */
 
 .promotion-grid {
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(auto-fit,
-            minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    gap: 28px;
+  gap: 26px;
+
+  align-items: stretch;
 }
+
+/* Evita que las tarjetas desborden el grid */
+.promotion-grid app-promocion-card {
+  display: block;
+  min-width: 0;
+}
+
+
+/* =========================================
+   ESTADOS GENERALES
+========================================= */
 
 .state {
-    min-height: 350px;
+  min-height: 380px;
 
-    display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-    place-items: center;
+  gap: 15px;
 
-    align-content: center;
-
-    gap: 18px;
-
-    text-align: center;
+  text-align: center;
 }
 
+.state h2 {
+  margin: 0;
+
+  color: #173e49;
+
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.state p {
+  max-width: 440px;
+
+  margin: 0;
+
+  color: #71808a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   ICONO DE ESTADO
+========================================= */
+
+.state-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #edf5ed;
+
+  color: #08705f;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.state-icon svg {
+  width: 27px;
+  height: 27px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.error-icon {
+  background: #fff0ee;
+  color: #b42318;
+}
+
+
+/* =========================================
+   ESTADO DE CARGA
+========================================= */
+
+.loading-state ::ng-deep .mdc-circular-progress__determinate-circle,
+.loading-state ::ng-deep .mdc-circular-progress__indeterminate-circle-graphic {
+  stroke: #08705f !important;
+}
+
+
+/* =========================================
+   ESTADO DE ERROR
+========================================= */
+
 .error {
-    color: #9c1c1c;
+  color: #b42318 !important;
+}
+
+
+/* =========================================
+   BOTÓN REINTENTAR
+========================================= */
+
+.retry-button {
+  min-width: 130px;
+
+  margin-top: 8px;
+
+  border-radius: 30px !important;
+
+  background: #08705f !important;
+  color: #ffffff !important;
+
+  font-family: 'Barlow Condensed', sans-serif;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  box-shadow: none !important;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.retry-button:hover {
+  background: #07594e !important;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .promotions-container {
+    width: calc(100% - 56px);
+  }
+
+  .promotion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET PEQUEÑA
+========================================= */
+
+@media (max-width: 768px) {
+
+  .page-hero {
+    padding: 65px 22px 52px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.8rem, 8vw, 3.8rem);
+  }
+
+  .page-hero p {
+    font-size: 0.95rem;
+  }
+
+  .promotions-container {
+    width: calc(100% - 40px);
+  }
+
+  .promotion-grid {
+    gap: 18px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MÓVIL
+========================================= */
+
+@media (max-width: 560px) {
+
+  .promotions-page {
+    padding-bottom: 65px;
+  }
+
+  .page-hero {
+    padding: 53px 20px 42px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 24px;
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+  }
+
+  .page-hero p {
+    max-width: 350px;
+
+    font-size: 0.88rem;
+  }
+
+  .hero-decoration {
+    margin-top: 22px;
+  }
+
+  .promotions-container {
+    width: calc(100% - 34px);
+  }
+
+  .list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+  }
+
+  .list-heading h2 {
+    font-size: 2.2rem;
+  }
+
+  .promotion-count {
+    font-size: 0.72rem;
+  }
+
+  .promotion-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+}
+
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .page-hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .promotions-container {
+    width: calc(100% - 28px);
+  }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .retry-button {
+    transition: none;
+  }
+
+  .retry-button:hover {
+    transform: none;
+  }
+
 }

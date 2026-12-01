@@ -1,3 +1,4 @@
+
 import {
   Component,
   inject,
@@ -38,25 +39,18 @@ import {
   templateUrl: './promocion-list.html',
   styleUrl: './promocion-list.scss'
 })
-export class PromocionList
-  implements OnInit {
+export class PromocionList implements OnInit {
 
-  private readonly promocionService =
-    inject(Promocion);
+  private readonly promocionService = inject(Promocion);
 
+  readonly promociones = signal<PromocionResponse[]>([]);
 
-  readonly promociones =
-    signal<PromocionResponse[]>([]);
+  readonly loading = signal(true);
 
-  readonly loading =
-    signal(true);
-
-  readonly errorMessage =
-    signal('');
+  readonly errorMessage = signal('');
 
 
   ngOnInit(): void {
-
     this.cargarPromociones();
   }
 
@@ -64,9 +58,7 @@ export class PromocionList
   cargarPromociones(): void {
 
     this.loading.set(true);
-
     this.errorMessage.set('');
-
 
     this.promocionService
       .listarVigentes()
@@ -74,9 +66,7 @@ export class PromocionList
 
         next: promociones => {
 
-          this.promociones.set(
-            promociones
-          );
+          this.promociones.set(promociones);
 
           this.loading.set(false);
         },
@@ -96,6 +86,7 @@ export class PromocionList
         }
 
       });
+
   }
 
 }
