@@ -1,286 +1,277 @@
+
 <section class="tours-page">
 
-    <!-- CABECERA -->
+    <!-- ENCABEZADO -->
 
     <header class="page-hero">
-
         <span class="eyebrow">
-            SUMAQ TOURS · EXPLORA EL PERÚ
+            SUMAQ TOURS · EXPERIENCIAS DEL PERÚ
         </span>
 
-        <h1>
-            Tours y experiencias
-        </h1>
+        <h1>Explora nuestros tours</h1>
 
         <p>
-            Descubre actividades únicas
-            en los mejores destinos del Perú.
+            Encuentra tu próxima aventura y descubre experiencias
+            inolvidables en los mejores destinos del Perú.
         </p>
 
+        <span class="hero-divider"></span>
     </header>
 
-
-    <!-- BUSCADOR -->
+    <!-- BUSCADOR GLASSMORPHISM -->
 
     <section class="search-section">
-
         <div class="search-box">
 
-
-            <div class="search-input">
-
-                <span class="search-icon">
-
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-
-                        <circle cx="11" cy="11" r="7"></circle>
-
-                        <path d="m20 20-3.5-3.5"></path>
-
-                    </svg>
-
-                </span>
-
-
-                <input type="search" placeholder="Buscar destino o tour..." [value]="textoBusqueda()" (input)="
-                        actualizarBusqueda(
-                            $any($event.target).value
-                        )
-                    ">
-
+            <div class="search-heading">
+                <span class="search-kicker">ENCUENTRA TU EXPERIENCIA</span>
+                <h2>¿Qué te gustaría explorar?</h2>
+                <p>Busca por destino, actividad o nombre del tour.</p>
             </div>
 
+            <div class="search-controls">
 
-            <div class="price-filter">
+                <label class="search-field">
+                    <span class="field-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                        </svg>
+                    </span>
 
-                <select [value]="filtroPrecio()" (change)="
-                        actualizarFiltro(
-                            $any($event.target).value
-                        )
-                    ">
+                    <span class="field-content">
+                        <span class="field-label">DESTINO O EXPERIENCIA</span>
+                        <input
+                            type="search"
+                            placeholder="Ej. Arequipa, Cusco..."
+                            aria-label="Buscar tours por destino o nombre"
+                            [value]="textoBusqueda()"
+                            (input)="actualizarBusqueda($any($event.target).value)"
+                            (keyup.enter)="aplicarBusqueda()"
+                        >
+                    </span>
+                </label>
 
-                    <option value="TODOS">
-                        Filtrar por precio
-                    </option>
+                <label class="search-field price-field">
+                    <span class="field-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2v20"></path>
+                            <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </span>
 
-                    <option value="MENOR">
-                        Menor precio
-                    </option>
+                    <span class="field-content">
+                        <span class="field-label">RANGO DE PRECIO</span>
+                        <select
+                            [value]="filtroPrecio()"
+                            (change)="actualizarFiltro($any($event.target).value)"
+                            aria-label="Filtrar tours por precio"
+                        >
+                            <option value="TODOS">Todos los precios</option>
+                            <option value="MENOR">Menor precio</option>
+                            <option value="MAYOR">Mayor precio</option>
+                            <option value="HASTA_150">Hasta S/ 150</option>
+                            <option value="150_300">S/ 151 - S/ 300</option>
+                            <option value="MAS_300">Más de S/ 300</option>
+                        </select>
+                    </span>
+                </label>
 
-                    <option value="MAYOR">
-                        Mayor precio
-                    </option>
+                <div class="search-actions">
+                    <button
+                        type="button"
+                        class="search-button"
+                        (click)="aplicarBusqueda()"
+                    >
+                        Buscar
+                        <span class="button-arrow">→</span>
+                    </button>
 
-                    <option value="HASTA_150">
-                        Hasta S/ 150
-                    </option>
-
-                    <option value="150_300">
-                        S/ 151 - S/ 300
-                    </option>
-
-                    <option value="MAS_300">
-                        Más de S/ 300
-                    </option>
-
-                </select>
+                    <button
+                        type="button"
+                        class="clear-button"
+                        (click)="limpiarFiltros()"
+                    >
+                        Limpiar filtros
+                    </button>
+                </div>
 
             </div>
-
-
-            <button mat-flat-button type="button" class="search-button">
-                Buscar
-            </button>
-
         </div>
-
     </section>
 
+    <!-- LISTADO -->
 
-    <!-- CONTENIDO -->
-
-    <div class="tours-container">
+    <main class="tours-container">
 
         @if (loading()) {
 
-        <div class="state">
-
-            <mat-spinner diameter="44"></mat-spinner>
-
-            <p>
-                Buscando experiencias...
-            </p>
-
-        </div>
+            <section class="state">
+                <mat-spinner diameter="46"></mat-spinner>
+                <h2>Descubriendo experiencias</h2>
+                <p>Estamos preparando los mejores tours para ti.</p>
+            </section>
 
         } @else if (errorMessage()) {
 
-        <div class="state">
+            <section class="state error-state">
+                <div class="state-icon">!</div>
+                <h2>No pudimos cargar los tours</h2>
+                <p>{{ errorMessage() }}</p>
 
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
-
-            <button mat-flat-button type="button" (click)="cargarTours()">
-                Reintentar
-            </button>
-
-        </div>
-
-        } @else {
-
-        <div class="list-heading">
-
-            <h2>
-                Tours turísticos
-            </h2>
-
-            <span class="tour-count">
-
-                {{ toursFiltrados().length }}
-
-                {{
-                toursFiltrados().length === 1
-                ? 'tour'
-                : 'tours'
-                }}
-
-            </span>
-
-        </div>
-
-
-        @if (
-        toursFiltrados().length === 0
-        ) {
-
-        <div class="state empty-state">
-
-            <h3>
-                No encontramos tours
-            </h3>
-
-            <p>
-                Intenta buscar otro destino
-                o cambia el filtro de precio.
-            </p>
-
-        </div>
+                <button
+                    type="button"
+                    class="state-button"
+                    (click)="cargarTours()"
+                >
+                    Intentar nuevamente
+                </button>
+            </section>
 
         } @else {
 
-        <div class="tour-grid">
+            <div class="list-heading">
+                <div class="list-heading-info">
+                    <span class="list-eyebrow">DESCUBRE NUEVAS EXPERIENCIAS</span>
+                    <h2>Tours turísticos</h2>
+                    <p>Aventuras y experiencias para descubrir el Perú.</p>
+                </div>
 
-            @for (
-            tour of toursFiltrados();
-            track tour.id
-            ) {
+                <div class="tour-count">
+                    <strong>{{ toursFiltrados().length }}</strong>
+                    <span>
+                        {{
+                            toursFiltrados().length === 1
+                                ? 'experiencia disponible'
+                                : 'experiencias disponibles'
+                        }}
+                    </span>
+                </div>
+            </div>
 
-            <article class="tour-card">
+            @if (toursFiltrados().length === 0) {
 
-                <!-- IMAGEN -->
-
-                <div class="tour-image-wrapper">
-
-                    @if (
-                    tour.imagenPrincipalUrl
-                    ) {
-
-                    <img [src]="tour.imagenPrincipalUrl" [alt]="tour.nombre" class="tour-image">
-
-                    } @else {
-
-                    <div class="image-placeholder">
-                        IMAGEN DEL TOUR
+                <section class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-4-4"></path>
+                            <path d="M8 11h6"></path>
+                        </svg>
                     </div>
+
+                    <h3>No encontramos experiencias</h3>
+                    <p>
+                        No hay tours que coincidan con tu búsqueda.
+                        Prueba con otro destino o modifica el precio.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="reset-button"
+                        (click)="limpiarFiltros()"
+                    >
+                        Ver todos los tours
+                    </button>
+                </section>
+
+            } @else {
+
+                <div class="tour-grid">
+
+                    @for (tour of toursFiltrados(); track tour.id) {
+
+                        <article class="tour-card">
+
+                            <!-- IMAGEN -->
+
+                            <div class="tour-image-wrapper">
+
+                                @if (tour.imagenPrincipalUrl) {
+                                    <img
+                                        [src]="tour.imagenPrincipalUrl"
+                                        [alt]="tour.nombre"
+                                        class="tour-image"
+                                        loading="lazy"
+                                    >
+                                } @else {
+                                    <div class="image-placeholder">
+                                        <span>SUMAQ TOURS</span>
+                                        <small>Imagen del tour</small>
+                                    </div>
+                                }
+
+                                <span class="activity-badge">
+                                    {{ tour.tipoActividad }}
+                                </span>
+
+                            </div>
+
+                            <!-- CONTENIDO -->
+
+                            <div class="tour-content">
+
+                                <span class="destination">
+                                    {{ tour.destinoNombre }}
+                                </span>
+
+                                <h3>{{ tour.nombre }}</h3>
+
+                                <p class="tour-description">
+                                    {{ tour.descripcion }}
+                                </p>
+
+                                <!-- CARACTERÍSTICAS -->
+
+                                <div class="tour-meta">
+
+                                    <span class="meta-item">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <path d="M12 7v5l3 2"></path>
+                                        </svg>
+                                        {{ tour.duracionHoras }} h
+                                    </span>
+
+                                    <span class="difficulty">
+                                        {{ tour.nivelDificultad }}
+                                    </span>
+
+                                </div>
+
+                                <!-- PRECIO Y BOTÓN -->
+
+                                <div class="tour-footer">
+
+                                    <div class="price">
+                                        <span>DESDE</span>
+                                        <strong>
+                                            S/ {{ tour.precio | number:'1.0-2' }}
+                                        </strong>
+                                    </div>
+
+                                    <a
+                                        class="detail-button"
+                                        [routerLink]="['/tours', tour.id]"
+                                    >
+                                        Ver detalle
+                                        <span class="button-arrow">→</span>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
 
                     }
 
-
-                    <span class="activity-badge">
-                        {{ tour.tipoActividad }}
-                    </span>
-
                 </div>
-
-
-                <!-- INFORMACIÓN -->
-
-                <div class="tour-content">
-
-                    <span class="destination">
-                        {{ tour.destinoNombre }}
-                    </span>
-
-
-                    <h3>
-                        {{ tour.nombre }}
-                    </h3>
-
-
-                    <div class="tour-meta">
-
-                        <span>
-
-                            <span class="clock-icon">
-
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="9"></circle>
-
-                                    <path d="M12 7v5l3 2"></path>
-
-                                </svg>
-
-                            </span>
-
-                            {{ tour.duracionHoras }} h
-
-                        </span>
-
-
-                        <span>
-                            {{ tour.nivelDificultad }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="price">
-
-                        <span>
-                            Desde
-                        </span>
-
-                        <strong>
-                            S/
-                            {{
-                            tour.precio
-                            | number:'1.0-2'
-                            }}
-                        </strong>
-
-                    </div>
-
-
-                    <a mat-flat-button class="detail-button" [routerLink]="[
-                            '/tours',
-                            tour.id
-                        ]">
-                        Ver detalle
-                    </a>
-
-                </div>
-
-            </article>
 
             }
 
-        </div>
-
         }
 
-        }
-
-    </div>
+    </main>
 
 </section>

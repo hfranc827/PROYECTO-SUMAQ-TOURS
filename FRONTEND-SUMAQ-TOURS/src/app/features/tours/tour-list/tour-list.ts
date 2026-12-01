@@ -1,3 +1,4 @@
+
 import {
   Component,
   computed,
@@ -15,10 +16,6 @@ import {
 } from '@angular/router';
 
 import {
-  MatButtonModule
-} from '@angular/material/button';
-
-import {
   MatProgressSpinnerModule
 } from '@angular/material/progress-spinner';
 
@@ -32,12 +29,12 @@ import {
 
 
 type FiltroPrecio =
-  'TODOS' |
-  'MENOR' |
-  'MAYOR' |
-  'HASTA_150' |
-  '150_300' |
-  'MAS_300';
+  | 'TODOS'
+  | 'MENOR'
+  | 'MAYOR'
+  | 'HASTA_150'
+  | '150_300'
+  | 'MAS_300';
 
 
 @Component({
@@ -46,149 +43,133 @@ type FiltroPrecio =
   imports: [
     CommonModule,
     RouterLink,
-    MatButtonModule,
     MatProgressSpinnerModule
   ],
 
   templateUrl: './tour-list.html',
   styleUrl: './tour-list.scss'
 })
-export class TourList
-  implements OnInit {
+export class TourList implements OnInit {
 
-  private readonly tourService =
-    inject(Tour);
+  private readonly tourService = inject(Tour);
 
+  // =========================================
+  // ESTADOS
+  // =========================================
 
-  readonly tours =
-    signal<TourResponse[]>([]);
+  readonly tours = signal<TourResponse[]>([]);
 
-  readonly loading =
-    signal(true);
+  readonly loading = signal(true);
 
-  readonly errorMessage =
-    signal('');
+  readonly errorMessage = signal('');
 
-  readonly textoBusqueda =
-    signal('');
+  readonly textoBusqueda = signal('');
 
-  readonly filtroPrecio =
-    signal<FiltroPrecio>(
-      'TODOS'
-    );
+  readonly filtroPrecio = signal<FiltroPrecio>('TODOS');
 
 
-  readonly toursFiltrados =
-    computed(() => {
+  // =========================================
+  // TOURS FILTRADOS
+  // =========================================
 
-      const texto =
-        this.textoBusqueda()
-          .trim()
-          .toLowerCase();
+  readonly toursFiltrados = computed(() => {
 
-      const filtro =
-        this.filtroPrecio();
+    const texto = this.textoBusqueda()
+      .trim()
+      .toLowerCase();
 
+    const filtro = this.filtroPrecio();
 
-      let resultado =
-        this.tours()
-          .filter(tour => {
+    let resultado = this.tours().filter(tour => {
 
-            if (!texto) {
-              return true;
-            }
-
-
-            return (
-              tour.nombre
-                .toLowerCase()
-                .includes(texto)
-              ||
-              tour.destinoNombre
-                .toLowerCase()
-                .includes(texto)
-              ||
-              tour.descripcion
-                .toLowerCase()
-                .includes(texto)
-              ||
-              tour.tipoActividad
-                .toLowerCase()
-                .includes(texto)
-            );
-          });
-
-
-      switch (filtro) {
-
-        case 'MENOR':
-
-          resultado =
-            [...resultado]
-              .sort(
-                (a, b) =>
-                  a.precio - b.precio
-              );
-
-          break;
-
-
-        case 'MAYOR':
-
-          resultado =
-            [...resultado]
-              .sort(
-                (a, b) =>
-                  b.precio - a.precio
-              );
-
-          break;
-
-
-        case 'HASTA_150':
-
-          resultado =
-            resultado.filter(
-              tour =>
-                tour.precio <= 150
-            );
-
-          break;
-
-
-        case '150_300':
-
-          resultado =
-            resultado.filter(
-              tour =>
-                tour.precio > 150 &&
-                tour.precio <= 300
-            );
-
-          break;
-
-
-        case 'MAS_300':
-
-          resultado =
-            resultado.filter(
-              tour =>
-                tour.precio > 300
-            );
-
-          break;
+      if (!texto) {
+        return true;
       }
 
+      const nombre = (tour.nombre ?? '').toLowerCase();
+      const destino = (tour.destinoNombre ?? '').toLowerCase();
+      const descripcion = (tour.descripcion ?? '').toLowerCase();
+      const actividad = (tour.tipoActividad ?? '').toLowerCase();
 
-      return resultado;
+      return (
+        nombre.includes(texto) ||
+        destino.includes(texto) ||
+        descripcion.includes(texto) ||
+        actividad.includes(texto)
+      );
+
     });
 
 
-  ngOnInit(): void {
+    // FILTROS DE PRECIO
 
+    switch (filtro) {
+
+      case 'MENOR':
+
+        resultado = [...resultado].sort(
+          (a, b) => a.precio - b.precio
+        );
+
+        break;
+
+
+      case 'MAYOR':
+
+        resultado = [...resultado].sort(
+          (a, b) => b.precio - a.precio
+        );
+
+        break;
+
+
+      case 'HASTA_150':
+
+        resultado = resultado.filter(
+          tour => tour.precio <= 150
+        );
+
+        break;
+
+
+      case '150_300':
+
+        resultado = resultado.filter(
+          tour =>
+            tour.precio > 150 &&
+            tour.precio <= 300
+        );
+
+        break;
+
+
+      case 'MAS_300':
+
+        resultado = resultado.filter(
+          tour => tour.precio > 300
+        );
+
+        break;
+
+    }
+
+    return resultado;
+
+  });
+
+
+  // =========================================
+  // INICIALIZACIÓN
+  // =========================================
+
+  ngOnInit(): void {
     this.cargarTours();
   }
 
+
+  // =========================================
+  // CARGAR TOURS DESDE EL BACKEND
+  // =========================================
 
   cargarTours(): void {
 
@@ -196,55 +177,96 @@ export class TourList
 
     this.errorMessage.set('');
 
+    this.tourService.listarPublicos().subscribe({
 
-    this.tourService
-      .listarPublicos()
-      .subscribe({
+      next: tours => {
 
-        next: tours => {
+        this.tours.set(tours);
 
-          this.tours.set(
-            tours
-          );
+        this.loading.set(false);
 
-          this.loading.set(false);
-        },
+      },
 
-        error: error => {
+      error: error => {
 
-          console.error(
-            'Error cargando tours:',
-            error
-          );
+        console.error(
+          'Error cargando tours:',
+          error
+        );
 
-          this.loading.set(false);
+        this.loading.set(false);
 
-          this.errorMessage.set(
-            'No fue posible cargar los tours.'
-          );
-        }
+        this.errorMessage.set(
+          'No fue posible cargar los tours. Inténtalo nuevamente.'
+        );
 
-      });
+      }
+
+    });
+
   }
 
 
-  actualizarBusqueda(
-    valor: string
-  ): void {
+  // =========================================
+  // ACTUALIZAR BÚSQUEDA
+  // =========================================
 
-    this.textoBusqueda.set(
-      valor
-    );
+  actualizarBusqueda(valor: string): void {
+
+    this.textoBusqueda.set(valor);
+
   }
 
 
-  actualizarFiltro(
-    valor: string
-  ): void {
+  // =========================================
+  // APLICAR BÚSQUEDA
+  // =========================================
 
-    this.filtroPrecio.set(
-      valor as FiltroPrecio
+  aplicarBusqueda(): void {
+
+    this.textoBusqueda.update(
+      valor => valor.trim()
     );
+
+  }
+
+
+  // =========================================
+  // ACTUALIZAR FILTRO DE PRECIO
+  // =========================================
+
+  actualizarFiltro(valor: string): void {
+
+    const filtrosValidos: FiltroPrecio[] = [
+      'TODOS',
+      'MENOR',
+      'MAYOR',
+      'HASTA_150',
+      '150_300',
+      'MAS_300'
+    ];
+
+    if (filtrosValidos.includes(valor as FiltroPrecio)) {
+
+      this.filtroPrecio.set(
+        valor as FiltroPrecio
+      );
+
+    }
+
+  }
+
+
+  // =========================================
+  // LIMPIAR FILTROS
+  // =========================================
+
+  limpiarFiltros(): void {
+
+    this.textoBusqueda.set('');
+
+    this.filtroPrecio.set('TODOS');
+
   }
 
 }
