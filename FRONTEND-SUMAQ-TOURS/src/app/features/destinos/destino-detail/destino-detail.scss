@@ -1,692 +1,1168 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   01. CONFIGURACIÓN GENERAL
+========================================= */
+
 :host {
-    display: block;
+  display: block;
+  width: 100%;
+  min-height: 100%;
 
-    background: #fbf7ed;
+  background: #ffffff;
+  color: #173e49;
 
-    color: #17251f;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
-
-/* =========================
-   PÁGINA
-   ========================= */
+* {
+  box-sizing: border-box;
+}
 
 .destination-detail {
-    min-height:
-        calc(100vh - 76px);
+  width: 100%;
+  min-height: calc(100vh - 76px);
 
-    padding:
-        28px 0 90px;
+  padding: 112px 0 100px;
 
-    background: #fbf7ed;
+  background: #ffffff;
 }
-
 
 .detail-container {
-    width: min(1340px,
-            calc(100% - 64px));
-
-    margin: 0 auto;
+  width: min(1440px, calc(100% - 84px));
+  margin: 0 auto;
 }
 
-
-/* =========================
-   BREADCRUMB
-   ========================= */
+/* =========================================
+   02. BREADCRUMB
+========================================= */
 
 .breadcrumb {
-    margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 
-    display: flex;
+  gap: 15px;
 
-    align-items: center;
+  margin-bottom: 34px;
 
-    gap: 12px;
+  color: #8b999d;
 
-    color: #929995;
-
-    font-size: 0.77rem;
-
-    font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 
-.breadcrumb a {
-    color: #08705f;
+  color: #08705f;
+  text-decoration: none;
 
-    font-weight: 800;
-
-    text-decoration: none;
+  transition: color 250ms ease;
 }
 
-
-.breadcrumb a:hover {
-    text-decoration: underline;
+.back-link:hover {
+  color: #064b40;
 }
 
+.back-icon {
+  width: 34px;
+  height: 34px;
 
-/* =========================
-   GRID PRINCIPAL
-   ========================= */
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #dcebe4;
+  border-radius: 50%;
+
+  background: #f3f8f4;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.back-icon svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-link:hover .back-icon {
+  background: #08705f;
+  border-color: #08705f;
+  color: #ffffff;
+
+  transform: translateX(-3px);
+}
+
+.breadcrumb-separator {
+  color: #c7d5ce;
+  font-size: 1.1rem;
+}
+
+.breadcrumb-current {
+  color: #71808a;
+}
+
+/* =========================================
+   03. DISTRIBUCIÓN PRINCIPAL
+========================================= */
 
 .detail-grid {
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        minmax(0, 1.15fr) minmax(390px, 0.78fr);
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(370px, 0.82fr);
 
-    gap: 36px;
+  gap: 46px;
 
-    align-items: start;
+  align-items: center;
 }
 
-
-/* =========================
-   GALERÍA
-   ========================= */
-
-.gallery-column {
-    min-width: 0;
+.gallery-column,
+.info-column {
+  min-width: 0;
 }
 
+/* =========================================
+   04. IMAGEN PRINCIPAL
+========================================= */
 
 .main-image {
-    width: 100%;
+  position: relative;
 
-    aspect-ratio:
-        1.52 / 1;
+  width: 100%;
+  aspect-ratio: 1.45 / 1;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border-radius: 12px;
+  border-radius: 25px;
 
-    background: #d6dfda;
+  background: #e3ece7;
+
+  box-shadow: 0 14px 38px rgba(23, 62, 73, 0.1);
 }
-
 
 .main-image img {
-    width: 100%;
-    height: 100%;
+  display: block;
 
-    display: block;
+  width: 100%;
+  height: 100%;
 
-    object-fit: cover;
+  object-fit: cover;
+
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
+.main-image:hover img {
+  transform: scale(1.035);
+}
+
+.image-gradient {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(5, 34, 34, 0.42) 0%,
+    rgba(5, 34, 34, 0.08) 30%,
+    transparent 58%
+  );
+
+  pointer-events: none;
+}
 
 .image-placeholder {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    background:
-        linear-gradient(135deg,
-            #d4dfd8,
-            #a8c1b5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-    display: grid;
+  gap: 10px;
 
-    place-items: center;
+  background: linear-gradient(135deg, #174f48, #91b69b);
 
-    align-content: center;
-
-    gap: 7px;
-
-    color: #557068;
-
-    text-align: center;
+  color: #ffffff;
+  text-align: center;
 }
-
 
 .image-placeholder span {
-    font-size: 0.75rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.14em;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
 }
-
 
 .image-placeholder small {
-    opacity: 0.72;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  opacity: 0.85;
 }
 
+.image-caption {
+  position: absolute;
+  z-index: 2;
 
-.thumbnail-grid {
-    margin-top: 12px;
+  left: 20px;
+  bottom: 20px;
 
-    display: grid;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
-    grid-template-columns:
-        repeat(4,
-            minmax(0, 1fr));
+  padding: 12px 18px;
 
-    gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.23);
+
+  color: #ffffff;
+
+  font-size: 0.98rem;
+  font-weight: 700;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
 }
 
+.caption-dot {
+  width: 9px;
+  height: 9px;
 
-.thumbnail {
-    height: 86px;
+  flex-shrink: 0;
 
-    overflow: hidden;
+  border-radius: 50%;
 
-    border:
-        2px solid transparent;
+  background: #d5ff9c;
 
-    border-radius: 8px;
-
-    background: #dce4df;
+  box-shadow: 0 0 9px rgba(213, 255, 156, 0.7);
 }
 
-
-.thumbnail.active {
-    border-color: #08705f;
-}
-
-
-.thumbnail img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-}
-
-
-.thumbnail-placeholder {
-    width: 100%;
-    height: 100%;
-
-    background:
-        linear-gradient(135deg,
-            #e0e7e3,
-            #bdcec5);
-
-    display: grid;
-
-    place-items: center;
-
-    color: #70867d;
-
-    font-size: 0.6rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.1em;
-}
-
-
-/* =========================
-   INFORMACIÓN
-   ========================= */
+/* =========================================
+   05. INFORMACIÓN DEL DESTINO
+========================================= */
 
 .info-column {
-    min-width: 0;
+  width: 100%;
 
-    padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 8px 0;
 }
-
 
 .location-label {
-    display: block;
+  display: block;
+  margin-bottom: 12px;
 
-    margin-bottom: 12px;
+  color: #80b77e;
 
-    color: #a66e18;
+  font-size: 0.84rem;
+  font-weight: 800;
 
-    font-size: 0.72rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.14em;
+  letter-spacing: 0.17em;
 }
 
+.info-column > h1 {
+  margin: 0 0 16px;
 
-.info-column>h1 {
-    margin:
-        0 0 15px;
+  color: #173e49;
 
-    color: #17251f;
+  font-size: clamp(3.5rem, 5vw, 5.3rem);
+  font-weight: 800;
 
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-size: clamp(2.8rem,
-            5vw,
-            4.7rem);
-
-    line-height: 0.95;
-
-    letter-spacing:
-        -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
-
-
-/* UBICACIÓN */
 
 .destination-location {
-    display: flex;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
-    align-items: center;
+  color: #71808a;
 
-    gap: 8px;
-
-    color: #75817c;
-
-    font-size: 0.82rem;
-
-    font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
-
 
 .destination-location svg {
-    width: 19px;
-    height: 19px;
+  width: 21px;
+  height: 21px;
 
-    fill: none;
+  flex-shrink: 0;
 
-    stroke: #08705f;
+  fill: none;
+  stroke: #08705f;
+  stroke-width: 2;
 
-    stroke-width: 2;
-
-    stroke-linecap: round;
-
-    stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
+/* =========================================
+   06. SEPARADOR
+========================================= */
 
 .divider {
-    height: 1px;
+  width: 100%;
+  height: 1px;
 
-    margin:
-        24px 0;
+  margin: 27px 0;
 
-    background: #e6e1d8;
+  background: #e5ece8;
 }
 
+/* =========================================
+   07. DESCRIPCIÓN
+========================================= */
 
-/* =========================
-   DESCRIPCIÓN
-   ========================= */
+.description-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #80b77e;
+
+  font-size: 0.78rem;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
 
 .description-section h2 {
-    margin:
-        0 0 13px;
+  margin: 0 0 13px;
 
-    color: #17251f;
+  color: #173e49;
 
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
+  font-size: 2.15rem;
+  font-weight: 800;
 
-    font-size: 1.55rem;
+  line-height: 1.08;
 }
-
 
 .description-section p {
-    margin: 0;
+  margin: 0;
 
-    color: #69736f;
+  color: #71808a;
 
-    font-size: 0.9rem;
+  font-family: Arial, Helvetica, sans-serif;
 
-    line-height: 1.8;
+  font-size: 0.94rem;
+  line-height: 1.9;
 }
 
-
-/* =========================
-   RESUMEN
-   ========================= */
+/* =========================================
+   08. RESUMEN
+========================================= */
 
 .destination-summary {
-    margin-top: 28px;
+  display: grid;
 
-    padding:
-        18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    border-top:
-        1px solid #e6e1d8;
+  gap: 13px;
 
-    border-bottom:
-        1px solid #e6e1d8;
+  margin-top: 29px;
+  padding: 22px 0;
 
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
-
-    gap: 24px;
+  border-top: 1px solid #e5ece8;
+  border-bottom: 1px solid #e5ece8;
 }
 
+.summary-item {
+  min-width: 0;
 
-.destination-summary div {
-    display: grid;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 
-    gap: 6px;
+  padding: 12px;
+
+  border-radius: 15px;
+
+  background: #f6faf7;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
 }
 
-
-.destination-summary span {
-    color: #a66e18;
-
-    font-size: 0.62rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.1em;
+.summary-item:hover {
+  background: #edf6ef;
+  transform: translateY(-2px);
 }
 
+.summary-icon {
+  width: 43px;
+  height: 43px;
 
-.destination-summary strong {
-    color: #283830;
+  flex-shrink: 0;
 
-    font-size: 0.85rem;
+  display: grid;
+  place-items: center;
 
-    line-height: 1.4;
+  border-radius: 13px;
+
+  background: #e5f2e8;
+  color: #08705f;
 }
 
+.summary-icon svg {
+  width: 21px;
+  height: 21px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.summary-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summary-label {
+  color: #80a18d;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+}
+
+.summary-item strong {
+  color: #173e49;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   09. BOTÓN PRINCIPAL
+========================================= */
 
 .explore-button {
-    width: 100%;
+  width: 100%;
+  min-height: 58px;
 
-    min-height: 43px;
+  margin-top: 25px;
+  padding: 0 24px;
 
-    margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    border-radius:
-        7px !important;
+  gap: 15px;
 
-    background:
-        #08705f !important;
+  border: 1px solid #08705f;
+  border-radius: 12px;
 
-    color:
-        white !important;
+  background: #08705f;
+  color: #ffffff;
 
-    font-weight: 800;
+  text-decoration: none;
 
-    box-shadow: none !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.18rem;
+  font-weight: 800;
+
+  box-shadow: 0 5px 14px rgba(8, 112, 95, 0.1);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
+/* TEXTO DEL BOTÓN */
 
-/* =========================
-   TOURS
-   ========================= */
+.explore-button-text {
+  display: inline-block;
+  line-height: 1.2;
+}
+
+/* CÍRCULO DE LA FLECHA */
+
+.button-arrow {
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  font-size: 1.15rem;
+  line-height: 1;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.button-arrow svg {
+  width: 17px;
+  height: 17px;
+
+  display: block;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explore-button:hover {
+  background: #065649;
+  border-color: #065649;
+
+  color: #ffffff;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 11px 24px rgba(8, 112, 95, 0.19);
+}
+
+.explore-button:hover .button-arrow {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(4px);
+}
+
+.explore-button:focus-visible,
+.back-link:focus-visible,
+.see-all:focus-visible {
+  outline: 3px solid #80b77e;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   10. SECCIÓN DE TOURS
+========================================= */
 
 .destination-tours {
-    margin-top: 72px;
+  margin-top: 92px;
+  padding-top: 58px;
 
-    padding-top: 52px;
-
-    border-top:
-        1px solid #e4ded3;
+  border-top: 1px solid #e5ece8;
 }
-
 
 .section-heading {
-    margin-bottom: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 
-    display: flex;
+  gap: 25px;
 
-    align-items: flex-end;
-
-    justify-content: space-between;
-
-    gap: 28px;
+  margin-bottom: 32px;
 }
 
-
-.section-heading>div {
-    max-width: 680px;
+.section-heading-info {
+  max-width: 720px;
 }
-
 
 .eyebrow {
-    display: block;
+  display: block;
+  margin-bottom: 9px;
 
-    margin-bottom: 8px;
+  color: #80b77e;
 
-    color: #a66e18;
+  font-size: 0.83rem;
+  font-weight: 800;
 
-    font-size: 0.66rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.14em;
+  letter-spacing: 0.17em;
 }
-
 
 .section-heading h2 {
-    margin:
-        0 0 9px;
+  margin: 0 0 10px;
 
-    color: #17251f;
+  color: #173e49;
 
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
+  font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+  font-weight: 800;
 
-    font-size: clamp(2rem,
-            4vw,
-            3rem);
-
-    line-height: 1;
+  line-height: 1;
 }
-
 
 .section-heading p {
-    margin: 0;
+  margin: 0;
 
-    color: #7b8580;
+  color: #71808a;
 
-    font-size: 0.86rem;
+  font-family: Arial, Helvetica, sans-serif;
 
-    line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.7;
 }
 
+/* =========================================
+   11. BOTÓN VER TODOS
+========================================= */
 
 .see-all {
-    color:
-        #08705f !important;
+  flex-shrink: 0;
 
-    font-weight: 800;
+  min-height: 48px;
+  padding: 7px 9px 7px 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  border: 1px solid #c9e1d5;
+  border-radius: 50px;
+
+  background: #ffffff;
+  color: #08705f;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 4px 14px rgba(8, 112, 95, 0.05);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 
+/* CÍRCULO DE LA FLECHA */
 
-.see-all span {
-    margin-left: 7px;
+.see-all-icon {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eaf5ed;
+  color: #08705f;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
 }
 
+.see-all-icon svg {
+  width: 17px;
+  height: 17px;
 
-.tour-grid {
-    display: grid;
+  display: block;
 
-    grid-template-columns:
-        repeat(3,
-            minmax(0, 1fr));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
 
-    gap: 22px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
+/* HOVER */
 
-/* =========================
-   SIN TOURS
-   ========================= */
+.see-all:hover {
+  background: #08705f;
+  border-color: #08705f;
 
-.no-tours {
-    margin-top: 70px;
+  color: #ffffff;
 
-    padding:
-        60px 28px;
+  transform: translateY(-3px);
 
-    border:
-        1px solid #e4ded3;
-
-    border-radius: 12px;
-
-    background: white;
-
-    text-align: center;
+  box-shadow: 0 9px 20px rgba(8, 112, 95, 0.16);
 }
 
+.see-all:hover .see-all-icon {
+  background: #ffffff;
+  color: #08705f;
 
-.no-tours h2 {
-    margin:
-        8px 0 10px;
-
-    color: #17251f;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-size: 2rem;
+  transform: translateX(3px);
 }
 
-
-.no-tours p {
-    margin:
-        0 auto 24px;
-
-    max-width: 500px;
-
-    color: #78827e;
-
-    line-height: 1.6;
-}
-
-
-/* =========================
-   ESTADOS
-   ========================= */
-
-.state {
-    min-height:
-        calc(100vh - 76px);
-
-    padding: 40px;
-
-    background: #fbf7ed;
-
-    display: grid;
-
-    place-items: center;
-
-    align-content: center;
-
-    gap: 18px;
-
-    text-align: center;
-}
-
-
-.state h1 {
-    margin: 0;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-}
-
-
-.state p {
-    margin: 0;
-
-    color: #7d8682;
-}
-
-
-/* =========================
-   RESPONSIVE
-   ========================= */
-
-@media (max-width: 1050px) {
-
-    .detail-grid {
-        grid-template-columns:
-            1fr 390px;
-
-        gap: 28px;
-    }
-
-
-    .tour-grid {
-        grid-template-columns:
-            repeat(2,
-                minmax(0, 1fr));
-    }
-
-}
-
-
-@media (max-width: 850px) {
-
-    .detail-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .info-column {
-        margin-top: 10px;
-    }
-
-
-    .main-image {
-        aspect-ratio:
-            16 / 10;
-    }
-
-}
-
+/* RESPONSIVE */
 
 @media (max-width: 620px) {
+  .see-all {
+    min-height: 44px;
+    padding: 6px 8px 6px 17px;
+    font-size: 1rem;
+  }
 
-    .destination-detail {
-        padding-top: 20px;
-    }
+  .see-all-icon {
+    width: 29px;
+    height: 29px;
+  }
+}
 
+/* =========================================
+   12. GRID DE TOURS
+========================================= */
 
-    .detail-container {
-        width:
-            calc(100% - 36px);
-    }
+.tour-grid {
+  display: grid;
 
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    .thumbnail-grid {
-        gap: 6px;
-    }
+  gap: 25px;
 
+  align-items: stretch;
+}
 
-    .thumbnail {
-        height: 64px;
-    }
+/* =========================================
+   13. SIN TOURS
+========================================= */
 
+.no-tours {
+  margin-top: 80px;
+  padding: 65px 28px;
 
-    .destination-summary {
-        grid-template-columns: 1fr;
-    }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
+  border: 1px solid #e5ece8;
+  border-radius: 23px;
 
-    .section-heading {
-        align-items: flex-start;
+  background: #f7faf8;
 
-        flex-direction: column;
-    }
+  text-align: center;
+}
 
+.no-tours-icon {
+  width: 58px;
+  height: 58px;
 
-    .tour-grid {
-        grid-template-columns: 1fr;
-    }
+  margin-bottom: 15px;
 
+  display: grid;
+  place-items: center;
+
+  border-radius: 18px;
+
+  background: #e5f2e8;
+  color: #08705f;
+}
+
+.no-tours-icon svg {
+  width: 26px;
+  height: 26px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.no-tours h2 {
+  margin: 7px 0 12px;
+
+  color: #173e49;
+
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+.no-tours p {
+  max-width: 500px;
+
+  margin: 0;
+
+  color: #71808a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.no-tours-button {
+  width: auto;
+  min-width: 250px;
+}
+
+/* =========================================
+   14. ESTADOS
+========================================= */
+
+.state {
+  min-height: calc(100vh - 76px);
+
+  padding: 40px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.state h1,
+.state h2 {
+  margin: 0;
+
+  color: #173e49;
+
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.state p {
+  max-width: 450px;
+
+  margin: 0;
+
+  color: #71808a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.state-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #fff0ee;
+  color: #b42318;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.state-button {
+  min-height: 45px;
+
+  margin-top: 5px;
+  padding: 0 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  border-radius: 9px;
+
+  background: #08705f;
+  color: #ffffff;
+
+  font-weight: 800;
+  text-decoration: none;
+
+  transition: background 250ms ease;
+}
+
+.state-button:hover {
+  background: #065649;
+}
+
+/* =========================================
+   15. TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .detail-container {
+    width: calc(100% - 56px);
+  }
+
+  .detail-grid {
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(320px, 0.9fr);
+
+    gap: 30px;
+  }
+
+  .destination-summary {
+    gap: 8px;
+  }
+
+  .summary-item {
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .summary-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   16. TABLET PEQUEÑA
+========================================= */
+
+@media (max-width: 850px) {
+  .destination-detail {
+    padding-top: 90px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .main-image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .info-column {
+    padding: 0;
+  }
+
+  .info-column > h1 {
+    font-size: clamp(3.2rem, 7vw, 4.5rem);
+  }
+
+  .destination-tours {
+    margin-top: 70px;
+  }
+}
+
+/* =========================================
+   17. MÓVIL
+========================================= */
+
+@media (max-width: 620px) {
+  .destination-detail {
+    padding: 76px 0 65px;
+  }
+
+  .detail-container {
+    width: calc(100% - 34px);
+  }
+
+  .breadcrumb {
+    gap: 9px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+  }
+
+  .back-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .main-image {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+
+  .image-caption {
+    left: 12px;
+    bottom: 12px;
+    padding: 9px 13px;
+    font-size: 0.84rem;
+  }
+
+  .info-column > h1 {
+    font-size: 3.25rem;
+  }
+
+  .location-label {
+    font-size: 0.74rem;
+  }
+
+  .destination-location {
+    font-size: 0.88rem;
+  }
+
+  .divider {
+    margin: 22px 0;
+  }
+
+  .description-section h2 {
+    font-size: 1.9rem;
+  }
+
+  .description-section p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .destination-summary {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 17px 0;
+  }
+
+  .summary-item {
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .explore-button {
+    min-height: 53px;
+    font-size: 1.02rem;
+    gap: 11px;
+  }
+
+  .button-arrow {
+    width: 27px;
+    height: 27px;
+  }
+
+  .destination-tours {
+    margin-top: 65px;
+    padding-top: 42px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .section-heading h2 {
+    font-size: 2.65rem;
+  }
+
+  .section-heading p {
+    font-size: 0.88rem;
+  }
+
+  .tour-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .no-tours {
+    margin-top: 55px;
+    padding: 45px 18px;
+  }
+
+  .no-tours h2 {
+    font-size: 2rem;
+  }
+
+  .no-tours-button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   18. MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+  .detail-container {
+    width: calc(100% - 28px);
+  }
+
+  .info-column > h1 {
+    font-size: 2.8rem;
+  }
+
+  .description-section h2 {
+    font-size: 1.7rem;
+  }
+
+  .summary-item strong {
+    font-size: 0.93rem;
+  }
+
+  .section-heading h2 {
+    font-size: 2.3rem;
+  }
+
+  .explore-button {
+    padding: 0 13px;
+    gap: 9px;
+    font-size: 0.98rem;
+  }
+}
+
+/* =========================================
+   19. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-image img,
+  .summary-item,
+  .explore-button,
+  .button-arrow,
+  .back-icon,
+  .breadcrumb a,
+  .see-all-arrow {
+    transition: none;
+  }
+
+  .main-image:hover img,
+  .summary-item:hover,
+  .explore-button:hover,
+  .back-link:hover .back-icon {
+    transform: none;
+  }
 }
