@@ -1,3 +1,4 @@
+
 import {
   Component,
   inject,
@@ -45,40 +46,27 @@ import {
   templateUrl: './promocion-detail.html',
   styleUrl: './promocion-detail.scss'
 })
-export class PromocionDetail
-  implements OnInit {
+export class PromocionDetail implements OnInit {
 
-  private readonly route =
-    inject(ActivatedRoute);
+  private readonly route = inject(ActivatedRoute);
 
-  private readonly router =
-    inject(Router);
+  private readonly router = inject(Router);
 
-  private readonly promocionService =
-    inject(Promocion);
+  private readonly promocionService = inject(Promocion);
 
 
-  readonly promocion =
-    signal<PromocionResponse | null>(
-      null
-    );
+  readonly promocion = signal<PromocionResponse | null>(null);
 
-  readonly loading =
-    signal(true);
+  readonly loading = signal(true);
 
-  readonly errorMessage =
-    signal('');
+  readonly errorMessage = signal('');
 
 
   ngOnInit(): void {
 
-    const idTexto =
-      this.route.snapshot
-        .paramMap
-        .get('id');
+    const idTexto = this.route.snapshot.paramMap.get('id');
 
-    const id =
-      Number(idTexto);
+    const id = Number(idTexto);
 
 
     if (
@@ -87,9 +75,7 @@ export class PromocionDetail
       id <= 0
     ) {
 
-      this.router.navigate([
-        '/promociones'
-      ]);
+      this.router.navigate(['/promociones']);
 
       return;
     }
@@ -99,9 +85,7 @@ export class PromocionDetail
   }
 
 
-  private cargarPromocion(
-    id: number
-  ): void {
+  private cargarPromocion(id: number): void {
 
     this.loading.set(true);
 
@@ -114,9 +98,7 @@ export class PromocionDetail
 
         next: promocion => {
 
-          this.promocion.set(
-            promocion
-          );
+          this.promocion.set(promocion);
 
           this.loading.set(false);
         },
@@ -147,12 +129,11 @@ export class PromocionDetail
         }
 
       });
+
   }
 
 
-  irAlProducto(
-    promocion: PromocionResponse
-  ): void {
+  irAlProducto(promocion: PromocionResponse): void {
 
     const ruta =
       promocion.tipoProducto === 'TOUR'
@@ -164,6 +145,7 @@ export class PromocionDetail
       ruta,
       promocion.productoId
     ]);
+
   }
 
 }
