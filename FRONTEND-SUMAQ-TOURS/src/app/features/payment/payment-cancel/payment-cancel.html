@@ -1,24 +1,45 @@
+
 <section class="payment-cancelled">
 
-    <span class="eyebrow">
-        PAGO CANCELADO
-    </span>
+    <div class="cancelled-card">
 
-    <h1>
-        No se realizó ningún cobro
-    </h1>
+        <div class="cancelled-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+            </svg>
+        </div>
 
-    <p>
-        Cancelaste el proceso de pago
-        antes de finalizarlo.
+        <span class="eyebrow">
+            SUMAQ TOURS · PAGO CANCELADO
+        </span>
 
-        Tu reserva permanece pendiente
-        y puedes intentar pagar nuevamente.
-    </p>
+        <h1>
+            No se realizó ningún cobro
+        </h1>
 
+        <p>
+            Cancelaste el proceso de pago antes de finalizarlo.
+            Tu reserva permanece pendiente y puedes intentar
+            pagar nuevamente cuando lo desees.
+        </p>
 
-    <a mat-flat-button routerLink="/mi-cuenta">
-        Volver a mis reservas
-    </a>
+        <div class="reservation-notice">
+            <span class="notice-icon">i</span>
+            <span>
+                Tu reserva sigue disponible desde tu cuenta.
+            </span>
+        </div>
+
+        <a mat-flat-button routerLink="/mi-cuenta" class="return-button">
+            Volver a mis reservas
+            <span>→</span>
+        </a>
+
+        <span class="support-text">
+            ¿Cambiaste de opinión? Puedes completar tu pago más tarde.
+        </span>
+
+    </div>
 
 </section>

@@ -1,50 +1,164 @@
+
+:host {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .payment-cancelled {
-    min-height:
-        calc(100vh - 72px);
-
-    padding: 60px 24px;
-
+    min-height: calc(100vh - 76px);
+    padding: 45px 20px;
+    background: #f7faf8;
     display: grid;
-
     place-items: center;
-    align-content: center;
+}
 
-    gap: 20px;
-
+.cancelled-card {
+    width: min(100%, 590px);
+    padding: 42px 40px;
+    border: 1px solid #e5ece7;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(23, 62, 73, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    gap: 17px;
+}
 
-    background: #f7f7f5;
+.cancelled-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 3px;
+    border-radius: 17px;
+    background: #fff0ee;
+    color: #b45b50;
+    display: grid;
+    place-items: center;
+
+    svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+    }
 }
 
 .eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-
-    letter-spacing: 0.16em;
-
-    opacity: 0.55;
+    color: #83a985;
+    font-family: 'Barlow Condensed', Arial, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
 }
 
 h1 {
-    max-width: 720px;
-
+    max-width: 470px;
     margin: 0;
-
-    font-size: clamp(2.5rem,
-            7vw,
-            5rem);
-
-    line-height: 0.95;
+    color: #173e49;
+    font-family: 'Barlow Condensed', Arial, sans-serif;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
 }
 
 p {
-    max-width: 570px;
-
+    max-width: 450px;
     margin: 0;
+    color: #788780;
+    font-size: 0.84rem;
+    line-height: 1.75;
+}
 
-    color: #666;
+.reservation-notice {
+    width: 100%;
+    margin-top: 3px;
+    padding: 12px 15px;
+    border: 1px solid #e3ece5;
+    border-radius: 10px;
+    background: #f5f9f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #587467;
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
 
-    line-height: 1.7;
+.notice-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e3eee5;
+    color: #08705f;
+    display: grid;
+    place-items: center;
+    font-size: 0.68rem;
+    font-weight: 900;
+}
 
-    white-space: pre-line;
+.return-button {
+    min-height: 43px;
+    margin-top: 5px;
+    padding: 0 22px !important;
+    border-radius: 9px !important;
+    background: #08705f !important;
+    color: #fff !important;
+    font-size: 0.76rem;
+    font-weight: 800;
+    box-shadow: none !important;
+    transition: background 180ms ease;
+
+    span {
+        margin-left: 9px;
+        font-size: 1rem;
+    }
+
+    &:hover {
+        background: #06594c !important;
+    }
+}
+
+.support-text {
+    color: #9aa49e;
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 600px) {
+    .payment-cancelled {
+        padding: 30px 17px;
+    }
+
+    .cancelled-card {
+        padding: 32px 21px;
+        gap: 15px;
+    }
+
+    .cancelled-icon {
+        width: 51px;
+        height: 51px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    p {
+        font-size: 0.79rem;
+    }
+
+    .return-button {
+        width: 100%;
+    }
 }
