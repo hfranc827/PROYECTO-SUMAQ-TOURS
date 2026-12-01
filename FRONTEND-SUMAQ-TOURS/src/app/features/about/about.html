@@ -1,7 +1,356 @@
-<section>
-    <h1>Nosotros</h1>
+<main class="about-page" (click)="clearSelection()">
+  <!-- ======================================
+       HERO PRINCIPAL
+  ======================================= -->
 
-    <p>
-        Conoce más sobre Sumaq Tours.
-    </p>
-</section>
+  <section class="about-hero">
+    <div class="hero-content">
+      <span class="hero-label">
+        <span class="hero-separator"></span>
+        SUMAQ TOURS · DESCUBRE EL PERÚ
+        <span class="hero-separator"></span>
+      </span>
+
+      <h1>
+        Conectamos viajeros, creamos experiencias y compartimos
+        <span>la magia del Perú.</span>
+      </h1>
+
+      <p class="hero-description">
+        Somos apasionados por descubrir nuevos destinos, compartir nuestra cultura y crear momentos
+        que permanecen para siempre.
+      </p>
+
+      <button
+        type="button"
+        class="scroll-indicator"
+        (click)="scrollToGallery(); $event.stopPropagation()"
+      >
+        <span class="scroll-circle">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v16"></path>
+            <path d="m5 13 7 7 7-7"></path>
+          </svg>
+        </span>
+
+        <span>Sigue explorando nuestra esencia</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================
+       GALERÍA DE EXPERIENCIAS
+  ======================================= -->
+
+  <section class="experience-section" id="experiencias">
+    <div class="gallery-header">
+      <span>01 — NUESTRA ESENCIA</span>
+    </div>
+
+    <div class="experience-gallery">
+      <!-- CENTRO DE LA GALERÍA -->
+
+      <div class="gallery-center">
+        @if (selectedExperience; as selected) {
+          <article class="experience-card" (click)="$event.stopPropagation()">
+            <div class="card-image-wrapper">
+              <img [src]="selected.image" [alt]="selected.photoLabel" class="experience-image" />
+
+              <span class="image-number">
+                {{ selected.number }}
+              </span>
+
+              <button
+                type="button"
+                class="card-close"
+                aria-label="Cerrar experiencia"
+                (click)="clearSelection(); $event.stopPropagation()"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m18 6-12 12"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="card-content">
+              <div class="card-topline">
+                <span class="card-category">
+                  {{ selected.category }}
+                </span>
+                <span class="card-reference">
+                  {{ selected.number }}
+                </span>
+              </div>
+
+              <h2>{{ selected.title }}</h2>
+
+              <p>{{ selected.description }}</p>
+
+              <div class="card-location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+
+                <span>{{ selected.location }}</span>
+              </div>
+            </div>
+          </article>
+        } @else {
+          <div class="center-intro">
+            <h2>
+              Perú tiene miles de historias.
+              <strong>Queremos compartirlas contigo.</strong>
+            </h2>
+
+            <p>Explora nuestros destinos y descubre lo que nos inspira.</p>
+
+            <div class="center-action">
+              <span class="action-line"></span>
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+
+              <span class="action-line"></span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- FOTOGRAFÍAS FLOTANTES -->
+
+      @for (experience of experiences; track experience.id) {
+        <button
+          type="button"
+          class="floating-photo"
+          [class.active]="selectedExperience?.id === experience.id"
+          [class.dimmed]="selectedExperience !== null && selectedExperience.id !== experience.id"
+          [style.left.%]="experience.x"
+          [style.top.%]="experience.y"
+          [style.width.px]="experience.width"
+          [style.animation-delay]="experience.delay + 's'"
+          [attr.aria-label]="'Descubrir ' + experience.title"
+          [attr.aria-pressed]="selectedExperience?.id === experience.id"
+          (click)="selectExperience(experience); $event.stopPropagation()"
+        >
+          <img
+            class="floating-image"
+            [src]="experience.image"
+            [alt]="experience.photoLabel"
+            loading="lazy"
+          />
+
+          <span class="photo-overlay"></span>
+
+          <span class="photo-number">
+            {{ experience.number }}
+          </span>
+
+          <span class="photo-view">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="gallery-footer">
+      <span>SUMAQ TOURS — EXPERIENCIAS QUE INSPIRAN</span>
+      <span>PERÚ · CULTURA · NATURALEZA · AVENTURA</span>
+    </div>
+  </section>
+
+  <!-- ======================================
+       QUIÉNES SOMOS
+  ======================================= -->
+
+  <section class="who-we-are">
+    <div class="who-image-placeholder">
+      <img
+        src="/images/about/conocenos-sumaq-tours.png"
+        alt="Tres viajeros y una viajera descubriendo Machu Picchu con Sumaq Tours"
+      />
+    </div>
+
+    <div class="who-content">
+      <span class="section-label"> CONÓCENOS </span>
+
+      <h2>
+        Somos Sumaq Tours,
+        <span>apasionados por descubrir el Perú.</span>
+      </h2>
+
+      <p>
+        Somos una agencia de viajes dedicada a conectar a las personas con la riqueza cultural,
+        natural y turística del Perú.
+      </p>
+
+      <p>
+        Creamos experiencias que permiten descubrir nuevos lugares, conocer tradiciones y disfrutar
+        cada aventura.
+      </p>
+
+      <p>
+        Queremos que cada viaje sea una oportunidad para vivir, aprender y crear recuerdos
+        inolvidables.
+      </p>
+
+      <button
+        type="button"
+        class="about-button"
+        (click)="scrollToGallery(); $event.stopPropagation()"
+      >
+        <span>Descubre nuestra esencia</span>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================
+       MISIÓN Y VISIÓN
+  ======================================= -->
+
+  <section class="purpose-section">
+    <div class="purpose-heading">
+      <span class="purpose-eyebrow">
+        <span class="eyebrow-line"></span>
+        NUESTRO PROPÓSITO
+        <span class="eyebrow-line"></span>
+      </span>
+
+      <h2>Lo que nos inspira a seguir viajando</h2>
+
+      <p>
+        Cada experiencia tiene un propósito y cada destino nos recuerda por qué amamos lo que
+        hacemos.
+      </p>
+
+      <div class="heading-divider"></div>
+    </div>
+
+    <div class="purpose-grid">
+      @for (purpose of purposes; track purpose.number) {
+        <article class="purpose-card">
+          <div class="purpose-top">
+            <span class="purpose-number"> {{ purpose.number }} / {{ purpose.label }} </span>
+
+            <div class="purpose-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="purpose.iconPath"></path>
+              </svg>
+            </div>
+          </div>
+
+          <h3>{{ purpose.title }}</h3>
+
+          <p>{{ purpose.description }}</p>
+
+          <div class="purpose-line"></div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ======================================
+       NUESTROS VALORES
+  ======================================= -->
+
+  <section class="values-section">
+    <div class="values-heading">
+      <span class="values-eyebrow">
+        <span class="eyebrow-line"></span>
+        NUESTRA IDENTIDAD
+        <span class="eyebrow-line"></span>
+      </span>
+
+      <h2>Los valores que nos representan</h2>
+
+      <p>
+        Son los principios que guían nuestra forma de trabajar y la manera en que acompañamos a
+        nuestros viajeros.
+      </p>
+
+      <div class="heading-divider"></div>
+    </div>
+
+    <div class="values-grid">
+      @for (value of values; track value.number) {
+        <article class="value-card">
+          <div class="value-top">
+            <span class="value-number">
+              {{ value.number }}
+            </span>
+
+            <div class="value-symbol">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="value.iconPath"></path>
+              </svg>
+            </div>
+          </div>
+
+          <h3>{{ value.title }}</h3>
+
+          <p>{{ value.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ======================================
+     LLAMADA A LA ACCIÓN
+======================================= -->
+
+  <section class="about-cta">
+    <div class="cta-background"></div>
+
+    <div class="cta-content">
+      <span>DESCUBRE EL PERÚ CON NOSOTROS</span>
+
+      <h2>Tu próxima aventura comienza aquí.</h2>
+
+      <p>
+        Hay muchos lugares por descubrir y nuevas experiencias esperando por ti. ¿Estás listo para
+        vivirlas?
+      </p>
+
+      <button
+        type="button"
+        class="cta-button"
+        (click)="scrollToGallery(); $event.stopPropagation()"
+      >
+        <span>Explora nuestras experiencias</span>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================
+       VOLVER ARRIBA
+  ======================================= -->
+
+  <button
+    type="button"
+    class="back-to-top"
+    aria-label="Volver arriba"
+    (click)="scrollToTop(); $event.stopPropagation()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+</main>
