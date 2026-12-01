@@ -1,357 +1,384 @@
+
 <section class="packages-page">
 
-    <!-- =========================
-         CABECERA
-         ========================= -->
+  <!-- =================================
+       CABECERA PRINCIPAL
+  ================================== -->
 
-    <header class="page-hero">
+  <header class="page-hero">
 
-        <span class="eyebrow">
-            SUMAQ TOURS · EXPLORA EL PERÚ
+    <span class="eyebrow">
+      SUMAQ TOURS · EXPLORA EL PERÚ
+    </span>
+
+    <h1>Paquetes turísticos</h1>
+
+    <p>
+      Encuentra experiencias únicas y descubre
+      el viaje perfecto para tu próxima aventura.
+    </p>
+
+    <div class="hero-decoration">
+      <span></span>
+    </div>
+
+  </header>
+
+
+  <!-- =================================
+       BUSCADOR Y FILTROS
+  ================================== -->
+
+  <section class="search-section">
+
+    <div class="search-box">
+
+      <!-- BÚSQUEDA POR DESTINO -->
+
+      <div class="search-input">
+
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
         </span>
 
+        <input
+          type="search"
+          placeholder="¿Qué destino te gustaría conocer?"
+          aria-label="Buscar paquetes por destino"
+          [value]="textoBusqueda()"
+          (input)="actualizarBusqueda($any($event.target).value)"
+          (keyup.enter)="aplicarBusqueda()"
+        >
 
-        <h1>
-            Paquetes turísticos
-        </h1>
+        @if (textoBusqueda()) {
+          <button
+            type="button"
+            class="clear-search"
+            aria-label="Limpiar búsqueda"
+            (click)="limpiarBusqueda()"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 6-12 12M6 6l12 12"></path>
+            </svg>
+          </button>
+        }
 
-
-        <p>
-            Encuentra una experiencia ideal
-            para tu próximo viaje.
-        </p>
-
-    </header>
-
-
-    <!-- =========================
-         BUSCADOR
-         ========================= -->
-
-    <section class="search-section">
-
-        <div class="search-box">
-
-            <!-- BUSCAR -->
-
-            <div class="search-input">
-
-                <span class="search-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-
-                        <circle
-                            cx="11"
-                            cy="11"
-                            r="7"
-                        ></circle>
-
-                        <path
-                            d="m20 20-3.5-3.5"
-                        ></path>
-
-                    </svg>
-
-                </span>
+      </div>
 
 
-                <input
-                    type="search"
-                    placeholder="Buscar destino..."
-                    [value]="textoBusqueda()"
-                    (input)="
-                        actualizarBusqueda(
-                            $any($event.target).value
-                        )
-                    "
-                >
+      <!-- FILTRO POR PRECIO -->
 
-            </div>
+      <div class="price-filter">
 
+        <span class="filter-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M7 12h10m-7 5h4"></path>
+          </svg>
+        </span>
 
-            <!-- PRECIO -->
+        <select
+          [value]="filtroPrecio()"
+          (change)="actualizarFiltro($any($event.target).value)"
+          aria-label="Filtrar paquetes por precio"
+        >
 
-            <div class="price-filter">
+          <option value="TODOS">
+            Todos los precios
+          </option>
 
-                <select
-                    [value]="filtroPrecio()"
-                    (change)="
-                        actualizarFiltro(
-                            $any($event.target).value
-                        )
-                    "
-                >
+          <option value="MENOR">
+            Menor precio
+          </option>
 
-                    <option value="TODOS">
-                        Filtrar por precio
-                    </option>
+          <option value="MAYOR">
+            Mayor precio
+          </option>
 
-                    <option value="MENOR">
-                        Menor precio
-                    </option>
+          <option value="HASTA_300">
+            Hasta S/ 300
+          </option>
 
-                    <option value="MAYOR">
-                        Mayor precio
-                    </option>
+          <option value="300_600">
+            S/ 301 - S/ 600
+          </option>
 
-                    <option value="HASTA_300">
-                        Hasta S/ 300
-                    </option>
+          <option value="MAS_600">
+            Más de S/ 600
+          </option>
 
-                    <option value="300_600">
-                        S/ 301 - S/ 600
-                    </option>
+        </select>
 
-                    <option value="MAS_600">
-                        Más de S/ 600
-                    </option>
+        <span class="select-arrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </span>
 
-                </select>
-
-            </div>
+      </div>
 
 
-            <!-- BOTÓN -->
+      <!-- BOTÓN BUSCAR -->
 
-            <button
-                mat-flat-button
-                type="button"
-                class="search-button"
-            >
-                Buscar
-            </button>
+      <button
+        type="button"
+        class="search-button"
+        (click)="aplicarBusqueda()"
+      >
+        <span>Buscar</span>
 
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONTENIDO
-         ========================= -->
-
-    <div class="packages-container">
-
-        @if (loading()) {
-
-        <div class="state">
-
-            <mat-spinner
-                diameter="44"
-            ></mat-spinner>
-
-            <p>
-                Buscando experiencias...
-            </p>
-
-        </div>
-
-        } @else if (errorMessage()) {
-
-        <div class="state">
-
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
-
-            <button
-                mat-flat-button
-                type="button"
-                (click)="cargarPaquetes()"
-            >
-                Reintentar
-            </button>
-
-        </div>
-
-        } @else {
-
-        <!-- TÍTULO DEL LISTADO -->
-
-        <div class="list-heading">
-
-            <h2>
-                Paquetes turísticos
-            </h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
 
 
-            <span class="package-count">
+      <!-- LIMPIAR FILTROS -->
 
-                {{ paquetesFiltrados().length }}
+      <button
+        type="button"
+        class="clear-button"
+        (click)="limpiarFiltros()"
+        [disabled]="!hayFiltrosActivos()"
+      >
+        Limpiar
+      </button>
 
-                {{
-                    paquetesFiltrados().length === 1
-                    ? 'paquete'
-                    : 'paquetes'
-                }}
+    </div>
 
-            </span>
+  </section>
+
+
+  <!-- =================================
+       CONTENIDO PRINCIPAL
+  ================================== -->
+
+  <main class="packages-container">
+
+    @if (loading()) {
+
+      <div class="state loading-state">
+
+        <mat-spinner diameter="42"></mat-spinner>
+
+        <p>Preparando tus próximas experiencias...</p>
+
+      </div>
+
+    } @else if (errorMessage()) {
+
+      <div class="state error-state">
+
+        <div class="state-icon">!</div>
+
+        <h2>No pudimos cargar los paquetes</h2>
+
+        <p>{{ errorMessage() }}</p>
+
+        <button
+          type="button"
+          class="retry-button"
+          (click)="cargarPaquetes()"
+        >
+          Intentar nuevamente
+        </button>
+
+      </div>
+
+    } @else {
+
+      <!-- ENCABEZADO DEL LISTADO -->
+
+      <div class="list-heading">
+
+        <div class="heading-info">
+
+          <span class="section-label">
+            DESCUBRE TU PRÓXIMA EXPERIENCIA
+          </span>
+
+          <h2>Viajes que inspiran</h2>
 
         </div>
 
+        <span class="package-count">
 
-        @if (
-            paquetesFiltrados().length === 0
-        ) {
+          {{ paquetesFiltrados().length }}
+
+          {{
+            paquetesFiltrados().length === 1
+              ? 'paquete disponible'
+              : 'paquetes disponibles'
+          }}
+
+        </span>
+
+      </div>
+
+
+      <!-- SIN RESULTADOS -->
+
+      @if (paquetesFiltrados().length === 0) {
 
         <div class="state empty-state">
 
-            <h3>
-                No encontramos paquetes
-            </h3>
+          <div class="state-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+              <path d="M8.5 8.5l5 5m0-5-5 5"></path>
+            </svg>
+          </div>
 
-            <p>
-                Intenta buscar otro destino
-                o cambia el filtro de precio.
-            </p>
+          <h2>No encontramos paquetes</h2>
+
+          <p>
+            No hay experiencias que coincidan con tu búsqueda.
+            Prueba con otro destino o modifica el filtro de precio.
+          </p>
+
+          <button
+            type="button"
+            class="retry-button"
+            (click)="limpiarFiltros()"
+          >
+            Ver todos los paquetes
+          </button>
 
         </div>
 
-        } @else {
+      } @else {
 
-        <!-- =========================
-             CARDS
-             ========================= -->
+        <!-- GRID DE PAQUETES -->
 
         <div class="package-grid">
 
-            @for (
-                paquete
-                of paquetesFiltrados();
-                track paquete.id
-            ) {
+          @for (
+            paquete of paquetesFiltrados();
+            track paquete.id
+          ) {
 
             <article class="package-card">
 
+              <a
+                class="package-link"
+                [routerLink]="['/paquetes', paquete.id]"
+                [attr.aria-label]="'Ver paquete ' + paquete.nombre"
+              >
+
                 <!-- IMAGEN -->
 
-                <div class="package-image-wrapper">
+                <div class="image-wrapper">
 
-                    @if (
-                        paquete.imagenPrincipalUrl
-                    ) {
+                  @if (paquete.imagenPrincipalUrl) {
 
                     <img
-                        [src]="paquete.imagenPrincipalUrl"
-                        [alt]="paquete.nombre"
-                        class="package-image"
+                      [src]="paquete.imagenPrincipalUrl"
+                      [alt]="paquete.nombre"
+                      class="package-image"
+                      loading="lazy"
                     >
 
-                    } @else {
+                  } @else {
 
                     <div class="image-placeholder">
-
-                        <span>
-                            IMAGEN DEL PAQUETE
-                        </span>
-
+                      SUMAQ TOURS
                     </div>
 
-                    }
+                  }
 
-                </div>
+                  <!-- DEGRADADO -->
+
+                  <div class="image-overlay"></div>
 
 
-                <!-- INFORMACIÓN -->
+                  <!-- PANEL DE INFORMACIÓN -->
 
-                <div class="package-content">
+                  <div class="package-content">
 
-                    <h3>
+                    <div class="package-info">
+
+                      <span class="package-label">
+                        EXPERIENCIA SUMAQ
+                      </span>
+
+                      <h3 class="package-name">
                         {{ paquete.nombre }}
-                    </h3>
+                      </h3>
 
-
-                    <div class="duration">
+                      <div class="duration">
 
                         <span class="clock-icon">
 
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                            >
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="9"
-                                ></circle>
-
-                                <path
-                                    d="M12 7v5l3 2"
-                                ></path>
-
-                            </svg>
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                          </svg>
 
                         </span>
-
 
                         <span>
-
-                            {{ paquete.duracionDias }}
-
-                            {{
-                                paquete.duracionDias === 1
-                                ? 'día'
-                                : 'días'
-                            }}
-
-                            /
-
-                            {{ paquete.duracionNoches }}
-
-                            {{
-                                paquete.duracionNoches === 1
-                                ? 'noche'
-                                : 'noches'
-                            }}
-
+                          {{ paquete.duracionDias }}
+                          {{
+                            paquete.duracionDias === 1
+                              ? 'día'
+                              : 'días'
+                          }}
+                          /
+                          {{ paquete.duracionNoches }}
+                          {{
+                            paquete.duracionNoches === 1
+                              ? 'noche'
+                              : 'noches'
+                          }}
                         </span>
 
-                    </div>
+                      </div>
 
+                      <div class="package-price">
 
-                    <div class="price">
-
-                        <span>
-                            Desde
-                        </span>
+                        <span>Desde</span>
 
                         <strong>
-                            S/
-                            {{
-                                paquete.precio
-                                | number:'1.0-2'
-                            }}
+                          S/
+                          {{ paquete.precio | number:'1.0-2' }}
                         </strong>
+
+                      </div>
 
                     </div>
 
 
-                    <a
-                        mat-flat-button
-                        class="detail-button"
-                        [routerLink]="[
-                            '/paquetes',
-                            paquete.id
-                        ]"
-                    >
-                        Ver detalle
-                    </a>
+                    <!-- FLECHA CIRCULAR -->
+
+                    <div class="package-arrow">
+
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12h16"></path>
+                        <path d="m13 5 7 7-7 7"></path>
+                      </svg>
+
+                    </div>
+
+                  </div>
 
                 </div>
 
+              </a>
+
             </article>
 
-            }
+          }
 
         </div>
 
-        }
+      }
 
-        }
+    }
 
-    </div>
+  </main>
 
 </section>
