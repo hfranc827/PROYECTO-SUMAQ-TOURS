@@ -1,1108 +1,1055 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
+
 :host {
-    display: block;
-
-    background: #fbf7ed;
-
-    color: #17251f;
-
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  background: #fff;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
+* {
+  box-sizing: border-box;
+}
 
-/* =========================
-   PÁGINA
-   ========================= */
+/* =========================================
+   01. PÁGINA GENERAL
+========================================= */
 
 .tour-detail {
-    min-height:
-        calc(100vh - 76px);
-
-    padding:
-        28px 0 90px;
-
-    background: #fbf7ed;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  padding: 104px 0 88px;
+  background: #fff;
 }
-
 
 .detail-container {
-    width: min(1340px,
-            calc(100% - 64px));
-
-    margin: 0 auto;
+  width: min(1360px, calc(100% - 72px));
+  margin: 0 auto;
 }
 
-
-/* =========================
-   BREADCRUMB
-   ========================= */
+/* =========================================
+   02. NAVEGACIÓN
+========================================= */
 
 .breadcrumb {
-    margin-bottom: 24px;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    color: #929995;
-
-    font-size: 0.77rem;
-
-    font-weight: 600;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: #87969a;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-
-.breadcrumb a {
-    color: #08705f;
-
-    font-weight: 800;
-
-    text-decoration: none;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #08705f;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-
-.breadcrumb a:hover {
-    text-decoration: underline;
+.back-link:hover {
+  color: #064f44;
 }
 
+.back-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dcebe4;
+  border-radius: 50%;
+  background: #f5faf7;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
 
-/* =========================
-   GRID PRINCIPAL
-   ========================= */
+.back-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-link:hover .back-icon {
+  transform: translateX(-2px);
+  background: #eaf5ee;
+}
+
+.breadcrumb-separator {
+  color: #c6d4ce;
+}
+
+.breadcrumb-current {
+  color: #71808a;
+}
+
+/* =========================================
+   03. DISTRIBUCIÓN PRINCIPAL
+========================================= */
 
 .detail-grid {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.15fr) minmax(390px, 0.78fr);
-
-    gap: 36px;
-
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+  align-items: start;
+  gap: 38px;
 }
 
-
-/* =========================
-   GALERÍA
-   ========================= */
-
-.gallery-column {
-    min-width: 0;
+.gallery-column,
+.info-column {
+  min-width: 0;
 }
 
+/* =========================================
+   04. GALERÍA
+========================================= */
 
 .main-image {
-    width: 100%;
-
-    aspect-ratio:
-        1.52 / 1;
-
-    overflow: hidden;
-
-    border-radius: 12px;
-
-    background: #d6dfda;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48 / 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #e8f0eb;
+  box-shadow: 0 12px 30px rgba(23, 62, 73, 0.09);
 }
 
-
-.main-image img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
+.main-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
 }
 
+.main-image:hover > img {
+  transform: scale(1.025);
+}
+
+.image-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 35, 35, 0.38),
+    rgba(8, 35, 35, 0.04) 38%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
 
 .image-placeholder {
-    width: 100%;
-    height: 100%;
-
-    background:
-        linear-gradient(135deg,
-            #d4dfd8,
-            #a8c1b5);
-
-    display: grid;
-
-    place-items: center;
-
-    align-content: center;
-
-    gap: 7px;
-
-    color: #557068;
-
-    text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 20px;
+  background: linear-gradient(135deg, #174f48, #91b69b);
+  color: #fff;
+  text-align: center;
 }
-
 
 .image-placeholder span {
-    font-size: 0.75rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.14em;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
-
 .image-placeholder small {
-    opacity: 0.72;
+  max-width: 300px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.image-caption {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.caption-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #d5ff9c;
 }
 
 .thumbnail-grid {
-    margin-top: 12px;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4,
-            minmax(0, 1fr));
-
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
 }
-
 
 .thumbnail {
-    position: relative;
-
-    height: 86px;
-
-    padding: 0;
-
-    overflow: hidden;
-
-    border:
-        2px solid transparent;
-
-    border-radius: 8px;
-
-    outline: none;
-
-    background: #dce4df;
-
-    cursor: pointer;
-
-    transition:
-        border-color 180ms ease,
-        transform 180ms ease,
-        box-shadow 180ms ease;
+  width: 100%;
+  height: 82px;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  background: #e8f0eb;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
-
 
 .thumbnail:hover {
-    transform:
-        translateY(-2px);
-
-    border-color:
-        rgba(8, 112, 95, 0.45);
-
-    box-shadow:
-        0 6px 16px rgba(35, 50, 45, 0.1);
+  transform: translateY(-2px);
+  border-color: #9fc8b2;
 }
-
 
 .thumbnail.active {
-    border-color:
-        #08705f;
-
-    box-shadow:
-        0 0 0 2px rgba(8, 112, 95, 0.08);
+  border-color: #08705f;
+  box-shadow: 0 0 0 2px rgba(8, 112, 95, 0.08);
 }
 
+.thumbnail:focus-visible {
+  outline: 3px solid rgba(8, 112, 95, 0.25);
+  outline-offset: 2px;
+}
 
 .thumbnail img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
-
-
-.thumbnail {
-    height: 86px;
-
-    overflow: hidden;
-
-    border:
-        2px solid transparent;
-
-    border-radius: 8px;
-
-    background: #dce4df;
-}
-
-
-.thumbnail.active {
-    border-color: #08705f;
-}
-
-
-.thumbnail img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-}
-
 
 .thumbnail-placeholder {
-    width: 100%;
-    height: 100%;
-
-    background:
-        linear-gradient(135deg,
-            #e0e7e3,
-            #bdcec5);
-
-    display: grid;
-
-    place-items: center;
-
-    color: #70867d;
-
-    font-size: 0.6rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.1em;
+  display: grid;
+  place-items: center;
+  color: #70867d;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
 }
 
-
-/* =========================
-   INFORMACIÓN
-   ========================= */
+/* =========================================
+   05. INFORMACIÓN DEL TOUR
+========================================= */
 
 .info-column {
-    min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
 }
-
 
 .location-label {
-    display: block;
-
-    margin-top: 5px;
-
-    margin-bottom: 12px;
-
-    color: #a66e18;
-
-    font-size: 0.72rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.14em;
-
-    text-transform: uppercase;
+  display: block;
+  margin: 3px 0 9px;
+  color: #80b77e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
 }
 
-
-.info-column>h1 {
-    margin:
-        0 0 14px;
-
-    color: #17251f;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-size: clamp(2.5rem,
-            4vw,
-            4rem);
-
-    line-height: 0.98;
-
-    letter-spacing:
-        -0.035em;
+.info-column > h1 {
+  margin: 0 0 13px;
+  color: #173e49;
+  font-size: clamp(3rem, 4.3vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 
+/* =========================================
+   06. METADATOS
+========================================= */
 
 .tour-meta {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    align-items: center;
-
-    gap: 18px;
-
-    color: #78827e;
-
-    font-size: 0.77rem;
-
-    font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  color: #71808a;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
-
-.tour-meta>span {
-    display: flex;
-
-    align-items: center;
-
-    gap: 6px;
+.tour-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
-
 
 .meta-icon {
-    color: #75827d;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #08705f;
 }
 
+.meta-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.activity-tag {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #edf6ef;
+  color: #08705f;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
 
 .divider {
-    height: 1px;
-
-    margin:
-        22px 0;
-
-    background: #e6e1d8;
+  width: 100%;
+  height: 1px;
+  margin: 22px 0;
+  background: #e7eeea;
 }
 
+/* =========================================
+   07. DESCRIPCIÓN
+========================================= */
 
-/* =========================
-   DESCRIPCIÓN
-   ========================= */
+.description-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #80b77e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
 
 .description-section h2 {
-    margin:
-        0 0 12px;
-
-    color: #17251f;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-
-    font-size: 1.45rem;
+  margin: 0 0 9px;
+  color: #173e49;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.08;
 }
-
 
 .description-section p {
-    margin: 0;
-
-    color: #69736f;
-
-    font-size: 0.9rem;
-
-    line-height: 1.75;
+  margin: 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.9;
 }
 
-
-/* =========================
-   INCLUYE
-   ========================= */
+/* =========================================
+   08. INCLUYE / NO INCLUYE
+========================================= */
 
 .include-grid {
-    margin-top: 22px;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
-
-    gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
 }
 
-
-.include-block h3 {
-    margin:
-        0 0 10px;
-
-    color: #26362f;
-
-    font-size: 0.82rem;
-
-    font-weight: 800;
+.include-block {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #e5ede8;
+  border-radius: 13px;
+  background: #f9fbf9;
 }
 
-
-.include-text {
-    display: flex;
-
-    align-items: flex-start;
-
-    gap: 8px;
+.include-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
 }
 
-
-.bullet {
-    color: #08705f;
-
-    font-weight: 800;
+.include-heading h3 {
+  margin: 0;
+  color: #173e49;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
-
-.include-text p {
-    margin: 0;
-
-    color: #737c78;
-
-    font-size: 0.8rem;
-
-    line-height: 1.6;
-
-    white-space: pre-line;
+.include-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.76rem;
+  font-weight: 800;
 }
 
+.included-icon {
+  background: #e5f3e8;
+  color: #08705f;
+}
 
-/* =========================
-   RESERVA
-   ========================= */
+.excluded-icon {
+  background: #fbefee;
+  color: #b45b54;
+}
+
+.include-block p {
+  margin: 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.77rem;
+  line-height: 1.68;
+  white-space: pre-line;
+}
+
+/* =========================================
+   09. TARJETA DE RESERVA
+========================================= */
 
 .booking-card {
-    margin-top: 26px;
-
-    padding: 22px;
-
-    border:
-        1px solid #e5e0d6;
-
-    border-radius: 11px;
-
-    background: #ffffff;
-
-    box-shadow:
-        0 8px 25px rgba(32, 51, 44, 0.07);
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid #e1ebe5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgba(23, 62, 73, 0.055);
 }
 
+.booking-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .price-label {
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: #9a9f9c;
-
-    font-size: 0.64rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 6px;
+  color: #80b77e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
-
 
 .main-price {
-    display: block;
-
-    color: #08705f;
-
-    font-size: 2.15rem;
-
-    font-weight: 800;
-
-    line-height: 1;
+  display: block;
+  color: #08705f;
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1;
 }
-
 
 .price-note {
-    margin:
-        8px 0 0;
-
-    color: #8b928f;
-
-    font-size: 0.69rem;
-
-    line-height: 1.5;
+  margin: 7px 0 0;
+  color: #87969a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
 }
 
+.booking-divider {
+  height: 1px;
+  margin: 18px 0;
+  background: #e8efeb;
+}
 
-/* =========================
-   INFORMACIÓN RESERVA
-   ========================= */
+/* =========================================
+   10. INFORMACIÓN DEL TOUR
+========================================= */
 
 .booking-info {
-    margin:
-        18px 0;
-
-    padding:
-        15px 0;
-
-    border-top:
-        1px solid #ece8e0;
-
-    border-bottom:
-        1px solid #ece8e0;
-
-    display: grid;
-
-    gap: 11px;
+  display: grid;
+  gap: 11px;
+  margin: 0 0 18px;
+  padding: 15px 0;
+  border-top: 1px solid #e8efeb;
+  border-bottom: 1px solid #e8efeb;
 }
-
 
 .booking-info div {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 }
-
 
 .booking-info span {
-    color: #858d89;
-
-    font-size: 0.7rem;
+  color: #87969a;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
-
 
 .booking-info strong {
-    color: #283830;
-
-    font-size: 0.73rem;
+  color: #173e49;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: right;
 }
 
-
-/* =========================
-   DISPONIBILIDAD
-   ========================= */
+/* =========================================
+   11. DISPONIBILIDADES
+========================================= */
 
 .availability-section {
-    display: grid;
-
-    gap: 12px;
+  display: grid;
+  gap: 11px;
 }
-
 
 .availability-heading {
-    display: flex;
-
-    align-items: flex-end;
-
-    justify-content: space-between;
-
-    gap: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
 }
-
 
 .availability-heading h3 {
-    margin: 0;
-
-    color: #26352f;
-
-    font-size: 0.9rem;
+  margin: 0;
+  color: #173e49;
+  font-size: 1.48rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
-
-.availability-heading>span {
-    color: #989e9b;
-
-    font-size: 0.65rem;
+.date-hint {
+  padding-bottom: 2px;
+  color: #87969a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.66rem;
 }
-
 
 .availability-list {
-    display: grid;
-
-    gap: 8px;
+  display: grid;
+  gap: 8px;
 }
-
 
 .availability-item {
-    width: 100%;
-
-    min-height: 58px;
-
-    padding:
-        10px 12px;
-
-    border:
-        1px solid #e7e6e0;
-
-    border-radius: 8px;
-
-    background: #fbfbf8;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content:
-        space-between;
-
-    gap: 14px;
-
-    color: inherit;
-
-    text-align: left;
-
-    font-family: inherit;
-
-    cursor: pointer;
-
-    transition:
-        border-color 180ms ease,
-        background 180ms ease,
-        transform 180ms ease;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #e2ebe5;
+  border-radius: 11px;
+  background: #fafcfb;
+  color: inherit;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
 }
-
 
 .availability-item:hover:not(:disabled) {
-    border-color: #78aa9f;
-
-    background: #f6fbf8;
-
-    transform:
-        translateY(-1px);
+  transform: translateY(-1px);
+  border-color: #9fc8b2;
+  background: #f4faf6;
 }
-
 
 .availability-item.selected {
-    border-color: #08705f;
-
-    background: #f1f8f5;
-
-    box-shadow:
-        0 0 0 2px rgba(8, 112, 95, 0.06);
+  border-color: #08705f;
+  background: #eff7f2;
+  box-shadow: inset 0 0 0 1px rgba(8, 112, 95, 0.04);
 }
-
 
 .availability-item.sold-out {
-    opacity: 0.48;
-
-    cursor: not-allowed;
+  opacity: 0.48;
+  cursor: not-allowed;
 }
 
-
-.availability-item>div {
-    display: grid;
-
-    gap: 3px;
+.availability-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-
-.availability-item strong {
-    color: #27372f;
-
-    font-size: 0.78rem;
+.calendar-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf4ed;
+  color: #08705f;
 }
 
-
-.availability-item div span {
-    color: #909794;
-
-    font-size: 0.65rem;
+.calendar-icon svg,
+.availability-empty-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
+.availability-date > div {
+  display: grid;
+  gap: 3px;
+}
+
+.availability-date strong {
+  color: #173e49;
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.availability-date div span {
+  color: #87969a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.65rem;
+}
 
 .availability-status {
-    color: #08705f !important;
-
-    font-size: 0.61rem !important;
-
-    font-weight: 800;
-
-    letter-spacing: 0.05em;
-
-    text-transform: uppercase;
+  flex: 0 0 auto;
+  color: #08705f;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
 }
 
+/* Sin disponibilidad */
 
 .no-availability {
-    padding: 14px;
-
-    border-radius: 8px;
-
-    background: #f7f7f3;
-
-    display: grid;
-
-    gap: 4px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e5ede8;
+  border-radius: 11px;
+  background: #f9fbf9;
 }
 
+.availability-empty-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf4ed;
+  color: #08705f;
+}
+
+.no-availability > div {
+  display: grid;
+  gap: 3px;
+}
 
 .no-availability strong {
-    font-size: 0.76rem;
+  color: #173e49;
+  font-size: 0.88rem;
 }
 
-
-.no-availability span {
-    color: #8b928e;
-
-    font-size: 0.67rem;
+.no-availability div span {
+  color: #87969a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.45;
 }
 
-
-/* =========================
-   FORMULARIO
-   ========================= */
+/* =========================================
+   12. FORMULARIO DE RESERVA
+========================================= */
 
 .reservation-form {
-    margin-top: 16px;
-
-    padding-top: 16px;
-
-    border-top:
-        1px solid #ece8e0;
-
-    display: grid;
-
-    gap: 12px;
+  display: grid;
+  gap: 11px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #e8efeb;
 }
-
 
 .selected-date {
-    padding:
-        11px 12px;
-
-    border-radius: 8px;
-
-    background: #eef7f3;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content:
-        space-between;
-
-    gap: 16px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #dfebe3;
+  border-radius: 10px;
+  background: #f4f9f5;
 }
 
-
-.selected-date>div {
-    display: grid;
-
-    gap: 3px;
+.selected-date > div {
+  display: grid;
+  gap: 3px;
 }
 
-
-.selected-date span {
-    color: #73817b;
-
-    font-size: 0.61rem;
-
-    font-weight: 700;
-
-    letter-spacing: 0.06em;
+.selected-date > div span {
+  color: #80a18d;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
 }
-
 
 .selected-date strong {
-    color: #08705f;
-
-    font-size: 0.78rem;
+  color: #08705f;
+  font-size: 0.94rem;
+  font-weight: 800;
 }
-
 
 .selected-check {
-    width: 25px;
-
-    height: 25px;
-
-    border-radius: 50%;
-
-    background: #08705f;
-
-    color: white !important;
-
-    display: grid;
-
-    place-items: center;
-
-    font-weight: 800 !important;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #08705f;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 
-
+.people-field,
 mat-form-field {
-    width: 100%;
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
 }
-
 
 .reservation-total {
-    padding:
-        12px 14px;
-
-    border-radius: 8px;
-
-    background: #f7f6f1;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content:
-        space-between;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 10px;
+  background: #f5f9f6;
 }
-
 
 .reservation-total span {
-    color: #737c78;
-
-    font-size: 0.72rem;
+  color: #71808a;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
-
 
 .reservation-total strong {
-    color: #08705f;
-
-    font-size: 1.2rem;
+  color: #08705f;
+  font-size: 1.35rem;
+  font-weight: 800;
 }
 
+/* =========================================
+   13. MENSAJES
+========================================= */
 
-/* =========================
-   MENSAJES
-   ========================= */
+.reservation-error,
+.reservation-success {
+  margin: 11px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
 
 .reservation-error {
-    margin:
-        12px 0 0;
-
-    padding: 10px;
-
-    border-radius: 7px;
-
-    background: #fff1f1;
-
-    color: #9f2828;
-
-    font-size: 0.72rem;
+  border: 1px solid #f3d5d2;
+  background: #fff5f4;
+  color: #a83b35;
 }
-
 
 .reservation-success {
-    margin:
-        12px 0 0;
-
-    padding: 10px;
-
-    border-radius: 7px;
-
-    background: #edf8f1;
-
-    color: #27743b;
-
-    font-size: 0.72rem;
+  border: 1px solid #d2ead9;
+  background: #edf8f1;
+  color: #27743b;
 }
 
-
-/* =========================
-   BOTÓN RESERVA
-   ========================= */
+/* =========================================
+   14. BOTÓN RESERVAR
+========================================= */
 
 .reserve-button {
-    width: 100%;
-
-    min-height: 43px;
-
-    margin-top: 16px;
-
-    border-radius:
-        7px !important;
-
-    background:
-        #08705f !important;
-
-    color:
-        white !important;
-
-    font-weight: 800;
-
-    box-shadow: none !important;
+  width: 100%;
+  min-height: 51px;
+  margin-top: 14px;
+  padding: 0 20px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #08705f !important;
+  border-radius: 10px !important;
+  background: #08705f !important;
+  color: #fff !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  box-shadow: 0 5px 13px rgba(8, 112, 95, 0.1) !important;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+.reserve-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .reserve-button:hover:not(:disabled) {
-    background:
-        #06594c !important;
+  transform: translateY(-2px);
+  background: #06594c !important;
+  box-shadow: 0 8px 18px rgba(8, 112, 95, 0.16) !important;
 }
 
+.reserve-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
-/* =========================
-   RESUMEN EXPERIENCIA
-   ========================= */
+.booking-footnote {
+  margin: 9px 0 0;
+  color: #87969a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.66rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* =========================================
+   15. RESUMEN DE EXPERIENCIA
+========================================= */
 
 .experience-summary {
-    margin-top: 64px;
-
-    padding:
-        25px 28px;
-
-    border:
-        1px solid #e4ded3;
-
-    border-radius: 12px;
-
-    background: #ffffff;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4,
-            minmax(0, 1fr));
-
-    gap: 20px;
+  margin-top: 64px;
+  padding: 25px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  border: 1px solid #e5ede8;
+  border-radius: 16px;
+  background: #f9fbf9;
 }
-
 
 .experience-summary div {
-    display: grid;
-
-    gap: 6px;
+  display: grid;
+  gap: 6px;
 }
-
 
 .experience-summary span {
-    color: #a66e18;
-
-    font-size: 0.63rem;
-
-    font-weight: 800;
-
-    letter-spacing: 0.11em;
+  color: #80b77e;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
 }
-
 
 .experience-summary strong {
-    color: #26352f;
-
-    font-size: 0.9rem;
+  color: #173e49;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
-
-/* =========================
-   ESTADO GENERAL
-   ========================= */
+/* =========================================
+   16. ESTADOS GENERALES
+========================================= */
 
 .state {
-    min-height:
-        calc(100vh - 76px);
-
-    padding: 40px;
-
-    background: #fbf7ed;
-
-    display: grid;
-
-    place-items: center;
-
-    align-content: center;
-
-    gap: 18px;
-
-    text-align: center;
+  min-height: calc(100vh - 76px);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #fff;
+  text-align: center;
 }
-
-
-.state h1 {
-    margin: 0;
-
-    font-family:
-        Georgia,
-        'Times New Roman',
-        serif;
-}
-
 
 .state p {
-    margin: 0;
-
-    color: #7d8682;
+  margin: 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
 }
 
-
-/* =========================
-   RESPONSIVE
-   ========================= */
-
-@media (max-width: 1050px) {
-
-    .detail-grid {
-        grid-template-columns:
-            1fr 390px;
-
-        gap: 28px;
-    }
-
-
-    .experience-summary {
-        grid-template-columns:
-            repeat(2,
-                1fr);
-    }
-
+.state h1 {
+  margin: 0;
+  color: #173e49;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
 }
 
+.state-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf6ef;
+  color: #08705f;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.state-eyebrow {
+  color: #80b77e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.state-button {
+  min-height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 9px;
+  background: #08705f;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.state-button:hover {
+  transform: translateY(-2px);
+  background: #06594c;
+}
+
+/* =========================================
+   17. RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 0.9fr);
+    gap: 26px;
+  }
+
+  .experience-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 850px) {
+  .tour-detail {
+    padding-top: 70px;
+  }
 
-    .detail-grid {
-        grid-template-columns:
-            1fr;
-    }
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
 
+  .info-column {
+    margin-top: 12px;
+  }
 
-    .info-column {
-        margin-top: 12px;
-    }
-
-
-    .main-image {
-        aspect-ratio:
-            16 / 10;
-    }
-
+  .main-image {
+    aspect-ratio: 16 / 10;
+  }
 }
 
-
 @media (max-width: 600px) {
+  .tour-detail {
+    padding: 28px 0 55px;
+  }
 
-    .tour-detail {
-        padding-top: 20px;
-    }
+  .detail-container {
+    width: calc(100% - 36px);
+  }
 
+  .breadcrumb {
+    margin-bottom: 18px;
+  }
 
-    .detail-container {
-        width:
-            calc(100% - 36px);
-    }
+  .thumbnail-grid {
+    gap: 6px;
+  }
 
+  .thumbnail {
+    height: 64px;
+  }
 
-    .breadcrumb {
-        margin-bottom: 18px;
-    }
+  .info-column > h1 {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
 
+  .include-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-    .thumbnail-grid {
-        gap: 6px;
-    }
+  .booking-card {
+    padding: 17px;
+  }
 
+  .availability-heading {
+    align-items: flex-start;
+  }
 
-    .thumbnail {
-        height: 64px;
-    }
+  .experience-summary {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding: 20px;
+  }
+}
 
+@media (max-width: 380px) {
+  .detail-container {
+    width: calc(100% - 28px);
+  }
 
-    .info-column>h1 {
-        font-size:
-            clamp(2.4rem,
-                11vw,
-                3.4rem);
-    }
+  .availability-item {
+    padding: 9px;
+  }
 
+  .availability-status {
+    font-size: 0.55rem;
+  }
 
-    .include-grid {
-        grid-template-columns: 1fr;
-
-        gap: 18px;
-    }
-
-
-    .experience-summary {
-        grid-template-columns: 1fr;
-    }
-
+  .main-price {
+    font-size: 2.15rem;
+  }
 }
