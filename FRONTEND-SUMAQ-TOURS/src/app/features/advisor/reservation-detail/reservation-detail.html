@@ -1,306 +1,227 @@
+
 @if (loading()) {
 
-<section class="state">
-
+  <section class="state loading-state">
     <mat-spinner diameter="48"></mat-spinner>
-
-    <p>
-        Cargando reserva...
-    </p>
-
-</section>
+    <p>Cargando reserva...</p>
+  </section>
 
 } @else if (errorMessage()) {
 
-<section class="state">
+  <section class="state error-state">
+    <div class="state-icon error-icon">!</div>
 
-    <h1>
-        No fue posible cargar la reserva
-    </h1>
+    <h1>No fue posible cargar la reserva</h1>
 
-    <p>
-        {{ errorMessage() }}
-    </p>
+    <p>{{ errorMessage() }}</p>
 
-    <a mat-flat-button routerLink="/asesor">
-        Volver
+    <a mat-flat-button routerLink="/asesor" class="back-button">
+      Volver al panel
     </a>
-
-</section>
+  </section>
 
 } @else if (reserva(); as item) {
 
-<section class="advisor-detail">
-
+  <section class="advisor-detail">
     <div class="container">
 
-        <header class="heading">
+      <!-- ENCABEZADO -->
+      <header class="heading">
+        <div class="heading-content">
+          <span class="eyebrow">RESERVA #{{ item.id }}</span>
 
-            <div>
+          <h1>{{ item.servicioNombre }}</h1>
 
-                <span class="eyebrow">
-                    RESERVA #{{ item.id }}
-                </span>
+          <p>
+            Cliente:
+            <strong>{{ item.clienteNombre }}</strong>
+          </p>
+        </div>
 
-                <h1>
-                    {{ item.servicioNombre }}
-                </h1>
+        <a mat-stroked-button routerLink="/asesor" class="back-button">
+          <span class="back-arrow">←</span>
+          Volver
+        </a>
+      </header>
 
-                <p>
-                    Cliente:
-                    <strong>
-                        {{ item.clienteNombre }}
-                    </strong>
-                </p>
+      <!-- RESUMEN DE LA RESERVA -->
+      <section class="summary">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">INFORMACIÓN GENERAL</span>
+            <h2>Resumen de la reserva</h2>
+          </div>
+        </div>
 
-            </div>
+        <div class="summary-grid">
 
+          <div class="summary-item">
+            <span>TIPO DE RESERVA</span>
+            <strong>{{ item.tipoReserva }}</strong>
+          </div>
 
-            <a mat-button routerLink="/asesor">
-                Volver
-            </a>
+          <div class="summary-item">
+            <span>FECHA DEL SERVICIO</span>
+            <strong>
+              {{ item.fechaServicio | date:'dd/MM/yyyy' }}
+            </strong>
+          </div>
 
-        </header>
+          <div class="summary-item">
+            <span>PERSONAS</span>
+            <strong>{{ item.cantidadPersonas }}</strong>
+          </div>
 
+          <div class="summary-item">
+            <span>ESTADO ACTUAL</span>
+            <strong class="current-status">{{ item.estado }}</strong>
+          </div>
 
-        <mat-card class="summary">
+          <div class="summary-item total-item">
+            <span>IMPORTE TOTAL</span>
+            <strong>
+              S/ {{ item.precioTotal | number:'1.2-2' }}
+            </strong>
+          </div>
 
-            <mat-card-content>
+        </div>
+      </section>
 
-                <div class="summary-grid">
+      <!-- GESTIÓN DEL ESTADO -->
+      <section class="state-management">
+        <div class="management-heading">
+          <span class="eyebrow">GESTIÓN DE RESERVA</span>
+          <h2>Estado de la reserva</h2>
+          <p>
+            Administra el estado de esta reserva según las acciones disponibles.
+          </p>
+        </div>
 
-                    <div>
-                        <span>Tipo</span>
-                        <strong>
-                            {{ item.tipoReserva }}
-                        </strong>
-                    </div>
+        @if (estadosPermitidos().length > 0) {
 
-                    <div>
-                        <span>Fecha</span>
-                        <strong>
-                            {{
-                            item.fechaServicio
-                            | date:'dd/MM/yyyy'
-                            }}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Personas</span>
-                        <strong>
-                            {{ item.cantidadPersonas }}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Estado</span>
-                        <strong>
-                            {{ item.estado }}
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Total</span>
-                        <strong>
-                            S/
-                            {{
-                            item.precioTotal
-                            | number:'1.2-2'
-                            }}
-                        </strong>
-                    </div>
-
-                </div>
-
-            </mat-card-content>
-
-        </mat-card>
-
-
-        <!-- CAMBIO ESTADO -->
-
-        <section class="state-management">
-
-            <div>
-
-                <span class="eyebrow">
-                    GESTIÓN
-                </span>
-
-                <h2>
-                    Estado de la reserva
-                </h2>
-
-            </div>
-
-
-            @if (
-            estadosPermitidos().length > 0
-            ) {
-
-            <div class="state-actions">
-
-                @for (
-                estado of estadosPermitidos();
-                track estado
-                ) {
-
-                <button mat-flat-button type="button" [disabled]="updating()" (click)="
-                        cambiarEstado(
-                            estado
-                        )
-                    ">
-                    {{ estado }}
-                </button>
-
-                }
-
-            </div>
-
-            } @else {
-
-            <p>
-                Esta reserva no tiene cambios
-                de estado disponibles.
-            </p>
-
+          <div class="state-actions">
+            @for (estado of estadosPermitidos(); track estado) {
+              <button
+                mat-flat-button
+                type="button"
+                [disabled]="updating()"
+                (click)="cambiarEstado(estado)">
+                {{ estado }}
+              </button>
             }
+          </div>
 
+        } @else {
 
-            @if (actionError()) {
-
-            <p class="error">
-                {{ actionError() }}
-            </p>
-
-            }
-
-        </section>
-
-
-        <!-- PASAJEROS -->
-
-        <section class="passengers">
-
-            <header>
-
-                <span class="eyebrow">
-                    PASAJEROS
-                </span>
-
-                <h2>
-                    Viajeros registrados
-                </h2>
-
-            </header>
-
-
-            @if (
-            pasajeros().length === 0
-            ) {
-
-            <p>
-                No hay pasajeros registrados.
-            </p>
-
-            } @else {
-
-            <div class="passenger-grid">
-
-                @for (
-                pasajero of pasajeros();
-                track pasajero.id
-                ) {
-
-                <mat-card>
-
-                    <mat-card-content>
-
-                        <strong>
-                            {{ pasajero.nombres }}
-                            {{ pasajero.apellidos }}
-                        </strong>
-
-                        <span>
-                            {{ pasajero.tipoDocumento }}
-                            ·
-                            {{ pasajero.numeroDocumento }}
-                        </span>
-
-                        @if (
-                        pasajero.nacionalidad
-                        ) {
-
-                        <span>
-                            {{ pasajero.nacionalidad }}
-                        </span>
-
-                        }
-
-                    </mat-card-content>
-
-                </mat-card>
-
-                }
-
-            </div>
-
-            }
-
-        </section>
-
-
-        <!-- PAGO -->
-
-        @if (pago(); as payment) {
-
-        <section class="payment">
-
-            <span class="eyebrow">
-                PAGO
-            </span>
-
-            <h2>
-                Información del pago
-            </h2>
-
-
-            <div class="payment-data">
-
-                <div>
-                    <span>Método</span>
-                    <strong>
-                        {{ payment.metodoPago }}
-                    </strong>
-                </div>
-
-                <div>
-                    <span>Monto</span>
-                    <strong>
-                        S/
-                        {{
-                        payment.monto
-                        | number:'1.2-2'
-                        }}
-                    </strong>
-                </div>
-
-                <div>
-                    <span>Estado</span>
-                    <strong>
-                        {{ payment.estado }}
-                    </strong>
-                </div>
-
-            </div>
-
-        </section>
+          <p class="no-actions">
+            Esta reserva no tiene cambios de estado disponibles.
+          </p>
 
         }
 
-    </div>
+        @if (actionError()) {
+          <div class="action-error">
+            <span class="error-icon-small">!</span>
+            <p>{{ actionError() }}</p>
+          </div>
+        }
 
-</section>
+        @if (updating()) {
+          <p class="updating-message">Actualizando estado...</p>
+        }
+      </section>
+
+      <!-- PASAJEROS -->
+      <section class="passengers">
+        <header class="section-heading">
+          <div>
+            <span class="section-eyebrow">INFORMACIÓN DE VIAJEROS</span>
+            <h2>Pasajeros registrados</h2>
+            <p>Datos de las personas incluidas en esta reserva.</p>
+          </div>
+        </header>
+
+        @if (pasajeros().length === 0) {
+
+          <div class="empty-passengers">
+            <p>No hay pasajeros registrados.</p>
+          </div>
+
+        } @else {
+
+          <div class="passenger-grid">
+            @for (pasajero of pasajeros(); track pasajero.id) {
+
+              <mat-card class="passenger-card">
+                <mat-card-content>
+
+                  <div class="passenger-avatar">
+                    {{ pasajero.nombres.charAt(0) }}
+                  </div>
+
+                  <div class="passenger-information">
+                    <strong>
+                      {{ pasajero.nombres }}
+                      {{ pasajero.apellidos }}
+                    </strong>
+
+                    <span>
+                      {{ pasajero.tipoDocumento }}
+                      ·
+                      {{ pasajero.numeroDocumento }}
+                    </span>
+
+                    @if (pasajero.nacionalidad) {
+                      <span>{{ pasajero.nacionalidad }}</span>
+                    }
+                  </div>
+
+                </mat-card-content>
+              </mat-card>
+
+            }
+          </div>
+
+        }
+      </section>
+
+      <!-- PAGO -->
+      @if (pago(); as payment) {
+
+        <section class="payment">
+          <header class="section-heading">
+            <div>
+              <span class="section-eyebrow">INFORMACIÓN FINANCIERA</span>
+              <h2>Información del pago</h2>
+              <p>Detalle del pago asociado a esta reserva.</p>
+            </div>
+          </header>
+
+          <div class="payment-data">
+
+            <div class="payment-item">
+              <span>MÉTODO DE PAGO</span>
+              <strong>{{ payment.metodoPago }}</strong>
+            </div>
+
+            <div class="payment-item">
+              <span>MONTO</span>
+              <strong>
+                S/ {{ payment.monto | number:'1.2-2' }}
+              </strong>
+            </div>
+
+            <div class="payment-item">
+              <span>ESTADO DEL PAGO</span>
+              <strong>{{ payment.estado }}</strong>
+            </div>
+
+          </div>
+        </section>
+
+      }
+
+    </div>
+  </section>
 
 }
