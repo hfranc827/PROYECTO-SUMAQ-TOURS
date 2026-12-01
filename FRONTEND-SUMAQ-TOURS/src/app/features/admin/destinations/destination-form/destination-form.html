@@ -1,172 +1,282 @@
+
 <section class="destination-form-page">
 
     <div class="container">
 
+        <!-- NAVEGACIÓN ADMINISTRATIVA -->
+        <nav class="admin-modules">
+
+            <a mat-button routerLink="/admin">
+                Dashboard
+            </a>
+
+            <a
+                mat-flat-button
+                routerLink="/admin/destinos"
+                class="active">
+                Destinos
+            </a>
+
+            <a mat-button routerLink="/admin/tours">
+                Tours
+            </a>
+
+            <a mat-button routerLink="/admin/paquetes">
+                Paquetes
+            </a>
+
+            <a mat-button routerLink="/admin/disponibilidades">
+                Disponibilidades
+            </a>
+
+            <a mat-button routerLink="/admin/promociones">
+                Promociones
+            </a>
+
+            <a mat-button routerLink="/admin/itinerarios">
+                Itinerarios
+            </a>
+
+        </nav>
+
+        <!-- CABECERA -->
         <header class="heading">
 
-            <span class="eyebrow">
-                ADMINISTRACIÓN
-            </span>
+            <div class="heading-content">
 
+                <span class="eyebrow">
+                    ADMINISTRACIÓN / DESTINOS
+                </span>
 
-            @if (
-            editingId() === null
-            ) {
+                @if (editingId() === null) {
 
-            <h1>
-                Nuevo destino
-            </h1>
+                    <h1>Nuevo destino</h1>
 
-            <p>
-                Agrega un nuevo destino
-                al catálogo de Sumaq Tours.
-            </p>
+                    <p>
+                        Agrega un nuevo destino al catálogo
+                        de experiencias de Sumaq Tours.
+                    </p>
 
-            } @else {
+                } @else {
 
-            <h1>
-                Editar destino
-            </h1>
+                    <h1>Editar destino</h1>
 
-            <p>
-                Actualiza la información
-                del destino.
-            </p>
-
-            }
-
-        </header>
-
-
-        @if (loading()) {
-
-        <div class="state">
-            Cargando destino...
-        </div>
-
-        } @else {
-
-        <form [formGroup]="form" (ngSubmit)="guardar()">
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Nombre
-                </mat-label>
-
-                <input matInput formControlName="nombre">
-
-                @if (
-                form.controls.nombre
-                .hasError('required')
-                ) {
-
-                <mat-error>
-                    El nombre es obligatorio.
-                </mat-error>
+                    <p>
+                        Actualiza la información del destino
+                        seleccionado.
+                    </p>
 
                 }
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline">
-
-                <mat-label>
-                    Ubicación
-                </mat-label>
-
-                <input matInput formControlName="ubicacion">
-
-                @if (
-                form.controls.ubicacion
-                .hasError('required')
-                ) {
-
-                <mat-error>
-                    La ubicación es obligatoria.
-                </mat-error>
-
-                }
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline" class="full">
-
-                <mat-label>
-                    Descripción
-                </mat-label>
-
-                <textarea matInput rows="6" formControlName="descripcion"></textarea>
-
-            </mat-form-field>
-
-
-            <mat-form-field appearance="outline" class="full">
-
-                <mat-label>
-                    URL de imagen
-                </mat-label>
-
-                <input matInput formControlName="imagenPrincipalUrl">
-
-            </mat-form-field>
-
-
-            @if (
-            editingId() !== null
-            ) {
-
-            <mat-slide-toggle formControlName="activo">
-                Destino activo
-            </mat-slide-toggle>
-
-            }
-
-
-            @if (errorMessage()) {
-
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
-
-            }
-
-
-            <div class="actions">
-
-                <a mat-button routerLink="/admin/destinos">
-                    Cancelar
-                </a>
-
-
-                <button mat-flat-button type="submit" [disabled]="
-                        saving() ||
-                        form.invalid
-                    ">
-
-                    @if (saving()) {
-
-                    Guardando...
-
-                    } @else if (
-                    editingId() === null
-                    ) {
-
-                    Crear destino
-
-                    } @else {
-
-                    Guardar cambios
-
-                    }
-
-                </button>
 
             </div>
 
-        </form>
+            <a
+                mat-button
+                routerLink="/admin/destinos"
+                class="back-button">
+                Volver a destinos
+            </a>
+
+        </header>
+
+        <!-- CARGANDO -->
+        @if (loading()) {
+
+            <section class="state">
+
+                <mat-spinner diameter="42"></mat-spinner>
+
+                <p>Cargando destino...</p>
+
+            </section>
+
+        } @else {
+
+            <!-- FORMULARIO -->
+            <form
+                [formGroup]="form"
+                (ngSubmit)="guardar()"
+                class="destination-form">
+
+                <!-- CABECERA DEL FORMULARIO -->
+                <div class="form-heading">
+
+                    <div>
+
+                        <span class="form-eyebrow">
+                            INFORMACIÓN GENERAL
+                        </span>
+
+                        <h2>Detalles del destino</h2>
+
+                        <p>
+                            Completa los siguientes campos
+                            con la información correspondiente.
+                        </p>
+
+                    </div>
+
+                    <span class="required-note">
+                        * Campos obligatorios
+                    </span>
+
+                </div>
+
+                <!-- CAMPOS -->
+                <div class="form-grid">
+
+                    <!-- NOMBRE -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Nombre</mat-label>
+
+                        <input
+                            matInput
+                            formControlName="nombre"
+                            placeholder="Ej. Cusco">
+
+                        @if (form.controls.nombre.hasError('required')) {
+
+                            <mat-error>
+                                El nombre es obligatorio.
+                            </mat-error>
+
+                        }
+
+                    </mat-form-field>
+
+                    <!-- UBICACIÓN -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Ubicación</mat-label>
+
+                        <input
+                            matInput
+                            formControlName="ubicacion"
+                            placeholder="Ej. Cusco, Perú">
+
+                        @if (form.controls.ubicacion.hasError('required')) {
+
+                            <mat-error>
+                                La ubicación es obligatoria.
+                            </mat-error>
+
+                        }
+
+                    </mat-form-field>
+
+                    <!-- DESCRIPCIÓN -->
+                    <mat-form-field
+                        appearance="outline"
+                        class="full">
+
+                        <mat-label>Descripción</mat-label>
+
+                        <textarea
+                            matInput
+                            rows="5"
+                            formControlName="descripcion"
+                            placeholder="Describe las características del destino...">
+                        </textarea>
+
+                    </mat-form-field>
+
+                    <!-- IMAGEN -->
+                    <mat-form-field
+                        appearance="outline"
+                        class="full">
+
+                        <mat-label>URL de imagen</mat-label>
+
+                        <input
+                            matInput
+                            formControlName="imagenPrincipalUrl"
+                            placeholder="https://ejemplo.com/imagen.jpg">
+
+                        <mat-hint>
+                            Ingresa el enlace de la imagen principal del destino.
+                        </mat-hint>
+
+                    </mat-form-field>
+
+                    <!-- ESTADO -->
+                    @if (editingId() !== null) {
+
+                        <div class="status-field full">
+
+                            <div class="status-information">
+
+                                <span class="status-title">
+                                    Estado del destino
+                                </span>
+
+                                <span class="status-description">
+                                    Controla si este destino se encuentra
+                                    activo en el catálogo.
+                                </span>
+
+                            </div>
+
+                            <mat-slide-toggle formControlName="activo">
+                                Destino activo
+                            </mat-slide-toggle>
+
+                        </div>
+
+                    }
+
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                @if (errorMessage()) {
+
+                    <div class="error-message">
+
+                        <span class="error-icon">!</span>
+
+                        <p>
+                            {{ errorMessage() }}
+                        </p>
+
+                    </div>
+
+                }
+
+                <!-- ACCIONES -->
+                <div class="form-actions">
+
+                    <a
+                        mat-button
+                        routerLink="/admin/destinos"
+                        class="cancel-button">
+                        Cancelar
+                    </a>
+
+                    <button
+                        mat-flat-button
+                        type="submit"
+                        class="submit-button"
+                        [disabled]="saving() || form.invalid">
+
+                        @if (saving()) {
+
+                            Guardando...
+
+                        } @else if (editingId() === null) {
+
+                            Crear destino
+
+                        } @else {
+
+                            Guardar cambios
+
+                        }
+
+                    </button>
+
+                </div>
+
+            </form>
 
         }
 

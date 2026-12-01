@@ -1,18 +1,51 @@
+
 <section class="admin-tours">
 
     <div class="container">
 
+        <!-- NAVEGACIÓN ADMINISTRATIVA -->
+        <nav class="admin-modules">
+
+            <a mat-button routerLink="/admin">
+                Dashboard
+            </a>
+
+            <a mat-button routerLink="/admin/destinos">
+                Destinos
+            </a>
+
+            <a mat-flat-button routerLink="/admin/tours">
+                Tours
+            </a>
+
+            <a mat-button routerLink="/admin/paquetes">
+                Paquetes
+            </a>
+
+            <a mat-button routerLink="/admin/disponibilidades">
+                Disponibilidades
+            </a>
+
+            <a mat-button routerLink="/admin/promociones">
+                Promociones
+            </a>
+
+            <a mat-button routerLink="/admin/itinerarios">
+                Itinerarios
+            </a>
+
+        </nav>
+
+        <!-- CABECERA -->
         <header class="heading">
 
-            <div>
+            <div class="heading-content">
 
                 <span class="eyebrow">
-                    ADMINISTRACIÓN
+                    ADMINISTRACIÓN / CATÁLOGO
                 </span>
 
-                <h1>
-                    Tours
-                </h1>
+                <h1>Tours registrados</h1>
 
                 <p>
                     Gestiona las experiencias turísticas
@@ -21,14 +54,13 @@
 
             </div>
 
-
             <div class="heading-actions">
 
-                <a mat-button routerLink="/admin">
-                    Volver
-                </a>
-
-                <a mat-flat-button routerLink="/admin/tours/nuevo">
+                <a
+                    mat-flat-button
+                    routerLink="/admin/tours/nuevo"
+                    class="create-button">
+                    <span class="button-symbol">+</span>
                     Nuevo tour
                 </a>
 
@@ -36,228 +68,257 @@
 
         </header>
 
-
+        <!-- ERROR DE ACCIÓN -->
         @if (actionError()) {
 
-        <p class="action-error">
-            {{ actionError() }}
-        </p>
+            <div class="action-error">
+                <span class="error-icon">!</span>
+                <p>{{ actionError() }}</p>
+            </div>
 
         }
 
-
+        <!-- CARGANDO -->
         @if (loading()) {
 
-        <div class="state">
+            <section class="state">
 
-            <mat-spinner diameter="44"></mat-spinner>
+                <mat-spinner diameter="44"></mat-spinner>
 
-            <p>
-                Cargando tours...
-            </p>
+                <p>Cargando tours...</p>
 
-        </div>
+            </section>
 
         } @else if (errorMessage()) {
 
-        <div class="state">
+            <!-- ERROR DE CARGA -->
+            <section class="state">
 
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
+                <div class="state-icon">!</div>
 
-            <button mat-flat-button type="button" (click)="cargarTours()">
-                Reintentar
-            </button>
+                <h2>No pudimos cargar los tours</h2>
 
-        </div>
+                <p>{{ errorMessage() }}</p>
 
-        } @else if (
-        tours().length === 0
-        ) {
+                <button
+                    mat-flat-button
+                    type="button"
+                    (click)="cargarTours()">
+                    Reintentar
+                </button>
 
-        <div class="state">
+            </section>
 
-            <h2>
-                No hay tours
-            </h2>
+        } @else if (tours().length === 0) {
 
-            <p>
-                Crea el primer tour del catálogo.
-            </p>
+            <!-- ESTADO VACÍO -->
+            <section class="state empty-state">
 
-        </div>
+                <div class="state-icon">+</div>
+
+                <h2>Aún no hay tours registrados</h2>
+
+                <p>
+                    Comienza agregando la primera experiencia
+                    turística al catálogo.
+                </p>
+
+                <a
+                    mat-flat-button
+                    routerLink="/admin/tours/nuevo">
+                    Crear primer tour
+                </a>
+
+            </section>
 
         } @else {
 
-        <div class="tour-grid">
+            <!-- CONTENIDO -->
+            <section class="tours-section">
 
-            @for (
-            tour of tours();
-            track tour.id
-            ) {
+                <div class="section-heading">
 
-            <mat-card class="tour-card">
-
-                @if (tour.imagenPrincipalUrl) {
-
-                <img mat-card-image [src]="tour.imagenPrincipalUrl" [alt]="tour.nombre">
-
-                }
-
-
-                <mat-card-header>
-
-                    <mat-card-title>
-                        {{ tour.nombre }}
-                    </mat-card-title>
-
-                    <mat-card-subtitle>
-                        {{ tour.destinoNombre }}
-                    </mat-card-subtitle>
-
-                </mat-card-header>
-
-
-                <mat-card-content>
-
-                    <div class="badges">
-
-                        <span class="status-badge" [class.active]="
-                                tour.activo
-                            " [class.inactive]="
-                                !tour.activo
-                            ">
-                            {{
-                            tour.activo
-                            ? 'ACTIVO'
-                            : 'INACTIVO'
-                            }}
+                    <div>
+                        <span class="section-eyebrow">
+                            CATÁLOGO DE EXPERIENCIAS
                         </span>
 
-
-                        <span class="difficulty">
-                            {{ tour.nivelDificultad }}
-                        </span>
-
+                        <h2>Todos los tours</h2>
                     </div>
 
+                    <span class="tour-count">
+                        {{ tours().length }}
+                        {{ tours().length === 1 ? 'tour registrado' : 'tours registrados' }}
+                    </span>
 
-                    <p>
-                        {{ tour.descripcion }}
-                    </p>
+                </div>
 
+                <!-- TARJETAS -->
+                <div class="tour-grid">
 
-                    <div class="tour-info">
+                    @for (tour of tours(); track tour.id) {
 
-                        <div>
+                        <mat-card class="tour-card">
 
-                            <span>
-                                Precio
-                            </span>
+                            <!-- IMAGEN -->
+                            <div class="tour-image">
 
-                            <strong>
-                                S/
-                                {{
-                                tour.precio
-                                | number:'1.2-2'
-                                }}
-                            </strong>
+                                @if (tour.imagenPrincipalUrl) {
 
-                        </div>
+                                    <img
+                                        [src]="tour.imagenPrincipalUrl"
+                                        [alt]="tour.nombre"
+                                        loading="lazy">
 
+                                } @else {
 
-                        <div>
+                                    <div class="image-placeholder">
+                                        <span>SUMAQ TOURS</span>
+                                        <p>Imagen no disponible</p>
+                                    </div>
 
-                            <span>
-                                Duración
-                            </span>
+                                }
 
-                            <strong>
-                                {{ tour.duracionHoras }}
-                                h
-                            </strong>
+                                <span
+                                    class="status-badge"
+                                    [class.active]="tour.activo"
+                                    [class.inactive]="!tour.activo">
 
-                        </div>
+                                    {{ tour.activo ? 'ACTIVO' : 'INACTIVO' }}
 
+                                </span>
 
-                        <div>
+                            </div>
 
-                            <span>
-                                Capacidad
-                            </span>
+                            <!-- INFORMACIÓN -->
+                            <mat-card-content>
 
-                            <strong>
-                                {{ tour.capacidadMaxima }}
-                            </strong>
+                                <div class="tour-heading">
 
-                        </div>
+                                    <div>
+                                        <span class="destination-label">
+                                            {{ tour.destinoNombre }}
+                                        </span>
 
+                                        <h3>
+                                            {{ tour.nombre }}
+                                        </h3>
+                                    </div>
 
-                        <div>
+                                    <span class="difficulty">
+                                        {{ tour.nivelDificultad }}
+                                    </span>
 
-                            <span>
-                                Actividad
-                            </span>
+                                </div>
 
-                            <strong>
-                                {{ tour.tipoActividad }}
-                            </strong>
+                                <p class="tour-description">
+                                    {{ tour.descripcion }}
+                                </p>
 
-                        </div>
+                                <!-- DATOS DEL TOUR -->
+                                <div class="tour-info">
 
-                    </div>
+                                    <div class="info-item">
 
-                </mat-card-content>
+                                        <span class="info-label">
+                                            Precio
+                                        </span>
 
+                                        <strong class="price">
+                                            S/ {{ tour.precio | number:'1.2-2' }}
+                                        </strong>
 
-                <mat-card-actions>
+                                    </div>
 
-                    <a mat-flat-button [routerLink]="[
-                            '/admin/tours',
-                            tour.id,
-                            'editar'
-                        ]">
-                        Editar
-                    </a>
+                                    <div class="info-item">
 
+                                        <span class="info-label">
+                                            Duración
+                                        </span>
 
-                    <button mat-button type="button" [disabled]="
-                            deletingId() === tour.id ||
-                            !tour.activo
-                        " (click)="
-                            eliminarTour(
-                                tour
-                            )
-                        ">
+                                        <strong>
+                                            {{ tour.duracionHoras }} h
+                                        </strong>
 
-                        @if (
-                        deletingId() === tour.id
-                        ) {
+                                    </div>
 
-                        Procesando...
+                                    <div class="info-item">
 
-                        } @else if (
-                        !tour.activo
-                        ) {
+                                        <span class="info-label">
+                                            Capacidad
+                                        </span>
 
-                        Desactivado
+                                        <strong>
+                                            {{ tour.capacidadMaxima }} personas
+                                        </strong>
 
-                        } @else {
+                                    </div>
 
-                        Desactivar
+                                    <div class="info-item">
 
-                        }
+                                        <span class="info-label">
+                                            Actividad
+                                        </span>
 
-                    </button>
+                                        <strong>
+                                            {{ tour.tipoActividad }}
+                                        </strong>
 
-                </mat-card-actions>
+                                    </div>
 
-            </mat-card>
+                                </div>
 
-            }
+                            </mat-card-content>
 
-        </div>
+                            <!-- ACCIONES -->
+                            <mat-card-actions class="tour-actions">
+
+                                <a
+                                    mat-flat-button
+                                    [routerLink]="[
+                                        '/admin/tours',
+                                        tour.id,
+                                        'editar'
+                                    ]"
+                                    class="edit-button">
+                                    Editar tour
+                                </a>
+
+                                <button
+                                    mat-button
+                                    type="button"
+                                    class="deactivate-button"
+                                    [disabled]="
+                                        deletingId() === tour.id ||
+                                        !tour.activo
+                                    "
+                                    (click)="eliminarTour(tour)">
+
+                                    @if (deletingId() === tour.id) {
+
+                                        Procesando...
+
+                                    } @else if (!tour.activo) {
+
+                                        Desactivado
+
+                                    } @else {
+
+                                        Desactivar
+
+                                    }
+
+                                </button>
+
+                            </mat-card-actions>
+
+                        </mat-card>
+
+                    }
+
+                </div>
+
+            </section>
 
         }
 

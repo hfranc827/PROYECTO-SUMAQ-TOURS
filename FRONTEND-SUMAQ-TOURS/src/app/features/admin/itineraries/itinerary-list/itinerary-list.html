@@ -1,259 +1,231 @@
+
 <section class="itinerary-page">
+  <div class="container">
 
-    <div class="container">
+    <!-- NAVEGACIÓN ADMINISTRATIVA -->
+    <nav class="admin-modules">
+      <a mat-button routerLink="/admin">Dashboard</a>
+      <a mat-button routerLink="/admin/destinos">Destinos</a>
+      <a mat-button routerLink="/admin/tours">Tours</a>
+      <a mat-button routerLink="/admin/paquetes">Paquetes</a>
+      <a mat-button routerLink="/admin/disponibilidades">Disponibilidades</a>
+      <a mat-button routerLink="/admin/promociones">Promociones</a>
+      <a mat-flat-button routerLink="/admin/itinerarios" class="active">Itinerarios</a>
+    </nav>
 
-        <header class="heading">
+    <!-- ENCABEZADO -->
+    <header class="heading">
+      <div class="heading-content">
+        <span class="eyebrow">ADMINISTRACIÓN / PLANIFICACIÓN</span>
 
-            <div>
+        <h1>Itinerarios</h1>
 
-                <span class="eyebrow">
-                    ADMINISTRACIÓN
-                </span>
+        <p>
+          Organiza las actividades de cada paquete turístico por día y orden.
+        </p>
+      </div>
 
-                <h1>
-                    Itinerarios
-                </h1>
+      <div class="heading-actions">
+        <a
+          mat-flat-button
+          routerLink="/admin/itinerarios/nuevo"
+          [queryParams]="
+            paqueteSeleccionadoId() !== null
+              ? { paqueteId: paqueteSeleccionadoId() }
+              : null
+          "
+          class="create-button">
+          <span class="button-symbol">+</span>
+          Nueva actividad
+        </a>
+      </div>
+    </header>
 
-                <p>
-                    Organiza las actividades de cada
-                    paquete por día y orden.
-                </p>
+    <!-- CARGA DE PAQUETES -->
+    @if (loading()) {
+      <div class="state">
+        <mat-spinner diameter="44"></mat-spinner>
+        <p>Cargando paquetes...</p>
+      </div>
+    } @else {
 
-            </div>
-
-
-            <div class="heading-actions">
-
-                <a mat-button routerLink="/admin">
-                    Volver
-                </a>
-
-                <a mat-flat-button routerLink="/admin/itinerarios/nuevo" [queryParams]="
-        paqueteSeleccionadoId() !== null
-        ? {
-            paqueteId:
-                paqueteSeleccionadoId()
-          }
-        : null
-    ">
-                    Nueva actividad
-                </a>
-
-            </div>
-
-        </header>
-
-
-        @if (loading()) {
-
-        <div class="state">
-
-            <mat-spinner diameter="44"></mat-spinner>
-
-            <p>
-                Cargando paquetes...
-            </p>
-
+      <!-- SELECTOR DE PAQUETE -->
+      <section class="selector-panel">
+        <div class="selector-information">
+          <span class="section-eyebrow">SELECCIÓN DE PAQUETE</span>
+          <h2>Consultar itinerario</h2>
+          <p>Selecciona un paquete para visualizar sus actividades.</p>
         </div>
 
-        } @else {
+        <mat-form-field appearance="outline" class="package-select">
+          <mat-label>Seleccionar paquete</mat-label>
 
-        <div class="selector-panel">
+          <mat-select
+            [value]="paqueteSeleccionadoId()"
+            (selectionChange)="seleccionarPaquete($event.value)">
 
-            <mat-form-field appearance="outline">
+            @for (paquete of paquetes(); track paquete.id) {
+              <mat-option [value]="paquete.id">
+                {{ paquete.nombre }}
+                @if (!paquete.activo) {
+                  — INACTIVO
+                }
+              </mat-option>
+            }
 
-                <mat-label>
-                    Seleccionar paquete
-                </mat-label>
+          </mat-select>
+        </mat-form-field>
+      </section>
 
-                <mat-select [value]="
-                        paqueteSeleccionadoId()
-                    " (selectionChange)="
-                        seleccionarPaquete(
-                            $event.value
-                        )
-                    ">
-
-                    @for (
-                    paquete of paquetes();
-                    track paquete.id
-                    ) {
-
-                    <mat-option [value]="paquete.id">
-                        {{ paquete.nombre }}
-
-                        @if (!paquete.activo) {
-                        — INACTIVO
-                        }
-
-                    </mat-option>
-
-                    }
-
-                </mat-select>
-
-            </mat-form-field>
-
-        </div>
-
-
-        @if (
-        loadingItinerarios()
-        ) {
-
+      <!-- CARGA DE ITINERARIOS -->
+      @if (loadingItinerarios()) {
         <div class="state small">
-
-            <mat-spinner diameter="36"></mat-spinner>
-
+          <mat-spinner diameter="36"></mat-spinner>
+          <p>Cargando actividades...</p>
         </div>
 
-        } @else if (
-        paqueteSeleccionadoId() === null
-        ) {
+      } @else if (paqueteSeleccionadoId() === null) {
 
         <div class="empty">
-
-            Selecciona un paquete para
-            consultar su itinerario.
-
+          <div class="empty-icon">▦</div>
+          <h2>Selecciona un paquete</h2>
+          <p>
+            Elige un paquete para consultar las actividades que forman parte de su itinerario.
+          </p>
         </div>
 
-        } @else if (
-        itinerarios().length === 0
-        ) {
+      } @else if (itinerarios().length === 0) {
 
         <div class="empty">
+          <div class="empty-icon">＋</div>
+          <h2>Este paquete aún no tiene actividades</h2>
+          <p>
+            Agrega la primera actividad para comenzar a organizar el recorrido.
+          </p>
 
-            Este paquete todavía no tiene
-            actividades registradas.
-
+          <a
+            mat-flat-button
+            routerLink="/admin/itinerarios/nuevo"
+            [queryParams]="{ paqueteId: paqueteSeleccionadoId() }"
+            class="create-button">
+            <span class="button-symbol">+</span>
+            Agregar actividad
+          </a>
         </div>
 
-        } @else {
+      } @else {
 
-        <div class="itinerary-list">
+        <!-- LISTADO DE ACTIVIDADES -->
+        <section class="itinerary-section">
 
-            @for (
-            item of itinerarios();
-            track item.id
-            ) {
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">PLANIFICACIÓN DEL RECORRIDO</span>
+              <h2>Actividades del itinerario</h2>
+              <p>
+                Actividades registradas para el paquete seleccionado.
+              </p>
+            </div>
 
-            <mat-card class="itinerary-card">
+            <span class="activity-count">
+              {{ itinerarios().length }}
+              {{ itinerarios().length === 1 ? 'actividad' : 'actividades' }}
+            </span>
+          </div>
+
+          <div class="itinerary-list">
+
+            @for (item of itinerarios(); track item.id) {
+              <mat-card class="itinerary-card">
 
                 <mat-card-content>
 
-                    <div class="position">
+                  <!-- DÍA Y ORDEN -->
+                  <div class="position">
+                    <span class="day-label">DÍA</span>
+                    <strong class="day-number">{{ item.dia }}</strong>
+                    <span class="order">Orden {{ item.orden }}</span>
+                  </div>
 
-                        <span class="day">
-                            DÍA {{ item.dia }}
-                        </span>
+                  <!-- DETALLE DE ACTIVIDAD -->
+                  <div class="activity">
 
-                        <span class="order">
-                            Orden {{ item.orden }}
-                        </span>
+                    @if (item.horaInicio) {
+                      <span class="time">
+                        <span class="time-symbol">◷</span>
+                        {{ item.horaInicio }}
+                      </span>
+                    }
 
-                    </div>
+                    <h3>{{ item.titulo }}</h3>
 
+                    @if (item.tourNombre) {
+                      <span class="tour">
+                        Tour asociado: {{ item.tourNombre }}
+                      </span>
+                    }
 
-                    <div class="activity">
+                    @if (item.descripcion) {
+                      <p>{{ item.descripcion }}</p>
+                    }
 
-                        @if (
-                        item.horaInicio
-                        ) {
-
-                        <span class="time">
-                            {{ item.horaInicio }}
-                        </span>
-
-                        }
-
-
-                        <h2>
-                            {{ item.titulo }}
-                        </h2>
-
-
-                        @if (
-                        item.tourNombre
-                        ) {
-
-                        <span class="tour">
-                            Tour:
-                            {{ item.tourNombre }}
-                        </span>
-
-                        }
-
-
-                        @if (
-                        item.descripcion
-                        ) {
-
-                        <p>
-                            {{ item.descripcion }}
-                        </p>
-
-                        }
-
-                    </div>
+                  </div>
 
                 </mat-card-content>
 
+                <!-- ACCIONES -->
+                <mat-card-actions class="itinerary-actions">
 
-                <mat-card-actions>
+                  <a
+                    mat-flat-button
+                    class="edit-button"
+                    [routerLink]="[
+                      '/admin/itinerarios',
+                      item.id,
+                      'editar'
+                    ]">
+                    Editar
+                  </a>
 
-                    <a mat-flat-button [routerLink]="[
-                            '/admin/itinerarios',
-                            item.id,
-                            'editar'
-                        ]">
-                        Editar
-                    </a>
+                  <button
+                    mat-button
+                    type="button"
+                    class="delete-button"
+                    [disabled]="deletingId() === item.id"
+                    (click)="eliminar(item)">
 
+                    @if (deletingId() === item.id) {
+                      Eliminando...
+                    } @else {
+                      Eliminar
+                    }
 
-                    <button mat-button type="button" [disabled]="
-                            deletingId() ===
-                            item.id
-                        " (click)="
-                            eliminar(item)
-                        ">
-                        {{
-                        deletingId() === item.id
-                        ? 'Eliminando...'
-                        : 'Eliminar'
-                        }}
-                    </button>
+                  </button>
 
                 </mat-card-actions>
 
-            </mat-card>
-
+              </mat-card>
             }
 
-        </div>
+          </div>
+        </section>
+      }
+    }
 
-        }
+    <!-- ERRORES -->
+    @if (errorMessage()) {
+      <div class="action-error">
+        <span class="error-icon">!</span>
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
 
-        }
+    @if (actionError()) {
+      <div class="action-error">
+        <span class="error-icon">!</span>
+        <p>{{ actionError() }}</p>
+      </div>
+    }
 
-
-        @if (errorMessage()) {
-
-        <p class="error">
-            {{ errorMessage() }}
-        </p>
-
-        }
-
-
-        @if (actionError()) {
-
-        <p class="error">
-            {{ actionError() }}
-        </p>
-
-        }
-
-    </div>
-
+  </div>
 </section>

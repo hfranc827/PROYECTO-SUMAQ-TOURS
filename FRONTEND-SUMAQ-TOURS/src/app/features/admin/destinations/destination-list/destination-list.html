@@ -1,34 +1,66 @@
+
 <section class="admin-destinations">
 
     <div class="container">
 
+        <!-- NAVEGACIÓN ADMINISTRATIVA -->
+        <nav class="admin-modules">
+
+            <a mat-button routerLink="/admin">
+                Dashboard
+            </a>
+
+            <a mat-flat-button routerLink="/admin/destinos">
+                Destinos
+            </a>
+
+            <a mat-button routerLink="/admin/tours">
+                Tours
+            </a>
+
+            <a mat-button routerLink="/admin/paquetes">
+                Paquetes
+            </a>
+
+            <a mat-button routerLink="/admin/disponibilidades">
+                Disponibilidades
+            </a>
+
+            <a mat-button routerLink="/admin/promociones">
+                Promociones
+            </a>
+
+            <a mat-button routerLink="/admin/itinerarios">
+                Itinerarios
+            </a>
+
+        </nav>
+
+        <!-- CABECERA -->
         <header class="heading">
 
-            <div>
+            <div class="heading-content">
 
                 <span class="eyebrow">
-                    ADMINISTRACIÓN
+                    ADMINISTRACIÓN / CATÁLOGO
                 </span>
 
-                <h1>
-                    Destinos
-                </h1>
+                <h1>Destinos registrados</h1>
 
                 <p>
-                    Gestiona los destinos disponibles
+                    Gestiona los destinos y lugares disponibles
                     en Sumaq Tours.
                 </p>
 
             </div>
 
-
             <div class="heading-actions">
 
-                <a mat-button routerLink="/admin">
-                    Volver
-                </a>
-
-                <a mat-flat-button routerLink="/admin/destinos/nuevo">
+                <a
+                    mat-flat-button
+                    routerLink="/admin/destinos/nuevo"
+                    class="create-button">
+                    <span class="button-symbol">+</span>
                     Nuevo destino
                 </a>
 
@@ -36,161 +68,217 @@
 
         </header>
 
-
+        <!-- ERROR DE ACCIÓN -->
         @if (actionError()) {
 
-        <p class="action-error">
-            {{ actionError() }}
-        </p>
+            <div class="action-error">
+                <span class="error-icon">!</span>
+                <p>{{ actionError() }}</p>
+            </div>
 
         }
 
+        <!-- SECCIÓN DE DESTINOS -->
+        <section class="destinations-section">
 
-        @if (loading()) {
+            <div class="section-heading">
 
-        <div class="state">
-
-            <mat-spinner diameter="44"></mat-spinner>
-
-            <p>
-                Cargando destinos...
-            </p>
-
-        </div>
-
-        } @else if (errorMessage()) {
-
-        <div class="state">
-
-            <p class="error">
-                {{ errorMessage() }}
-            </p>
-
-            <button mat-flat-button type="button" (click)="cargarDestinos()">
-                Reintentar
-            </button>
-
-        </div>
-
-        } @else if (
-        destinos().length === 0
-        ) {
-
-        <div class="state">
-
-            <h2>
-                No hay destinos
-            </h2>
-
-            <p>
-                Crea el primer destino
-                del catálogo.
-            </p>
-
-        </div>
-
-        } @else {
-
-        <div class="destination-grid">
-
-            @for (
-            destino of destinos();
-            track destino.id
-            ) {
-
-            <mat-card class="destination-card">
-
-                @if (destino.imagenPrincipalUrl) {
-
-                <img mat-card-image [src]="destino.imagenPrincipalUrl" [alt]="destino.nombre">
-
-                }
-
-
-                <mat-card-header>
-
-                    <mat-card-title>
-                        {{ destino.nombre }}
-                    </mat-card-title>
-
-                    <mat-card-subtitle>
-                        {{ destino.ubicacion }}
-                    </mat-card-subtitle>
-
-                </mat-card-header>
-
-
-                <mat-card-content>
-
-                    <span class="status-badge" [class.active]="
-                            destino.activo
-                        " [class.inactive]="
-                            !destino.activo
-                        ">
-                        {{
-                        destino.activo
-                        ? 'ACTIVO'
-                        : 'INACTIVO'
-                        }}
+                <div>
+                    <span class="section-eyebrow">
+                        CATÁLOGO DE EXPERIENCIAS
                     </span>
 
+                    <h2>Todos los destinos</h2>
+                </div>
 
-                    <p>
-                        {{ destino.descripcion }}
-                    </p>
+                <span class="destination-count">
+                    {{ destinos().length }}
+                    {{ destinos().length === 1 ? 'destino registrado' : 'destinos registrados' }}
+                </span>
 
-                </mat-card-content>
+            </div>
 
+            <!-- CARGANDO -->
+            @if (loading()) {
 
-                <mat-card-actions>
+                <section class="state">
 
-                    <a mat-flat-button [routerLink]="[
-                            '/admin/destinos',
-                            destino.id,
-                            'editar'
-                        ]">
-                        Editar
-                    </a>
+                    <mat-spinner diameter="44"></mat-spinner>
 
+                    <p>Cargando destinos...</p>
 
-                    <button mat-button type="button" [disabled]="
-                        deletingId() === destino.id ||
-                             !destino.activo
-                                     " (click)="
-                                     eliminarDestino(
-                                           destino
-                                               )
-                             ">
-
-                        @if (
-                        deletingId() === destino.id
-                        ) {
-
-                        Procesando...
-
-                        } @else if (
-                        !destino.activo
-                        ) {
-
-                        Desactivado
-
-                        } @else {
-
-                        Desactivar
-
-                        }
-
-                    </button>
-
-                </mat-card-actions>
-
-            </mat-card>
+                </section>
 
             }
 
-        </div>
+            <!-- ERROR -->
+            @else if (errorMessage()) {
 
-        }
+                <section class="state">
+
+                    <div class="state-icon">!</div>
+
+                    <h2>No pudimos cargar los destinos</h2>
+
+                    <p>{{ errorMessage() }}</p>
+
+                    <button
+                        mat-flat-button
+                        type="button"
+                        (click)="cargarDestinos()">
+                        Reintentar
+                    </button>
+
+                </section>
+
+            }
+
+            <!-- SIN DESTINOS -->
+            @else if (destinos().length === 0) {
+
+                <section class="state empty-state">
+
+                    <div class="state-icon">+</div>
+
+                    <h2>Aún no hay destinos registrados</h2>
+
+                    <p>
+                        Comienza agregando el primer destino
+                        al catálogo de Sumaq Tours.
+                    </p>
+
+                    <a
+                        mat-flat-button
+                        routerLink="/admin/destinos/nuevo">
+                        Crear primer destino
+                    </a>
+
+                </section>
+
+            }
+
+            <!-- LISTADO -->
+            @else {
+
+                <div class="destination-grid">
+
+                    @for (
+                        destino of destinos();
+                        track destino.id
+                    ) {
+
+                        <mat-card class="destination-card">
+
+                            <!-- IMAGEN -->
+                            <div class="destination-image">
+
+                                @if (destino.imagenPrincipalUrl) {
+
+                                    <img
+                                        [src]="destino.imagenPrincipalUrl"
+                                        [alt]="destino.nombre"
+                                        loading="lazy">
+
+                                } @else {
+
+                                    <div class="image-placeholder">
+                                        <span>SUMAQ TOURS</span>
+                                        <p>Imagen no disponible</p>
+                                    </div>
+
+                                }
+
+                            </div>
+
+                            <!-- CONTENIDO -->
+                            <mat-card-content>
+
+                                <div class="destination-heading">
+
+                                    <div class="destination-title">
+
+                                        <span class="location-label">
+                                            DESTINO TURÍSTICO
+                                        </span>
+
+                                        <h3>
+                                            {{ destino.nombre }}
+                                        </h3>
+
+                                        <span class="destination-location">
+                                            {{ destino.ubicacion }}
+                                        </span>
+
+                                    </div>
+
+                                    <span
+                                        class="status-badge"
+                                        [class.active]="destino.activo"
+                                        [class.inactive]="!destino.activo">
+
+                                        {{ destino.activo ? 'ACTIVO' : 'INACTIVO' }}
+
+                                    </span>
+
+                                </div>
+
+                                <p class="destination-description">
+                                    {{ destino.descripcion }}
+                                </p>
+
+                            </mat-card-content>
+
+                            <!-- ACCIONES -->
+                            <mat-card-actions class="destination-actions">
+
+                                <a
+                                    mat-flat-button
+                                    [routerLink]="[
+                                        '/admin/destinos',
+                                        destino.id,
+                                        'editar'
+                                    ]"
+                                    class="edit-button">
+                                    Editar destino
+                                </a>
+
+                                <button
+                                    mat-button
+                                    type="button"
+                                    class="deactivate-button"
+                                    [disabled]="
+                                        deletingId() === destino.id ||
+                                        !destino.activo
+                                    "
+                                    (click)="eliminarDestino(destino)">
+
+                                    @if (deletingId() === destino.id) {
+
+                                        Procesando...
+
+                                    } @else if (!destino.activo) {
+
+                                        Desactivado
+
+                                    } @else {
+
+                                        Desactivar
+
+                                    }
+
+                                </button>
+
+                            </mat-card-actions>
+
+                        </mat-card>
+
+                    }
+
+                </div>
+
+            }
+
+        </section>
 
     </div>
 
