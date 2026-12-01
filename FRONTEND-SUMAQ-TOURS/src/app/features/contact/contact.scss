@@ -1,29 +1,16 @@
-/* =============================================================
-   SUMAQ TOURS | CONTACTO
-   ============================================================= */
-:host {
-  --contact-primary: #075b50;
-  --contact-primary-hover: #06483f;
-  --contact-primary-soft: #eaf3ee;
-  --contact-accent: #f5aa22;
-  --contact-accent-soft: #fff3d8;
-  --contact-bg: #fbf8f1;
-  --contact-surface: #ffffff;
-  --contact-ink: #1d2d3f;
-  --contact-text: #516068;
-  --contact-muted: #7b8589;
-  --contact-border: #e6e5de;
-  --contact-shadow: 0 12px 35px rgba(29, 45, 63, 0.065);
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
 
+/* =========================================
+   01. CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
   display: block;
   width: 100%;
   min-height: 100%;
-  padding: 68px 24px 94px;
-  box-sizing: border-box;
-  overflow: visible;
-  color: var(--contact-ink);
-  background: var(--contact-bg);
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: #ffffff;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
 :host *,
@@ -34,129 +21,365 @@
 
 .contact-page {
   width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
+  min-height: calc(100vh - 76px);
+  padding: 125px 0 85px;
+  background: #ffffff;
 }
 
-/* 1. CABECERA -------------------------------------------------- */
+/* =========================================
+   02. ENCABEZADO PRINCIPAL
+========================================= */
 
 .contact-hero {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto 56px;
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto 38px;
   text-align: center;
 }
 
 .hero-label {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  margin-bottom: 19px;
-  padding: 8px 15px;
-  border: 1px solid #f0dfb5;
-  border-radius: 999px;
-  background: var(--contact-accent-soft);
-  color: #92610d;
-  font-size: 10px;
+  margin-bottom: 14px;
+
+  color: #80b77e;
+  font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 1.6px;
+  letter-spacing: 0.16em;
 }
 
 .hero-label mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.contact-hero h1 {
+  margin: 0;
+  color: #173e49;
+  font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.contact-hero h1 span {
+  color: #e8b94f;
+}
+
+.contact-hero > p {
+  max-width: 650px;
+  margin: 14px auto 0;
+
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* =========================================
+   03. DISTRIBUCIÓN DE LAS TARJETAS
+========================================= */
+
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.78fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  gap: 24px;
+
+  width: min(1240px, calc(100% - 84px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   04. TARJETA DE INFORMACIÓN
+========================================= */
+
+.contact-info-container {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px 27px 25px;
+
+  border: 1px solid #e8eeea;
+  border-radius: 17px;
+
+  background: #f7faf8;
+  box-shadow: 0 8px 25px rgba(23, 62, 73, 0.035);
+}
+
+.info-heading {
+  margin-bottom: 23px;
+}
+
+.section-number {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 10px;
+
+  color: #80a18d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.info-heading h2 {
+  margin: 0 0 10px;
+  color: #173e49;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.info-heading > p {
+  margin: 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   05. DATOS DE CONTACTO
+========================================= */
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 14px 0;
+
+  border-bottom: 1px solid #e3eae5;
+  color: #173e49;
+  text-decoration: none;
+}
+
+.contact-info-item:first-child {
+  border-top: 1px solid #e3eae5;
+}
+
+.contact-info-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+  background: #eaf1eb;
+  color: #64877d;
+}
+
+.contact-info-icon mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.contact-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-info-text strong {
+  color: #173e49;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.contact-info-text span,
+.contact-info-text a {
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-info-text a:hover {
+  color: #08705f;
+}
+
+.contact-info-link {
+  transition: background 200ms ease;
+}
+
+.contact-info-link:hover .contact-info-text strong {
+  color: #08705f;
+}
+
+.contact-arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: #80a18d;
+  font-size: 18px;
+}
+
+/* =========================================
+   06. REDES SOCIALES
+========================================= */
+
+.social-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e3eae5;
+}
+
+.social-section h3 {
+  margin: 0 0 15px;
+  color: #173e49;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+  background: #eaf1eb;
+  color: #64877d;
+}
+
+.social-icon mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+.social-item strong {
+  color: #173e49;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.social-item p {
+  margin: 3px 0 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   07. MENSAJE FINAL
+========================================= */
+
+.info-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.info-footer mat-icon {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  color: #80a18d;
+  font-size: 21px;
+}
+
+.info-footer p {
+  margin: 0;
+  color: #173e49;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   08. TARJETA DEL FORMULARIO
+========================================= */
+
+.contact-form-container {
+  min-width: 0;
+  padding: 31px 34px;
+
+  border: 1px solid #eeeae5;
+  border-radius: 17px;
+
+  background: #fbfaf8;
+  box-shadow: 0 8px 25px rgba(23, 62, 73, 0.035);
+}
+
+.contact-form-container .section-heading {
+  margin-bottom: 24px;
+}
+
+.contact-form-container .section-number {
+  color: #80a18d;
+}
+
+.contact-form-container .section-number mat-icon {
   width: 17px;
   height: 17px;
   font-size: 17px;
 }
 
-.contact-hero h1 {
-  margin: 0;
-  color: var(--contact-ink);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(38px, 5.1vw, 58px);
-  font-weight: 700;
-  line-height: 1.13;
-  letter-spacing: -1.5px;
-}
-
-.contact-hero h1 span {
-  display: block;
-  color: var(--contact-primary);
-}
-
-.contact-hero p {
-  max-width: 620px;
-  margin: 19px auto 0;
-  color: var(--contact-text);
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-/* 2. DISTRIBUCIÓN ------------------------------------------------ */
-
-.contact-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.07fr) minmax(0, 0.93fr);
-  align-items: start;
-  gap: 32px;
-}
-
-/* 3. FORMULARIO Y ENCABEZADOS ----------------------------------- */
-
-.contact-form-container {
-  min-width: 0;
-  padding: 35px;
-  border: 1px solid var(--contact-border);
-  border-radius: 15px;
-  background: var(--contact-surface);
-  box-shadow: var(--contact-shadow);
-}
-
-.section-heading {
-  margin-bottom: 26px;
-}
-
-.section-number {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: #a16c12;
-  font-size: 10px;
+.contact-form-container .section-heading h2 {
+  margin: 0 0 9px;
+  color: #173e49;
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: 1.65px;
+  line-height: 1.05;
 }
 
-.section-number::before {
-  content: '';
-  display: inline-block;
-  width: 20px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--contact-accent);
-}
-
-.section-heading h2 {
-  margin: 0 0 10px;
-  color: var(--contact-ink);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(25px, 2.7vw, 30px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.5px;
-}
-
-.section-heading p {
+.contact-form-container .section-heading p {
+  max-width: 550px;
   margin: 0;
-  color: var(--contact-text);
-  font-size: 13.5px;
-  line-height: 1.75;
+
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.83rem;
+  line-height: 1.8;
 }
+
+/* =========================================
+   09. FORMULARIO Y DISTRIBUCIÓN
+========================================= */
 
 .contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+  width: 100%;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .full-width {
@@ -164,628 +387,262 @@
   min-width: 0;
 }
 
-/* 4. ANGULAR MATERIAL (MDC) --------------------------------------
-   Se mantienen mat-form-field, matInput, mat-select y mat-hint.
-   Estos estilos están limitados a .contact-form.
-   --------------------------------------------------------------- */
+/* =========================================
+   10. ANGULAR MATERIAL
+========================================= */
 
 :host ::ng-deep .contact-form .mat-mdc-form-field {
   width: 100%;
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 
-  --mdc-outlined-text-field-container-shape: 9px;
-  --mdc-outlined-text-field-outline-color: #dce1dd;
-  --mdc-outlined-text-field-hover-outline-color: #90b6ad;
-  --mdc-outlined-text-field-focus-outline-color: #075b50;
-  --mdc-outlined-text-field-label-text-color: #64716e;
-  --mdc-outlined-text-field-hover-label-text-color: #52645e;
-  --mdc-outlined-text-field-focus-label-text-color: #075b50;
-  --mdc-outlined-text-field-input-text-color: #1d2d3f;
-  --mdc-outlined-text-field-input-text-placeholder-color: #8a9793;
-  --mdc-outlined-text-field-caret-color: #075b50;
-  --mat-form-field-trailing-icon-color: #075b50;
+  --mdc-outlined-text-field-container-shape: 8px;
+  --mdc-outlined-text-field-outline-color: #e0e5e1;
+  --mdc-outlined-text-field-hover-outline-color: #aebeb4;
+  --mdc-outlined-text-field-focus-outline-color: #64877d;
+
+  --mdc-outlined-text-field-label-text-color: #71808a;
+  --mdc-outlined-text-field-focus-label-text-color: #64877d;
+
+  --mdc-outlined-text-field-input-text-color: #173e49;
+  --mdc-outlined-text-field-input-text-placeholder-color: #9aa8a3;
+
+  --mat-form-field-trailing-icon-color: #64877d;
 }
 
 :host ::ng-deep .contact-form .mat-mdc-text-field-wrapper {
-  border-radius: 9px;
-  background: #ffffff;
-}
-
-:host ::ng-deep .contact-form .mdc-notched-outline__leading,
-:host ::ng-deep .contact-form .mdc-notched-outline__notch,
-:host ::ng-deep .contact-form .mdc-notched-outline__trailing {
-  border-color: #dce1dd;
-}
-
-:host ::ng-deep .contact-form .mat-mdc-form-field:hover .mdc-notched-outline__leading,
-:host ::ng-deep .contact-form .mat-mdc-form-field:hover .mdc-notched-outline__notch,
-:host ::ng-deep .contact-form .mat-mdc-form-field:hover .mdc-notched-outline__trailing {
-  border-color: #90b6ad;
-}
-
-:host ::ng-deep .contact-form .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
-:host ::ng-deep .contact-form .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
-:host ::ng-deep .contact-form .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
-  border-color: var(--contact-primary);
-  border-width: 2px;
-}
-
-:host ::ng-deep .contact-form .mat-mdc-floating-label {
-  color: #64716e;
-}
-
-:host ::ng-deep .contact-form .mat-focused .mat-mdc-floating-label {
-  color: var(--contact-primary);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 :host ::ng-deep .contact-form .mat-mdc-input-element,
 :host ::ng-deep .contact-form .mat-mdc-select-value-text {
-  color: var(--contact-ink);
-  font-size: 14px;
-}
-
-:host ::ng-deep .contact-form .mat-mdc-input-element {
-  caret-color: var(--contact-primary);
+  color: #173e49;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 400;
 }
 
 :host ::ng-deep .contact-form .mat-mdc-input-element::placeholder {
-  color: #8a9793;
+  color: #9aa8a3;
   opacity: 1;
 }
 
-:host ::ng-deep .contact-form .mat-mdc-select-arrow {
-  color: var(--contact-primary);
+:host ::ng-deep .contact-form .mat-mdc-floating-label {
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.82rem;
 }
 
 :host ::ng-deep .contact-form .mat-mdc-form-field-icon-prefix {
-  color: var(--contact-primary);
-  padding-right: 7px;
+  padding-right: 8px;
+  color: #64877d;
 }
 
 :host ::ng-deep .contact-form .mat-mdc-form-field-icon-prefix mat-icon {
-  width: 21px;
-  height: 21px;
-  color: var(--contact-primary);
-  font-size: 21px;
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+:host ::ng-deep .contact-form .mat-mdc-select-arrow {
+  color: #64877d;
 }
 
 :host ::ng-deep .contact-form .mat-mdc-form-field-hint {
-  color: var(--contact-muted);
-  font-size: 11px;
+  color: #8b999d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.7rem;
 }
 
 :host ::ng-deep .contact-form textarea.mat-mdc-input-element {
-  min-height: 105px;
+  min-height: 125px;
   resize: vertical;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-/* 5. ENVÍO DEMOSTRATIVO ------------------------------------------
-   Se conserva el <div>: el CSS NO le añade comportamiento.
-   --------------------------------------------------------------- */
+/* =========================================
+   11. BOTÓN DE ENVÍO
+========================================= */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
 
 .submit-button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  margin-top: 3px;
-  padding: 0 20px;
-  border: 1px solid var(--contact-primary);
-  border-radius: 9px;
-  background: var(--contact-primary);
+
+  min-width: 160px;
+  min-height: 43px;
+  padding: 0 17px;
+
+  border: 1px solid #64877d;
+  border-radius: 50px;
+
+  background: #80b77e;
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1px;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+
+  font-size: 1.08rem;
+  font-weight: 800;
   cursor: default;
+
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
 }
 
 .submit-button mat-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
-  transition: transform 180ms ease;
+  display: grid;
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  font-size: 17px;
 }
 
 .submit-button:hover {
-  background: var(--contact-primary-hover);
-  box-shadow: 0 6px 16px rgba(7, 91, 80, 0.16);
-  transform: translateY(-1px);
+  background: #80b77e;
+  transform: translateY(-2px);
 }
 
-.submit-button:hover mat-icon {
-  transform: translateX(3px);
-}
-
-.form-disclaimer {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 14px 0 0;
-  padding: 12px 13px;
-  border: 1px solid #ece8da;
-  border-radius: 9px;
-  background: #fcfaf4;
-  color: #747c79;
-  font-size: 11px;
-  line-height: 1.65;
-}
-
-.form-disclaimer mat-icon {
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  margin-top: 1px;
-  color: #9e741e;
-  font-size: 16px;
-}
-
-/* 6. INFORMACIÓN DE CONTACTO ------------------------------------- */
-
-.contact-info-box {
-  min-width: 0;
-  padding: 21px;
-  margin-bottom: 22px;
-  background: var(--contact-surface);
-  border: 1px solid var(--contact-border);
-  border-radius: 14px;
-  box-shadow: var(--contact-shadow);
-}
-
-.contact-info-box h3 {
-  margin: 0 0 10px;
-  color: var(--contact-ink);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  line-height: 1.3;
-}
-
-.contact-info-box > p {
-  margin: 0 0 14px;
-  color: var(--contact-text);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.contact-info-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid #ece9e1;
-}
-
-.contact-info-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f1efe9;
-}
-
-.contact-info-item:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.contact-info-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--contact-primary-soft);
-  color: var(--contact-primary);
-}
-
-.contact-info-icon mat-icon {
-  width: 21px;
-  height: 21px;
-  font-size: 21px;
-}
-
-.contact-info-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  padding-top: 2px;
-}
-
-.contact-info-text strong {
-  color: var(--contact-ink);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.contact-info-text span,
-.contact-info-text a {
-  color: var(--contact-text);
-  font-size: 11.8px;
-  line-height: 1.5;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.contact-info-text a:hover {
-  color: var(--contact-primary);
-  text-decoration: underline;
-}
-
-/* 7. SUBTÍTULO DE REDES SOCIALES --------------------------------- */
-
-.social-heading {
-  margin-bottom: 13px;
-}
-
-.social-heading .section-number {
-  margin-bottom: 6px;
-}
-
-.social-heading h3 {
-  margin: 0;
-  color: var(--contact-ink);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-/* 6. REDES SOCIALES ----------------------------------------------- */
-
-.social-section {
-  min-width: 0;
-}
-
-.social-section .section-heading {
-  padding: 5px 2px 0;
-  margin-bottom: 18px;
-}
-
-.social-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.social-card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: 218px;
-  padding: 16px;
-  overflow: hidden;
-  border: 1px solid var(--contact-border);
-  border-radius: 14px;
-  background: var(--contact-surface);
-  box-shadow: var(--contact-shadow);
-  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-}
-
-.social-card:hover {
-  transform: translateY(-3px);
-  border-color: #b6cfc7;
-  box-shadow: 0 16px 32px rgba(29, 45, 63, 0.09);
-}
-
-.social-card>* {
-  position: relative;
-  z-index: 1;
-}
-
-.social-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.social-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--contact-primary-soft);
-  color: var(--contact-primary);
-}
-
-.social-icon mat-icon {
-  width: 20px;
-  height: 20px;
-  color: inherit;
-  font-size: 20px;
-}
-
-.social-status {
-  padding: 5px 7px;
-  border: 1px solid #f2e3bc;
-  border-radius: 999px;
-  background: #fff7e7;
-  color: #996b1b;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-}
-
-.social-card-content {
-  max-width: 350px;
-  margin-top: 12px;
-}
-
-.social-platform {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--contact-primary);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-}
-
-.social-card-content h3 {
-  margin: 0 0 6px;
-  color: var(--contact-ink);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.social-card-content p {
-  margin: 0;
-  color: var(--contact-text);
-  font-size: 11.5px;
-  line-height: 1.55;
-}
-
-.social-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 12px;
-  color: var(--contact-primary);
-  font-size: 10.5px;
-  font-weight: 700;
-}
-
-.social-card-footer mat-icon {
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
-}
-
-/* Instagram y TikTok reciben acentos, sin romper la marca Sumaq */
-
-.instagram-card {
-  background: linear-gradient(125deg, #ffffff 68%, #fffaf3 100%);
-}
-
-.instagram-icon {
-  background: #fff1e9;
-  color: #c64f75;
-}
-
-.tiktok-card {
-  background: linear-gradient(125deg, #ffffff 68%, #f2f9f6 100%);
-}
-
-.tiktok-icon {
-  background: #edf6f3;
-  color: #075b50;
-}
-
-.instagram-decoration,
-.tiktok-decoration {
-  position: absolute;
-  z-index: 0;
-  top: -45px;
-  right: -42px;
-  width: 110px;
-  height: 110px;
-  border: 1px solid rgba(7, 91, 80, 0.06);
-  border-radius: 50%;
-  background: rgba(7, 91, 80, 0.025);
-  pointer-events: none;
-}
-
-.instagram-decoration {
-  border-color: rgba(245, 170, 34, 0.13);
-  background: rgba(245, 170, 34, 0.045);
-}
-
-/* 7. MENSAJE DE CIERRE ------------------------------------------- */
-
-.social-message {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  margin-top: 14px;
-  padding: 16px;
-  border: 1px solid #d5e7df;
-  border-radius: 12px;
-  background: #edf5f0;
-}
-
-.social-message>mat-icon {
-  flex: 0 0 25px;
-  width: 25px;
-  height: 25px;
-  color: var(--contact-primary);
-  font-size: 25px;
-}
-
-.social-message h3 {
-  margin: 0 0 5px;
-  color: var(--contact-primary);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-
-.social-message p {
-  margin: 0;
-  color: #5e6c67;
-  font-size: 12px;
-  line-height: 1.65;
-}
-
-/* 8. TABLET ------------------------------------------------------ */
-
-@media (max-width: 960px) {
-  :host {
-    padding: 57px 22px 75px;
-  }
-
-  .contact-content {
-    max-width: 740px;
-    margin: 0 auto;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 42px;
-  }
-
-  .contact-hero {
-    margin-bottom: 43px;
-  }
-
-  .social-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .social-card {
-    min-height: 204px;
-    padding: 16px;
-  }
-
-  .social-card-content h3 {
-    font-size: 18px;
-  }
-}
-
-/* 9. CELULAR ----------------------------------------------------- */
-
-@media (max-width: 620px) {
-  :host {
-    padding: 42px 16px 58px;
-  }
-
-  .contact-hero {
-    margin-bottom: 34px;
-  }
-
-  .hero-label {
-    max-width: 100%;
-    padding: 8px 12px;
-    font-size: 9px;
-    letter-spacing: 0.9px;
-  }
-
-  .contact-hero h1 {
-    font-size: clamp(35px, 8.4vw, 45px);
-    letter-spacing: -1px;
-  }
-
-  .contact-hero p {
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .contact-form-container {
-    padding: 23px 19px;
-    border-radius: 12px;
-  }
-
-  .section-heading h2 {
-    font-size: 25px;
-  }
-
-  .contact-content {
-    gap: 36px;
-  }
-
-  .social-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .social-card {
-    min-height: 178px;
-  }
-
-  .social-card-content h3 {
-    font-size: 19px;
-  }
-
-  .social-message {
-    padding: 16px;
-  }
-}
-
-/* 10. ACCESIBILIDAD ---------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .submit-button,
-  .submit-button mat-icon,
-  .social-card {
-    transition: none;
-  }
-}
-/* 11. WHATSAPP FLOTANTE ------------------------------------------- */
+/* =========================================
+   12. WHATSAPP FLOTANTE
+========================================= */
 
 .floating-whatsapp {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 9999;
+  z-index: 999;
+  right: 23px;
+  bottom: 23px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
+
+  width: 50px;
+  height: 50px;
+
+  border: 2px solid #ffffff;
   border-radius: 50%;
+
   background: #25d366;
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+
+  box-shadow: 0 6px 18px rgba(23, 62, 73, 0.15);
+  transition: transform 200ms ease;
 }
 
 .floating-whatsapp i {
   color: #ffffff;
-  font-size: 35px;
-  line-height: 1;
+  font-size: 27px;
 }
 
 .floating-whatsapp:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.48);
+  transform: translateY(-3px);
 }
 
-.floating-whatsapp:focus-visible {
-  outline: 3px solid #075b50;
-  outline-offset: 4px;
+/* =========================================
+   13. TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .contact-content {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    width: calc(100% - 48px);
+    gap: 16px;
+  }
+
+  .contact-info-container {
+    padding: 25px 20px;
+  }
+
+  .contact-form-container {
+    padding: 27px 23px;
+  }
 }
 
-@media (max-width: 620px) {
+/* =========================================
+   14. MÓVIL
+========================================= */
+
+@media (max-width: 700px) {
+  .contact-page {
+    padding: 45px 0 65px;
+  }
+
+  .contact-hero {
+    width: calc(100% - 34px);
+    margin-bottom: 25px;
+  }
+
+  .contact-hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .contact-hero > p {
+    font-size: 0.82rem;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    width: calc(100% - 30px);
+    gap: 15px;
+  }
+
+  .contact-info-container {
+    padding: 25px 20px;
+  }
+
+  .contact-form-container {
+    padding: 25px 19px;
+  }
+
+  .contact-form-container .section-heading h2 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-hero h1 {
+    font-size: 2.35rem;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
   .floating-whatsapp {
-    right: 16px;
-    bottom: 18px;
-    width: 54px;
-    height: 54px;
-  }
-
-  .floating-whatsapp i {
-    font-size: 31px;
+    right: 15px;
+    bottom: 15px;
+    width: 46px;
+    height: 46px;
   }
 }
+
+/* =========================================
+   15. ACCESIBILIDAD
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-whatsapp {
-    transition: none;
+  .contact-page *,
+  .contact-page *::before,
+  .contact-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
