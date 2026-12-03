@@ -1,41 +1,154 @@
-.not-found {
-    min-height: calc(100vh - 160px);
-    padding: 80px 24px;
 
-    display: grid;
-    place-items: center;
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
 
-    text-align: center;
+/* =========================================
+   PÁGINA 404 - SUMAQ TOURS
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #173e49;
 }
+
+.not-found {
+  width: 100%;
+  min-height: calc(100vh - 87px);
+  padding: 50px 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f7faf8;
+  text-align: center;
+}
+
+/* =========================================
+   CONTENIDO
+========================================= */
 
 .content {
-    max-width: 650px;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+/* =========================================
+   CÓDIGO 404
+========================================= */
 
 .error-code {
-    display: block;
+  display: block;
+  margin-bottom: 12px;
 
-    margin-bottom: 16px;
+  color: #08705f;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(6rem, 15vw, 9rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
 
-    font-size: clamp(5rem, 15vw, 10rem);
-    font-weight: 800;
-    line-height: 0.9;
-
-    opacity: 0.08;
+  opacity: 0.12;
 }
 
-h1 {
-    margin: 0 0 20px;
+/* =========================================
+   TÍTULO
+========================================= */
 
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.05;
+.content h1 {
+  max-width: 600px;
+  margin: 0 0 16px;
+
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.12;
 }
 
-p {
-    max-width: 550px;
-    margin: 0 auto 32px;
+/* =========================================
+   DESCRIPCIÓN
+========================================= */
 
-    color: #666;
-    font-size: 1.05rem;
-    line-height: 1.7;
+.content p {
+  max-width: 520px;
+  margin: 0 0 27px;
+
+  color: #71808a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+========================================= */
+
+.content a.mat-mdc-unelevated-button {
+  min-width: 175px;
+  min-height: 45px;
+  padding: 0 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #08705f !important;
+  color: #ffffff !important;
+
+  --mdc-filled-button-container-color: #08705f;
+  --mdc-filled-button-label-text-color: #ffffff;
+
+  border-radius: 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.content a.mat-mdc-unelevated-button:hover {
+  background-color: #06594c !important;
+  --mdc-filled-button-container-color: #06594c;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .not-found {
+    min-height: calc(100vh - 75px);
+    padding: 40px 22px;
+  }
+
+  .error-code {
+    font-size: 6rem;
+    margin-bottom: 15px;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content p {
+    font-size: 0.82rem;
+  }
+
+  .content a.mat-mdc-unelevated-button {
+    width: 100%;
+    max-width: 260px;
+  }
 }

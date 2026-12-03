@@ -1,40 +1,25 @@
-
 <header
   class="site-header"
   [class.header-home]="isHome"
+  [class.header-glass]="isAuthPage"
   [class.header-scrolled]="isScrolled"
-  [class.header-inner]="!isHome"
+  [class.header-inner]="!isHome && !isAuthPage"
   [class.menu-open]="menuAbierto"
 >
   <div class="header-container">
-
     <!-- LOGO DINÁMICO -->
-    <a
-      routerLink="/"
-      class="brand"
-      (click)="cerrarMenu()"
-    >
-      @if (isHome && !isScrolled) {
-        <img
-          src="/images/logo-sumaq-tours.png"
-          alt="Sumaq Tours"
-          class="brand-logo"
-        />
+    <a routerLink="/" class="brand" (click)="cerrarMenu()">
+      @if ((isHome && !isScrolled) || isAuthPage) {
+        <img src="/images/logo-sumaq-tours.png" alt="Sumaq Tours" class="brand-logo" />
       } @else {
-        <img
-          src="/images/home/branding/sumaq-logo.png"
-          alt="Sumaq Tours"
-          class="brand-logo"
-        />
+        <img src="/images/home/branding/sumaq-logo.png" alt="Sumaq Tours" class="brand-logo" />
       }
     </a>
 
     <!-- NAVEGACIÓN Y AUTENTICACIÓN -->
     <div class="header-menu">
-
       <!-- NAVEGACIÓN -->
       <nav class="navigation">
-
         <a
           routerLink="/"
           routerLinkActive="active"
@@ -44,127 +29,87 @@
           Inicio
         </a>
 
-        <a
-          routerLink="/destinos"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
-          Destinos
-        </a>
+        <a routerLink="/destinos" routerLinkActive="active" (click)="cerrarMenu()"> Destinos </a>
 
-        <a
-          routerLink="/tours"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
-          Tours
-        </a>
+        <a routerLink="/tours" routerLinkActive="active" (click)="cerrarMenu()"> Tours </a>
 
-        <a
-          routerLink="/paquetes"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
-          Paquetes
-        </a>
+        <a routerLink="/paquetes" routerLinkActive="active" (click)="cerrarMenu()"> Paquetes </a>
 
-        <a
-          routerLink="/promociones"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
+        <a routerLink="/promociones" routerLinkActive="active" (click)="cerrarMenu()">
           Promociones
         </a>
 
-        <a
-          routerLink="/nosotros"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
-          Nosotros
-        </a>
+        <a routerLink="/nosotros" routerLinkActive="active" (click)="cerrarMenu()"> Nosotros </a>
 
-        <a
-          routerLink="/contacto"
-          routerLinkActive="active"
-          (click)="cerrarMenu()"
-        >
-          Contacto
-        </a>
+        <a routerLink="/contacto" routerLinkActive="active" (click)="cerrarMenu()"> Contacto </a>
 
-        @if (isAuthenticated() && getRole() === 'ROLE_CLIENTE') {
-          <a
-            routerLink="/mi-cuenta"
-            routerLinkActive="active"
-            (click)="cerrarMenu()"
-          >
-            Mi cuenta
-          </a>
-        }
-
-        @if (isAuthenticated() && getRole() === 'ROLE_ADMIN') {
-          <a
-            routerLink="/admin"
-            routerLinkActive="active"
-            (click)="cerrarMenu()"
-          >
-            Administración
-          </a>
-        }
-
-        @if (isAuthenticated() && getRole() === 'ROLE_ASESOR') {
-          <a
-            routerLink="/asesor"
-            routerLinkActive="active"
-            (click)="cerrarMenu()"
-          >
-            Asesor
-          </a>
-        }
 
       </nav>
 
       <!-- AUTENTICACIÓN -->
-      <div class="auth-actions">
+      
+<div class="auth-actions">
+  @if (!isAuthenticated()) {
+    <a mat-button routerLink="/login" class="login-button" (click)="cerrarMenu()">
+      Iniciar sesión
+    </a>
 
-        @if (!isAuthenticated()) {
+    <a mat-flat-button routerLink="/registro" class="register-button" (click)="cerrarMenu()">
+      Crear cuenta
+    </a>
+  } @else {
+    <div class="profile-dropdown">
+      
+<button
+  type="button"
+  class="profile-trigger"
+  [class.active]="perfilMenuAbierto"
+  [attr.aria-expanded]="perfilMenuAbierto"
+  (click)="togglePerfilMenu()"
+>
+  <span class="profile-icon">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.5"></circle>
+      <path d="M5 20c0-3.8 2.8-6 7-6s7 2.2 7 6"></path>
+    </svg>
+  </span>
 
-          <a
-            mat-button
-            routerLink="/login"
-            class="login-button"
-            (click)="cerrarMenu()"
-          >
-            Iniciar sesión
-          </a>
+  <span class="profile-name">{{ getUserLabel() }}</span>
 
-          <a
-            mat-flat-button
-            routerLink="/registro"
-            class="register-button"
-            (click)="cerrarMenu()"
-          >
-            Crear cuenta
-          </a>
+  <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m7 10 5 5 5-5"></path>
+  </svg>
+</button>
 
-        } @else {
 
-          <span class="user-label">
-            {{ getUserLabel() }}
-          </span>
+      @if (perfilMenuAbierto) {
+        <div class="profile-menu">
+          @if (getRole() === 'ROLE_CLIENTE') {
+            <a routerLink="/mi-cuenta" (click)="cerrarPerfilMenu()">
+              Mi cuenta
+            </a>
+          }
 
-          <button
-            mat-button
-            type="button"
-            class="logout-button"
-            (click)="logout()"
-          >
+          @if (getRole() === 'ROLE_ADMIN') {
+            <a routerLink="/admin" (click)="cerrarPerfilMenu()">
+              Panel de administración
+            </a>
+          }
+
+          @if (getRole() === 'ROLE_ASESOR') {
+            <a routerLink="/asesor" (click)="cerrarPerfilMenu()">
+              Panel de asesor
+            </a>
+          }
+
+          <button type="button" class="profile-logout" (click)="logout()">
             Cerrar sesión
           </button>
-
-        }
-
-      </div>
+        </div>
+      }
+    </div>
+  }
+</div>
 
     </div>
 
@@ -181,6 +126,5 @@
       <span></span>
       <span></span>
     </button>
-
   </div>
 </header>

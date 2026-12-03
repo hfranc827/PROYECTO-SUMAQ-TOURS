@@ -1,164 +1,228 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
 :host {
-    display: block;
-    font-family: Arial, Helvetica, sans-serif;
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #173e49;
 }
 
 .payment-cancelled {
-    min-height: calc(100vh - 76px);
-    padding: 45px 20px;
-    background: #f7faf8;
-    display: grid;
-    place-items: center;
+  width: 100%;
+  min-height: calc(100vh - 87px);
+  padding: 45px 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f7faf8;
 }
 
 .cancelled-card {
-    width: min(100%, 590px);
-    padding: 42px 40px;
-    border: 1px solid #e5ece7;
-    border-radius: 17px;
-    background: #fff;
-    box-shadow: 0 10px 35px rgba(23, 62, 73, 0.06);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 17px;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+
+  text-align: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
+
+/* ICONO */
 
 .cancelled-icon {
-    width: 58px;
-    height: 58px;
-    margin-bottom: 3px;
-    border-radius: 17px;
-    background: #fff0ee;
-    color: #b45b50;
-    display: grid;
-    place-items: center;
+  width: 48px;
+  height: 48px;
 
-    svg {
-        width: 26px;
-        height: 26px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-    }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff1ef;
+  border: 1px solid #f4e2de;
+  border-radius: 13px;
+
+  svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #a64d45;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
+
+/* ETIQUETA */
 
 .eyebrow {
-    color: #83a985;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.76rem;
-    font-weight: 900;
-    letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  color: #80a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 26px;
+    height: 2px;
+    background: #80a985;
+  }
 }
 
-h1 {
-    max-width: 470px;
-    margin: 0;
-    color: #173e49;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: clamp(1.9rem, 4vw, 2.5rem);
-    font-weight: 900;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+/* TÍTULO */
+
+.cancelled-card h1 {
+  margin: 0;
+  color: #173e49;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
 }
 
-p {
-    max-width: 450px;
-    margin: 0;
-    color: #788780;
-    font-size: 0.84rem;
-    line-height: 1.75;
+/* DESCRIPCIÓN */
+
+.cancelled-card p {
+  max-width: 570px;
+  margin: 0;
+
+  color: #71808a;
+  font-size: 0.88rem;
+  line-height: 1.8;
 }
+
+/* AVISO */
 
 .reservation-notice {
-    width: 100%;
-    margin-top: 3px;
-    padding: 12px 15px;
-    border: 1px solid #e3ece5;
-    border-radius: 10px;
-    background: #f5f9f5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    color: #587467;
-    font-size: 0.74rem;
-    line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background: #eef5ef;
+  border: 1px solid #e0ebe2;
+  border-radius: 8px;
+
+  color: #526b65;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .notice-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #e3eee5;
-    color: #08705f;
-    display: grid;
-    place-items: center;
-    font-size: 0.68rem;
-    font-weight: 900;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #dfece2;
+
+  color: #08705f;
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 
-.return-button {
-    min-height: 43px;
-    margin-top: 5px;
-    padding: 0 22px !important;
-    border-radius: 9px !important;
-    background: #08705f !important;
-    color: #fff !important;
-    font-size: 0.76rem;
-    font-weight: 800;
-    box-shadow: none !important;
-    transition: background 180ms ease;
+/* BOTÓN */
 
-    span {
-        margin-left: 9px;
-        font-size: 1rem;
-    }
+.return-button.mat-mdc-unelevated-button {
+  min-width: 245px;
+  min-height: 46px;
+  padding: 0 22px;
 
-    &:hover {
-        background: #06594c !important;
-    }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background-color: #08705f !important;
+  color: #ffffff !important;
+
+  --mdc-filled-button-container-color: #08705f;
+  --mdc-filled-button-label-text-color: #ffffff;
+
+  border-radius: 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: none;
+
+  span {
+    font-size: 1.1rem;
+  }
+
+  &:hover {
+    background-color: #06594c !important;
+    --mdc-filled-button-container-color: #06594c;
+  }
 }
+
+/* TEXTO FINAL */
 
 .support-text {
-    color: #9aa49e;
-    font-size: 0.68rem;
-    line-height: 1.5;
+  margin: 0;
+  color: #899790;
+
+  font-size: 0.72rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
-// ==========================================
-// RESPONSIVE
-// ==========================================
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
-    .payment-cancelled {
-        padding: 30px 17px;
-    }
+  .payment-cancelled {
+    min-height: calc(100vh - 75px);
+    padding: 35px 20px;
+  }
 
-    .cancelled-card {
-        padding: 32px 21px;
-        gap: 15px;
-    }
+  .cancelled-card {
+    gap: 16px;
+  }
 
-    .cancelled-icon {
-        width: 51px;
-        height: 51px;
-        border-radius: 15px;
-    }
+  .cancelled-card h1 {
+    font-size: 2rem;
+  }
 
-    h1 {
-        font-size: 1.9rem;
-    }
+  .cancelled-card p {
+    font-size: 0.82rem;
+  }
 
-    p {
-        font-size: 0.79rem;
-    }
+  .reservation-notice {
+    padding: 13px;
+    font-size: 0.76rem;
+  }
 
-    .return-button {
-        width: 100%;
-    }
+  .return-button.mat-mdc-unelevated-button {
+    width: 100%;
+    min-width: unset;
+  }
 }

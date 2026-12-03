@@ -13,12 +13,12 @@ $danger: #c0392b;
 // Fotos en: public/images/
 //   login-peru.png  -> foto dentro de la tarjeta
 //   login-fondo.png -> foto de fondo de la página
-$login-image: url("/images/login-peru.png");
-$login-bg: url("/images/login-fondo.png");
+$login-image: url('/images/login-peru.png');
+$login-bg: url('/images/login-fondo.png');
 
 :host {
   display: block;
-  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
 }
 
 *,
@@ -32,12 +32,17 @@ $login-bg: url("/images/login-fondo.png");
 // ==========================================
 
 .login-page {
-  min-height: 100svh;
-  padding: 40px 24px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 125px 24px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+
+  box-sizing: border-box;
 
   background:
     linear-gradient(rgba(0, 25, 45, 0.25), rgba(0, 25, 45, 0.25)),
@@ -58,8 +63,7 @@ $login-bg: url("/images/login-fondo.png");
 
   background-color: #0b6f78;
   background-image:
-    linear-gradient(rgba(0, 30, 50, 0.1), rgba(0, 30, 50, 0.1)),
-    $login-image,
+    linear-gradient(rgba(0, 30, 50, 0.1), rgba(0, 30, 50, 0.1)), $login-image,
     linear-gradient(135deg, #3fc9c4, #0b6f78 55%, #053a4a);
   background-size: cover;
   background-position: center;
@@ -94,41 +98,41 @@ $login-bg: url("/images/login-fondo.png");
 
     clip-path: polygon(
       0 0,
-      94.6% 0.0%,
+      94.6% 0%,
       94.8% 1.3%,
       93.3% 2.7%,
       95.2% 4.1%,
       94.7% 4.7%,
-      92.0% 5.7%,
+      92% 5.7%,
       94.1% 6.4%,
       90.5% 7.6%,
       89.7% 8.5%,
-      90.9% 9.0%,
+      90.9% 9%,
       89.6% 9.6%,
       91.6% 10.3%,
       92.6% 10.9%,
       95.1% 12.4%,
-      93.1% 13.0%,
+      93.1% 13%,
       93.1% 14.1%,
       93.2% 14.9%,
-      92.0% 15.8%,
-      90.0% 17.0%,
+      92% 15.8%,
+      90% 17%,
       91.2% 17.5%,
-      91.0% 18.0%,
-      86.5% 19.0%,
+      91% 18%,
+      86.5% 19%,
       89.2% 20.5%,
       88.9% 21.8%,
-      86.0% 23.2%,
+      86% 23.2%,
       84.9% 24.2%,
-      82.9% 25.0%,
+      82.9% 25%,
       82.5% 25.7%,
       81.8% 26.3%,
-      83.0% 26.8%,
+      83% 26.8%,
       84.6% 28.1%,
       85.6% 28.9%,
       86.6% 29.4%,
       87.6% 29.9%,
-      88.0% 30.6%,
+      88% 30.6%,
       88.6% 32.1%,
       87.8% 32.9%,
       88.4% 33.9%,
@@ -138,7 +142,7 @@ $login-bg: url("/images/login-fondo.png");
       96.1% 37.8%,
       94.8% 38.5%,
       93.3% 39.9%,
-      92.0% 40.9%,
+      92% 40.9%,
       90.6% 42.3%,
       91.4% 43.3%,
       92.2% 43.8%,
@@ -152,20 +156,20 @@ $login-bg: url("/images/login-fondo.png");
       93.2% 51.9%,
       95.6% 52.8%,
       95.8% 54.2%,
-      95.0% 55.0%,
+      95% 55%,
       94.9% 55.6%,
-      93.0% 56.4%,
+      93% 56.4%,
       92.3% 57.3%,
       90.9% 58.3%,
       89.1% 59.3%,
       86.6% 60.8%,
       86.3% 61.9%,
       87.3% 62.5%,
-      84.8% 64.0%,
+      84.8% 64%,
       85.8% 64.6%,
       83.3% 65.6%,
       81.9% 66.8%,
-      83.3% 68.0%,
+      83.3% 68%,
       87.1% 69.4%,
       88.9% 70.6%,
       89.9% 71.6%,
@@ -181,12 +185,12 @@ $login-bg: url("/images/login-fondo.png");
       91.8% 80.5%,
       90.8% 81.7%,
       91.7% 82.2%,
-      91.0% 83.6%,
+      91% 83.6%,
       89.2% 84.1%,
       91.1% 85.1%,
-      91.6% 86.0%,
+      91.6% 86%,
       95.4% 87.4%,
-      97.0% 88.3%,
+      97% 88.3%,
       96.7% 89.7%,
       94.8% 90.2%,
       95.2% 91.4%,
@@ -194,12 +198,12 @@ $login-bg: url("/images/login-fondo.png");
       96.6% 93.1%,
       95.4% 93.7%,
       95.9% 94.6%,
-      96.0% 95.8%,
+      96% 95.8%,
       93.9% 97.1%,
       90.8% 98.3%,
       88.5% 99.2%,
       87.5% 99.7%,
-      89.5% 100.0%,
+      89.5% 100%,
       0 100%
     );
   }
@@ -269,7 +273,9 @@ $login-bg: url("/images/login-fondo.png");
   border-radius: 12px;
   background: #fff;
 
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
     border-color: #b9c2d0;
@@ -388,7 +394,10 @@ $login-bg: url("/images/login-fondo.png");
   letter-spacing: 1px;
   cursor: pointer;
 
-  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
 
   &:hover:not(:disabled) {
     background: $teal-dark;
@@ -485,7 +494,6 @@ $login-bg: url("/images/login-fondo.png");
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
 
 // ==========================================
 // TABLET

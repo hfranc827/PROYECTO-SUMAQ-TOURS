@@ -1,16 +1,33 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
 /* =========================================
    FOOTER - SUMAQ TOURS
 ========================================= */
 
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #173e49;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
 .site-footer {
   width: 100%;
   background: #ffffff;
-  color: #263b36;
-  font-family: Arial, Helvetica, sans-serif;
+  color: #173e49;
+  font-family: 'Inter', sans-serif;
 }
 
-/* CONTENEDOR */
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
 
 .footer-container {
   width: min(1240px, calc(100% - 60px));
@@ -18,77 +35,98 @@
 }
 
 /* =========================================
-   CABECERA
+   CABECERA DEL FOOTER
 ========================================= */
 
 .footer-header {
-  min-height: 115px;
+  min-height: 125px;
+  padding: 25px 0;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 25px 0;
-  border-bottom: 1px solid #e9eeeb;
+  gap: 35px;
+
+  border-bottom: 1px solid #e7eee9;
 }
 
 /* LOGO */
 
 .footer-logo {
-  width: 205px;
+  width: 190px;
   height: 65px;
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+
+  text-decoration: none;
 }
 
 .footer-logo img {
+  display: block;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   object-position: left center;
 }
 
-/* MENSAJE DE INVITACIÓN */
+/* INVITACIÓN */
 
 .footer-cta {
   text-align: right;
 }
 
 .footer-cta > span {
-  color: #08745d;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
+  color: #80a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
 .footer-cta p {
-  margin: 6px 0 10px;
-  color: #173b4a;
-  font-size: 15px;
-  font-weight: 600;
+  margin: 5px 0 12px;
+
+  color: #173e49;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
 .footer-contact-button {
+  min-height: 39px;
+  padding: 0 17px;
+
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 17px;
-  border-radius: 30px;
-  background: #08745d;
+  justify-content: center;
+  gap: 11px;
+
+  border-radius: 6px;
+  background: #08705f;
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
   text-decoration: none;
-  transition: all 0.25s ease;
+
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .footer-contact-button:hover {
-  background: #065b49;
+  background: #06594c;
   transform: translateY(-2px);
 }
 
 .footer-contact-button span {
-  font-size: 17px;
+  font-size: 1.05rem;
+  transition: transform 0.2s ease;
+}
+
+.footer-contact-button:hover span {
+  transform: translateX(3px);
 }
 
 /* =========================================
@@ -98,33 +136,48 @@
 .footer-main {
   display: grid;
   grid-template-columns: 1fr 1fr 1.35fr 1fr;
-  gap: 45px;
-  padding: 35px 0 42px;
+  gap: 40px;
+
+  padding: 39px 0 43px;
 }
 
 .footer-column {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 13px;
 }
 
+/* TÍTULOS DE COLUMNAS */
+
 .footer-column h3 {
   margin: 0 0 7px;
-  color: #173b4a;
-  font-size: 13px;
+
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: 0.015em;
 }
 
+/* ENLACES */
+
 .footer-column > a {
-  color: #687780;
-  font-size: 12px;
+  color: #71808a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
-  transition: color 0.2s ease;
+
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .footer-column > a:hover {
-  color: #08745d;
+  color: #08705f;
+  transform: translateX(3px);
 }
 
 /* =========================================
@@ -134,55 +187,67 @@
 .footer-social-column p {
   max-width: 220px;
   margin: 0;
-  color: #687780;
-  font-size: 12px;
-  line-height: 1.6;
+
+  color: #71808a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.7;
 }
 
 .footer-socials {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 10px;
+
   margin-top: 5px;
 }
 
 .footer-socials a {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border: 1px solid #e5ece7;
   border-radius: 50%;
-  background: #f0f4f2;
-  color: #53645d;
-  transition: all 0.25s ease;
+
+  background: #f7faf8;
+  color: #526b65;
+
+  transition: all 0.2s ease;
 }
 
 .footer-socials svg {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   fill: currentColor;
 }
 
 .footer-socials a:hover {
-  background: #08745d;
+  border-color: #08705f;
+  background: #08705f;
   color: #ffffff;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 /* =========================================
-   FRANJA INFERIOR AZUL MARINO
+   FRANJA INFERIOR
 ========================================= */
 
 .footer-bottom {
-  background: #17806e;
-  color: #ffffff;
+  width: 100%;
   padding: 19px 30px;
+
+  background: #173e49;
+  color: #ffffff;
 }
 
 .footer-bottom-container {
   width: min(1240px, 100%);
   margin: 0 auto;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -190,40 +255,45 @@
 }
 
 .footer-bottom-container > span {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
 }
 
 .footer-bottom-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 23px;
+  gap: 22px;
 }
 
 .footer-bottom-links a {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
   text-decoration: none;
+
   transition: color 0.2s ease;
 }
 
 .footer-bottom-links a:hover {
-  color: #a8d69a;
+  color: #b6d5ad;
 }
 
 /* =========================================
    TABLETS
 ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
   .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 45px;
   }
 
   .footer-header {
-    min-height: 105px;
+    min-height: 110px;
   }
 }
 
@@ -240,7 +310,12 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 20px;
-    padding: 28px 0;
+    padding: 27px 0;
+  }
+
+  .footer-logo {
+    width: 165px;
+    height: 55px;
   }
 
   .footer-cta {
@@ -248,9 +323,21 @@
   }
 
   .footer-main {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 20px;
-    padding: 30px 0;
+    padding: 32px 0;
+  }
+
+  .footer-column {
+    gap: 12px;
+  }
+
+  .footer-column h3 {
+    font-size: 1.15rem;
+  }
+
+  .footer-column > a {
+    font-size: 0.72rem;
   }
 
   .footer-bottom {
@@ -258,18 +345,27 @@
   }
 
   .footer-bottom-container {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 15px;
+    flex-direction: column;
+    gap: 14px;
   }
 
   .footer-bottom-links {
-    gap: 13px;
+    gap: 12px 18px;
   }
 }
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
 
 @media (max-width: 380px) {
   .footer-main {
     grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .footer-social-column {
+    margin-top: 3px;
   }
 }

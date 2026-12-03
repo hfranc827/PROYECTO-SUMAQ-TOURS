@@ -37,8 +37,19 @@ export class Header implements OnInit, OnDestroy {
   private routerSubscription?: Subscription;
 
   isHome = false;
+  isAuthPage = false;
   isScrolled = false;
   menuAbierto = false;
+  perfilMenuAbierto = false;
+
+togglePerfilMenu(): void {
+  this.perfilMenuAbierto = !this.perfilMenuAbierto;
+}
+
+cerrarPerfilMenu(): void {
+  this.perfilMenuAbierto = false;
+  this.cerrarMenu();
+}
 
   ngOnInit(): void {
     this.actualizarEstadoRuta();
@@ -65,14 +76,20 @@ export class Header implements OnInit, OnDestroy {
     }
   }
 
-  private actualizarEstadoRuta(): void {
-    const rutaActual = this.router.url
-      .split('?')[0]
-      .split('#')[0];
+ private actualizarEstadoRuta(): void {
+  const rutaActual = this.router.url
+    .split('?')[0]
+    .split('#')[0];
 
-    this.isHome = rutaActual === '/';
-    this.isScrolled = this.isHome && window.scrollY > 80;
-  }
+  this.isHome = rutaActual === '/';
+
+  this.isAuthPage = [
+    '/login',
+    '/registro'
+  ].includes(rutaActual);
+
+  this.isScrolled = this.isHome && window.scrollY > 80;
+}
 
   toggleMenu(): void {
     this.menuAbierto = !this.menuAbierto;
