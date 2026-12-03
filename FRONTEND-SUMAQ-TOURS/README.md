@@ -1,60 +1,55 @@
-# SumaqToursFrontendHp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+# 🌎 SUMAQ TOURS
 
-## Development server
+Sistema web de turismo desarrollado para facilitar la búsqueda de destinos, consulta de paquetes turísticos y reservas en línea.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 🖼️ Vista previa
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+![Sumaq Tours - Página principal](docs/images/sumaq-home.png)
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🚀 Tecnologías utilizadas
 
-```bash
-ng generate component component-name
-```
+- **Angular** — desarrollo del frontend.
+- **Java + Spring Boot** — desarrollo del backend.
+- **PostgreSQL** — gestión de base de datos.
+- **Stripe** — integración de pagos en línea.
+- **HTML5 + SCSS** — estructura y estilos de la interfaz.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## ✨ Funcionalidades principales
 
-## Building
+- **Inicio** — presentación de destinos y experiencias turísticas.
+- **Destinos** — exploración de lugares turísticos del Perú.
+- **Tours** — consulta de experiencias y actividades.
+- **Paquetes turísticos** — visualización de paquetes disponibles.
+- **Promociones** — consulta de ofertas turísticas.
+- **Autenticación** — registro e inicio de sesión.
+- **Reservas** — gestión y consulta de reservas.
+- **Pagos** — integración con Stripe.
+- **Panel administrativo** — gestión de información y reservas.
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## ▶️ Cómo ejecutar el proyecto
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+1. Clonar el repositorio.
+2. Configurar las variables de conexión a PostgreSQL.
+3. Instalar las dependencias del frontend.
+4. Ejecutar el backend con Spring Boot.
+5. Ejecutar el frontend con Angular.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 👩🏻‍💻 Desarrollado por
 
-```bash
-ng test
-```
+<div align="center">
 
-## Running end-to-end tests
+### **Yadhira Saavedra**
+### **Hector Montes**
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# sumaq-tours-frontend-hp
+</div>
