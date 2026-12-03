@@ -1,241 +1,138 @@
-
 <section class="destinations-page">
+  <!-- CABECERA PRINCIPAL -->
+  <header class="page-hero">
+    <span class="eyebrow"> SUMAQ TOURS · TOP DESTINATIONS </span>
 
-    <!-- CABECERA PRINCIPAL -->
-    <header class="page-hero">
+    <h1>Explora el Perú</h1>
 
-        <span class="eyebrow">
-            SUMAQ TOURS · TOP DESTINATIONS
-        </span>
+    <p>Descubre lugares extraordinarios y vive experiencias inolvidables por el Perú.</p>
 
-        <h1>
-            Explora el Perú
-        </h1>
+    <div class="hero-decoration">
+      <span></span>
+    </div>
+  </header>
 
-        <p>
-            Descubre lugares extraordinarios y vive
-            experiencias inolvidables por el Perú.
+  <!-- CONTENIDO -->
+  <main class="destinations-container">
+    @if (loading()) {
+      <!-- ESTADO DE CARGA -->
+      <div class="state loading-state">
+        <mat-spinner diameter="46"></mat-spinner>
+
+        <p>Descubriendo destinos...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <!-- ESTADO DE ERROR -->
+      <div class="state">
+        <div class="state-icon error-icon">!</div>
+
+        <h2>No pudimos cargar los destinos</h2>
+
+        <p class="error">
+          {{ errorMessage() }}
         </p>
 
-        <div class="hero-decoration">
-            <span></span>
+        <button mat-flat-button type="button" class="retry-button" (click)="cargarDestinos()">
+          Reintentar
+        </button>
+      </div>
+    } @else if (destinos().length === 0) {
+      <!-- ESTADO VACÍO -->
+      <div class="state">
+        <div class="state-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 20 9 4l6 16 3-8 3 8"></path>
+          </svg>
         </div>
 
-    </header>
-
-
-    <!-- CONTENIDO -->
-    <main class="destinations-container">
-
-        @if (loading()) {
-
-            <!-- ESTADO DE CARGA -->
-            <div class="state loading-state">
-
-                <mat-spinner diameter="46"></mat-spinner>
-
-                <p>
-                    Descubriendo destinos...
-                </p>
-
-            </div>
-
-        } @else if (errorMessage()) {
-
-            <!-- ESTADO DE ERROR -->
-            <div class="state">
-
-                <div class="state-icon error-icon">
-                    !
-                </div>
-
-                <h2>
-                    No pudimos cargar los destinos
-                </h2>
-
-                <p class="error">
-                    {{ errorMessage() }}
-                </p>
-
-                <button
-                    mat-flat-button
-                    type="button"
-                    class="retry-button"
-                    (click)="cargarDestinos()">
-
-                    Reintentar
-
-                </button>
-
-            </div>
-
-        } @else if (destinos().length === 0) {
-
-            <!-- ESTADO VACÍO -->
-            <div class="state">
-
-                <div class="state-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 20 9 4l6 16 3-8 3 8"></path>
-                    </svg>
-                </div>
-
-                <h2>
-                    Aún no hay destinos disponibles
-                </h2>
-
-                <p>
-                    Estamos preparando nuevas experiencias
-                    para que descubras el Perú.
-                </p>
-
-            </div>
-
-        } @else {
-
-            <!-- ENCABEZADO DEL LISTADO -->
-            <div class="list-heading">
-
-                <div class="heading-info">
-
-                    <span class="section-label">
-                        CONOCE NUEVOS LUGARES
-                    </span>
-
-                    <h2>
-                        Nuestros destinos
-                    </h2>
-
-                </div>
-
-                <span class="destination-count">
-
-                    {{ destinos().length }}
-
-                    {{
-                        destinos().length === 1
-                            ? 'destino disponible'
-                            : 'destinos disponibles'
-                    }}
-
-                </span>
-
-            </div>
-
-
-            <!-- GRID DE DESTINOS -->
-            <div class="destination-grid">
-
-                @for (
-                    destino of destinos();
-                    track destino.id
-                ) {
-
-                    <article class="destination-card">
-
-                        <a
-                            class="destination-link"
-                            [routerLink]="[
-                                '/destinos',
-                                destino.id
-                            ]"
-                            [attr.aria-label]="'Explorar destino ' + destino.nombre">
-
-                            <!-- IMAGEN -->
-                            <div class="image-wrapper">
-
-                                @if (destino.imagenPrincipalUrl) {
-
-                                    <img
-                                        [src]="destino.imagenPrincipalUrl"
-                                        [alt]="destino.nombre"
-                                        class="destination-image"
-                                        loading="lazy">
-
-                                } @else {
-
-                                    <div class="image-placeholder">
-
-                                        <span>
-                                            SUMAQ TOURS
-                                        </span>
-
-                                    </div>
-
-                                }
-
-                                <!-- DEGRADADO -->
-                                <div class="image-overlay"></div>
-
-
-                                <!-- PANEL GLASSMORPHISM -->
-                                <div class="destination-content">
-
-                                    <div class="destination-info">
-
-                                        <span class="destination-label">
-                                            DESTINO DESTACADO
-                                        </span>
-
-                                        <div class="destination-name">
-
-                                            <span class="pin">
-
-                                                <svg viewBox="0 0 24 24"
-                                                    aria-hidden="true">
-
-                                                    <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"></path>
-
-                                                    <circle cx="12" cy="10" r="2"></circle>
-
-                                                </svg>
-
-                                            </span>
-
-                                            <strong>
-                                                {{ destino.nombre }}
-                                            </strong>
-
-                                        </div>
-
-                                        <span class="destination-subtitle">
-                                            {{ destino.ubicacion }}
-                                        </span>
-
-                                        <span class="destination-description">
-    {{ destino.descripcion }}
-</span>
-
-                                    </div>
-
-
-                                    <!-- FLECHA -->
-                                    <span class="destination-arrow">
-
-                                        <svg viewBox="0 0 24 24"
-                                            aria-hidden="true">
-
-                                            <path d="M5 12h14"></path>
-                                            <path d="m12 5 7 7-7 7"></path>
-
-                                        </svg>
-
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-                        </a>
-
-                    </article>
-
+        <h2>Aún no hay destinos disponibles</h2>
+
+        <p>Estamos preparando nuevas experiencias para que descubras el Perú.</p>
+      </div>
+    } @else {
+      <!-- ENCABEZADO DEL LISTADO -->
+      <div class="list-heading">
+        <div class="heading-info">
+          <span class="section-label"> CONOCE NUEVOS LUGARES </span>
+
+          <h2>Nuestros destinos</h2>
+        </div>
+
+        <span class="destination-count">
+          {{ destinos().length }}
+
+          {{ destinos().length === 1 ? 'destino disponible' : 'destinos disponibles' }}
+        </span>
+      </div>
+
+      <!-- GRID DE DESTINOS -->
+      <div class="destination-grid">
+        @for (destino of destinos(); track destino.id) {
+          <article class="destination-card">
+            <a
+              class="destination-link"
+              [routerLink]="['/destinos', destino.id]"
+              [attr.aria-label]="'Explorar destino ' + destino.nombre"
+            >
+              <!-- IMAGEN -->
+              <div class="image-wrapper">
+                @if (destino.imagenPrincipalUrl) {
+                  <img
+                    [src]="destino.imagenPrincipalUrl"
+                    [alt]="destino.nombre"
+                    class="destination-image"
+                    loading="lazy"
+                  />
+                } @else {
+                  <div class="image-placeholder">
+                    <span> SUMAQ TOURS </span>
+                  </div>
                 }
 
-            </div>
+                <!-- DEGRADADO -->
+                <div class="image-overlay"></div>
 
+                <!-- PANEL GLASSMORPHISM -->
+                <div class="destination-content">
+                  <div class="destination-info">
+                    <span class="destination-label"> DESTINO DESTACADO </span>
+
+                    <div class="destination-name">
+                      <span class="pin">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"></path>
+
+                          <circle cx="12" cy="10" r="2"></circle>
+                        </svg>
+                      </span>
+
+                      <strong>
+                        {{ destino.nombre }}
+                      </strong>
+                    </div>
+
+                    <span class="destination-subtitle">
+                      {{ destino.ubicacion }}
+                    </span>
+
+                    <span class="destination-description">
+                      {{ destino.descripcion }}
+                    </span>
+                  </div>
+
+                  <!-- FLECHA -->
+                  <span class="destination-arrow">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          </article>
         }
-
-    </main>
-
+      </div>
+    }
+  </main>
 </section>

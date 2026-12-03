@@ -1,1001 +1,1063 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   IDENTIDAD VISUAL SUMAQ TOURS
+========================================== */
+
 :host {
-    display: block;
-    min-height: 100%;
-    background: #f7faf8;
-    color: #173e49;
-    font-family: Arial, Helvetica, sans-serif;
+  display: block;
+  min-height: 100%;
+  background: #f7faf8;
+  color: #173e49;
+  font-family: 'Inter', Arial, sans-serif;
 }
 
-// ==========================================
-// PÁGINA
-// ==========================================
+* {
+  box-sizing: border-box;
+}
 
 .profile-page {
-    min-height: calc(100vh - 76px);
-    padding: 0px 28px 85px;
-    background: #f7faf8;
+  min-height: 100vh;
+  padding: 0 28px 85px;
+  background: #f7faf8;
 }
 
 .profile-container {
-    width: min(1320px, 100%);
-    margin: 0 auto;
+  width: min(1320px, 100%);
+  margin: 0 auto;
 }
 
-// ==========================================
-// CABECERA PRINCIPAL
-// MISMA ESTRUCTURA VISUAL DE DESTINOS
-// ==========================================
+/* ==========================================
+   CABECERA PRINCIPAL
+========================================== */
 
 .page-hero {
-    padding: 125px 20px 52px;
-    text-align: center;
+  padding: 125px 20px 55px;
+  text-align: center;
 }
 
 .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    color: #83a985;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.9rem;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: #80b77e;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .9rem;
+  font-weight: 900;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 
-    &::before,
-    &::after {
-        content: '';
-        width: 42px;
-        height: 2px;
-        background: #83a985;
-    }
+  &::before,
+  &::after {
+    content: '';
+    width: 40px;
+    height: 2px;
+    background: #83a985;
+  }
 }
 
 .page-hero h1 {
-    margin: 0 0 14px;
-    color: #173e49;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: clamp(3.2rem, 6vw, 5.3rem);
-    font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+  margin: 0 0 14px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.2rem, 6vw, 4.7rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.025em;
 }
 
 .page-hero p {
-    max-width: 700px;
-    margin: 0 auto;
-    color: #7b898e;
-    font-size: 1rem;
-    line-height: 1.65;
+  max-width: 680px;
+  margin: 0 auto;
+  color: #71808a;
+  font-size: .95rem;
+  line-height: 1.7;
 }
 
 .hero-decoration {
-    width: 68px;
-    height: 5px;
-    margin: 36px auto 0;
-    overflow: hidden;
-    border-radius: 99px;
-    background: #e7eee8;
+  width: 60px;
+  height: 5px;
+  margin: 30px auto 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e7eee8;
 
-    span {
-        display: block;
-        width: 33px;
-        height: 100%;
-        margin: auto;
-        border-radius: inherit;
-        background: #83a985;
-    }
+  span {
+    display: block;
+    width: 30px;
+    height: 100%;
+    margin: auto;
+    border-radius: inherit;
+    background: #83a985;
+  }
 }
 
-// ==========================================
-// BANNER DEL VIAJERO
-// ==========================================
+/* ==========================================
+   BANNER DE BIENVENIDA
+========================================== */
 
 .traveler-banner {
-    position: relative;
-    isolation: isolate;
-    min-height: 170px;
-    margin-bottom: 62px;
-    padding: 30px 36px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    background: linear-gradient(115deg, #173e49 0%, #145d56 100%);
-    color: white;
-    box-shadow: 0 14px 35px rgba(23, 62, 73, 0.12);
+  position: relative;
+  isolation: isolate;
+  min-height: 165px;
+  margin-bottom: 48px;
+  padding: 28px 32px;
+  overflow: hidden;
+  border: 1px solid #e3ece5;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #ffffff 0%, #f0f7f1 100%);
+  color: #173e49;
+  box-shadow: 0 8px 28px rgba(23, 62, 73, .045);
 
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 25px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 145px;
+  align-items: center;
+  gap: 22px;
 }
 
 .traveler-icon {
-    position: relative;
-    z-index: 1;
-    width: 66px;
-    height: 66px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.09);
-    display: grid;
-    place-items: center;
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #dcebe0;
+  border-radius: 16px;
+  background: #eaf4ec;
+  display: grid;
+  place-items: center;
 
-    svg {
-        width: 31px;
-        height: 31px;
-        fill: none;
-        stroke: #b6d3a8;
-        stroke-width: 1.7;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #08705f;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
 
 .traveler-copy {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
 .banner-eyebrow {
-    display: block;
-    margin-bottom: 8px;
-    color: #b6d3a8;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.75rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
+  display: block;
+  margin-bottom: 8px;
+  color: #80a982;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .82rem;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
 .traveler-copy h2 {
-    margin: 0 0 7px;
-    color: #fff;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: clamp(1.7rem, 3vw, 2.35rem);
-    font-weight: 800;
-    line-height: 1.05;
+  margin: 0 0 8px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.05;
 }
 
 .traveler-copy p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.82rem;
-    line-height: 1.6;
+  margin: 0;
+  color: #71808a;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: .84rem;
+  line-height: 1.65;
 }
 
 .traveler-total {
-    position: relative;
-    z-index: 1;
-    min-width: 125px;
-    padding-left: 28px;
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    display: grid;
-    justify-items: center;
-    gap: 3px;
+  position: relative;
+  z-index: 1;
+  min-width: 135px;
+  min-height: 80px;
+  padding: 12px 16px;
+  border: 1px solid #e0ebe2;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 
-    span {
-        color: rgba(255, 255, 255, 0.68);
-        font-size: 0.61rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-    }
+  span {
+    color: #899a8d;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: center;
+  }
 
-    strong {
-        color: #c4d9ad;
-        font-family: 'Barlow Condensed', Arial, sans-serif;
-        font-size: 2.8rem;
-        font-weight: 900;
-        line-height: 1;
-    }
+  strong {
+    color: #08705f;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1;
+  }
 }
 
 .banner-decoration {
-    position: absolute;
-    z-index: 0;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 50%;
-    pointer-events: none;
+  display: none;
 }
 
-.banner-decoration-one {
-    width: 240px;
-    height: 240px;
-    top: -150px;
-    right: 140px;
-}
-
-.banner-decoration-two {
-    width: 170px;
-    height: 170px;
-    right: -75px;
-    bottom: -105px;
-}
-
-// ==========================================
-// SECCIÓN DE RESERVAS
-// ==========================================
+/* ==========================================
+   ENCABEZADOS DE SECCIÓN
+========================================== */
 
 .reservations-section {
-    min-width: 0;
+  min-width: 0;
 }
 
 .section-heading {
-    margin-bottom: 22px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .section-eyebrow {
-    display: block;
-    margin-bottom: 5px;
-    color: #83a985;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.77rem;
-    font-weight: 900;
-    letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 6px;
+  color: #80b77e;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .82rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+  text-transform: uppercase;
 }
 
 .heading-info h2 {
-    margin: 0;
-    color: #173e49;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.025em;
+  margin: 0;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
 }
 
 .reservation-count {
-    padding-bottom: 5px;
-    color: #899397;
-    font-size: 0.75rem;
-    font-weight: 700;
+  padding-bottom: 5px;
+  color: #899397;
+  font-size: .78rem;
+  font-weight: 700;
 }
 
-// ==========================================
-// FILTROS
-// ==========================================
+/* ==========================================
+   FILTROS
+========================================== */
 
 .reservation-filters {
-    margin-bottom: 28px;
-    padding: 7px;
-    border: 1px solid #e5ece7;
-    border-radius: 12px;
-    background: #fff;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  margin-bottom: 28px;
+  padding: 7px;
+  border: 1px solid #e5ece7;
+  border-radius: 13px;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .reservation-filters button {
-    min-height: 37px;
-    padding: 0 17px;
-    border-radius: 8px !important;
-    color: #718087;
-    font-size: 0.72rem;
-    font-weight: 700;
-    transition: background 180ms ease, color 180ms ease;
+  min-height: 39px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #718087;
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
 
-    &:hover {
-        background: #edf5f0;
-        color: #08705f;
-    }
+  &:hover {
+    background: #edf5f0;
+    color: #08705f;
+  }
 
-    &.active {
-        background: #08705f !important;
-        color: #fff !important;
-    }
+  &.active {
+    background: #08705f !important;
+    color: #fff !important;
+  }
 }
 
-// ==========================================
-// GRID DE RESERVAS
-// ==========================================
+/* ==========================================
+   GRID DE RESERVAS
+========================================== */
 
 .reservation-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
 }
 
-// ==========================================
-// TARJETA
-// ==========================================
+/* ==========================================
+   TARJETAS
+========================================== */
 
 .reservation-card {
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid #e6ede8;
-    border-radius: 15px !important;
-    background: #fff;
-    box-shadow: 0 5px 18px rgba(23, 62, 73, 0.045);
-    display: flex;
-    flex-direction: column;
-    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e6ede8;
+  border-radius: 17px !important;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(23, 62, 73, .045);
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease, box-shadow 200ms ease;
 
-    &:hover {
-        transform: translateY(-4px);
-        border-color: #d4e4d9;
-        box-shadow: 0 14px 30px rgba(23, 62, 73, 0.09);
-    }
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(23, 62, 73, .09);
+  }
 }
 
-// ==========================================
-// CABECERA DE TARJETA
-// ==========================================
-
 .card-heading {
-    min-width: 0;
-    padding: 21px 21px 18px;
-    border-bottom: 1px solid #edf1ee;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
+  min-width: 0;
+  padding: 21px;
+  border-bottom: 1px solid #edf1ee;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .card-title {
-    min-width: 0;
+  min-width: 0;
 }
 
 .reservation-type {
-    display: block;
-    margin-bottom: 7px;
-    color: #08705f;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.76rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  display: block;
+  margin-bottom: 7px;
+  color: #08705f;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .card-heading h3 {
-    margin: 0 0 7px;
-    color: #173e49;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 1.65rem;
-    font-weight: 800;
-    line-height: 1.05;
-    overflow-wrap: anywhere;
+  margin: 0 0 7px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
 }
 
 .reservation-number {
-    color: #9aa4a2;
-    font-size: 0.68rem;
-    font-weight: 600;
+  color: #9aa4a2;
+  font-size: .7rem;
+  font-weight: 600;
 }
 
-// ==========================================
-// ESTADOS DE RESERVA
-// ==========================================
+/* ==========================================
+   ESTADOS DE RESERVA
+========================================== */
 
 .status-badge {
-    flex-shrink: 0;
-    width: fit-content;
-    padding: 7px 10px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.59rem;
-    font-weight: 800;
-    letter-spacing: 0.035em;
+  flex-shrink: 0;
+  width: fit-content;
+  padding: 7px 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .61rem;
+  font-weight: 800;
+  letter-spacing: .035em;
 }
 
 .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .status-badge.pending {
-    background: #fff5dc;
-    color: #936a13;
+  background: #fff5dc;
+  color: #936a13;
 }
 
 .status-badge.confirmed {
-    background: #eaf4ee;
-    color: #287253;
+  background: #eaf4ee;
+  color: #287253;
 }
 
 .status-badge.paid {
-    background: #08705f;
-    color: #fff;
+  background: #08705f;
+  color: #fff;
 }
 
 .status-badge.cancelled {
-    background: #fff0ee;
-    color: #a64d45;
+  background: #fff0ee;
+  color: #a64d45;
 }
 
 .status-badge.finished {
-    background: #edf1ef;
-    color: #63716a;
+  background: #edf1ef;
+  color: #63716a;
 }
 
-// ==========================================
-// CONTENIDO DE TARJETA
-// ==========================================
+/* ==========================================
+   CONTENIDO DE TARJETA
+========================================== */
 
 .reservation-card mat-card-content {
-    flex: 1;
-    padding: 19px 21px 17px !important;
+  flex: 1;
+  padding: 19px 21px 17px !important;
 }
 
-// ==========================================
-// DATOS PRINCIPALES
-// ==========================================
-
 .reservation-data {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .data-item {
-    min-width: 0;
-    min-height: 66px;
-    padding: 11px 10px;
-    border: 1px solid #edf1ee;
-    border-radius: 10px;
-    background: #f8faf8;
-    display: flex;
-    align-items: center;
-    gap: 9px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 11px;
+  border: 1px solid #edf1ee;
+  border-radius: 11px;
+  background: #f8faf8;
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .data-icon {
-    width: 31px;
-    height: 31px;
-    flex-shrink: 0;
-    border-radius: 9px;
-    background: #eaf3ed;
-    color: #08705f;
-    display: grid;
-    place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #eaf3ed;
+  color: #08705f;
+  display: grid;
+  place-items: center;
 
-    svg {
-        width: 16px;
-        height: 16px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.7;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-}
-
-.data-item > div {
-    min-width: 0;
-    display: grid;
-    gap: 4px;
-
-    span {
-        color: #899491;
-        font-size: 0.59rem;
-        font-weight: 700;
-        letter-spacing: 0.035em;
-        text-transform: uppercase;
-    }
-
-    strong {
-        color: #314b4b;
-        font-size: 0.73rem;
-        line-height: 1.25;
-        overflow-wrap: anywhere;
-    }
-}
-
-// ==========================================
-// DESGLOSE DE PRECIOS
-// ==========================================
-
-.price-breakdown {
-    margin-top: 19px;
-    padding-top: 15px;
-    border-top: 1px solid #edf1ee;
-    display: grid;
-    gap: 10px;
-
-    div {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-    }
-
-    span {
-        color: #788681;
-        font-size: 0.7rem;
-    }
-
-    strong {
-        color: #41544d;
-        font-size: 0.74rem;
-        font-weight: 700;
-    }
-
-    .discount-value {
-        color: #08705f;
-    }
-}
-
-// ==========================================
-// TOTAL
-// ==========================================
-
-.price {
-    margin-top: 15px;
-    padding-top: 14px;
-    border-top: 1px solid #edf1ee;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    span {
-        color: #65756e;
-        font-size: 0.66rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-    }
-
-    strong {
-        color: #08705f;
-        font-family: 'Barlow Condensed', Arial, sans-serif;
-        font-size: 1.8rem;
-        font-weight: 900;
-        line-height: 1;
-        white-space: nowrap;
-    }
-}
-
-// ==========================================
-// PROMOCIÓN
-// ==========================================
-
-.discount {
-    margin-top: 15px;
-    padding: 12px;
-    border: 1px solid #dcebe1;
-    border-radius: 10px;
-    background: #f0f7f2;
-    color: #17624e;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.discount-icon {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    background: #dceee2;
-    color: #08705f;
-    display: grid;
-    place-items: center;
-    font-size: 0.9rem;
-    font-weight: 900;
-}
-
-.discount-copy {
-    min-width: 0;
-    display: grid;
-    gap: 3px;
-
-    strong {
-        color: #17624e;
-        font-size: 0.71rem;
-    }
-
-    span {
-        color: #39816a;
-        font-size: 0.68rem;
-    }
-
-    small {
-        color: #7c9286;
-        font-size: 0.62rem;
-        overflow-wrap: anywhere;
-    }
-}
-
-// ==========================================
-// ACCIONES
-// ==========================================
-
-.reservation-card mat-card-actions {
-    padding: 0 21px 20px !important;
-    display: grid;
-    gap: 7px;
-}
-
-.detail-button {
-    width: 100%;
-    min-height: 42px;
-    border-radius: 9px !important;
-    background: #08705f !important;
-    color: #fff !important;
-    font-size: 0.73rem;
-    font-weight: 800;
-    box-shadow: none !important;
-    transition: background 180ms ease;
-
-    span {
-        margin-left: 8px;
-        font-size: 1rem;
-    }
-
-    &:hover {
-        background: #06594c !important;
-    }
-}
-
-.cancel-button {
-    width: 100%;
-    min-height: 34px;
-    border-radius: 8px !important;
-    color: #a04b43 !important;
-    font-size: 0.7rem;
-    font-weight: 700;
-
-    &:disabled {
-        opacity: 0.6;
-    }
-
-    mat-spinner {
-        display: inline-block;
-        margin-right: 7px;
-        vertical-align: middle;
-    }
-}
-
-// ==========================================
-// ERROR DE ACCIÓN
-// ==========================================
-
-.action-error {
-    margin-bottom: 22px;
-    padding: 14px 16px;
-    border: 1px solid #f0d5d1;
-    border-radius: 10px;
-    background: #fff4f2;
-    color: #963e36;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    > div {
-        display: grid;
-        gap: 4px;
-    }
-
-    strong {
-        font-size: 0.76rem;
-    }
-
-    span:not(.error-symbol) {
-        font-size: 0.71rem;
-        line-height: 1.5;
-    }
-}
-
-.error-symbol {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #f9e2de;
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-}
-
-// ==========================================
-// ESTADOS GENERALES
-// ==========================================
-
-.state-container {
-    min-height: 330px;
-    padding: 50px 22px;
-    border: 1px solid #e8eee9;
-    border-radius: 15px;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    text-align: center;
-
-    h3 {
-        margin: 0;
-        color: #173e49;
-        font-family: 'Barlow Condensed', Arial, sans-serif;
-        font-size: 1.9rem;
-        font-weight: 800;
-    }
-
-    p {
-        max-width: 450px;
-        margin: 0;
-        color: #7b8984;
-        font-size: 0.83rem;
-        line-height: 1.65;
-    }
-}
-
-.state-container mat-spinner {
-    margin-bottom: 5px;
-}
-
-.state-icon {
-    width: 55px;
-    height: 55px;
-    border-radius: 16px;
-    background: #edf5ef;
-    color: #08705f;
-    display: grid;
-    place-items: center;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 1.5rem;
-    font-weight: 900;
-}
-
-.state-icon svg {
-    width: 27px;
-    height: 27px;
+  svg {
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+}
+
+.data-item > div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+
+  span {
+    color: #899491;
+    font-size: .61rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #314b4b;
+    font-size: .76rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   PRECIOS
+========================================== */
+
+.price-breakdown {
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ee;
+  display: grid;
+  gap: 10px;
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  span {
+    color: #788681;
+    font-size: .73rem;
+  }
+
+  strong {
+    color: #41544d;
+    font-size: .76rem;
+    font-weight: 700;
+  }
+
+  .discount-value {
+    color: #08705f;
+  }
+}
+
+.price {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  span {
+    color: #65756e;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #08705f;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================
+   PROMOCIONES
+========================================== */
+
+.discount {
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid #dcebe1;
+  border-radius: 11px;
+  background: #f0f7f2;
+  color: #17624e;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.discount-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #dceee2;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+  font-size: .9rem;
+  font-weight: 900;
+}
+
+.discount-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+
+  strong {
+    color: #17624e;
+    font-size: .73rem;
+  }
+
+  span {
+    color: #39816a;
+    font-size: .7rem;
+  }
+
+  small {
+    color: #7c9286;
+    font-size: .64rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.reservation-card mat-card-actions {
+  padding: 0 21px 20px !important;
+  display: grid;
+  gap: 8px;
+}
+
+.detail-button {
+  width: 100%;
+  min-height: 43px;
+  border-radius: 10px !important;
+  background: #08705f !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif;
+  font-size: .75rem;
+  font-weight: 800;
+  box-shadow: none !important;
+  transition: background 180ms ease;
+
+  span {
+    margin-left: 8px;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: #06594c !important;
+  }
+}
+
+.cancel-button {
+  width: 100%;
+  min-height: 35px;
+  border-radius: 9px !important;
+  color: #a04b43 !important;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   MENSAJES Y ESTADOS VACÍOS
+========================================== */
+
+.action-error {
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border: 1px solid #f0d5d1;
+  border-radius: 11px;
+  background: #fff4f2;
+  color: #963e36;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > div {
+    display: grid;
+    gap: 4px;
+  }
+
+  strong {
+    font-size: .78rem;
+  }
+
+  span:not(.error-symbol) {
+    font-size: .73rem;
+    line-height: 1.5;
+  }
+}
+
+.error-symbol {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f9e2de;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+.state-container {
+  min-height: 330px;
+  padding: 50px 22px;
+  border: 1px solid #e8eee9;
+  border-radius: 17px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+
+  h3 {
+    margin: 0;
+    color: #173e49;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 450px;
+    margin: 0;
+    color: #7b8984;
+    font-size: .85rem;
+    line-height: 1.65;
+  }
+}
+
+.state-container mat-spinner {
+  margin-bottom: 5px;
+}
+
+.state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+
+  svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
 }
 
 .travel-icon {
-    background: #edf5ef;
-    color: #08705f;
+  background: #edf5ef;
+  color: #08705f;
 }
 
 .error-icon {
-    background: #fff0ee;
-    color: #a64d45;
+  background: #fff0ee;
+  color: #a64d45;
 }
 
 .error-state {
-    border-color: #f0dfdc;
+  border-color: #f0dfdc;
 }
 
 .error-message {
-    color: #a64d45 !important;
+  color: #a64d45 !important;
 }
 
 .state-eyebrow {
-    color: #83a985;
-    font-family: 'Barlow Condensed', Arial, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 900;
-    letter-spacing: 0.13em;
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .13em;
 }
 
-// ==========================================
-// BOTONES DE ESTADOS VACÍOS
-// ==========================================
-
 .empty-actions {
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .primary-button {
-    min-height: 41px;
-    padding: 0 20px !important;
-    border-radius: 9px !important;
-    background: #08705f !important;
-    color: #fff !important;
-    font-size: 0.74rem;
-    font-weight: 800;
-
-    &:hover {
-        background: #06594c !important;
-    }
-}
-
-.primary-button span {
-    margin-left: 8px;
+  min-height: 42px;
+  padding: 0 20px !important;
+  border-radius: 10px !important;
+  background: #08705f !important;
+  color: #fff !important;
+  font-size: .76rem;
+  font-weight: 800;
 }
 
 .secondary-link {
-    color: #08705f !important;
-    font-size: 0.74rem;
-    font-weight: 800;
+  color: #08705f !important;
+  font-size: .76rem;
+  font-weight: 800;
 }
 
-// ==========================================
-// RESPONSIVE
-// ==========================================
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
 
 @media (max-width: 1100px) {
-    .reservation-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .reservation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 800px) {
-    .profile-page {
-        padding-right: 22px;
-        padding-left: 22px;
+  .profile-page {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .page-hero {
+    padding: 125px 20px 45px;
+  }
+
+  .traveler-banner {
+    min-height: auto;
+    grid-template-columns: 55px minmax(0, 1fr);
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    margin-bottom: 38px;
+  }
+
+  .traveler-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .traveler-copy {
+    min-width: 0;
+  }
+
+  .traveler-copy h2 {
+    font-size: clamp(1.55rem, 4vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .traveler-copy p {
+    font-size: .8rem;
+    line-height: 1.5;
+  }
+
+  .traveler-total {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    margin-top: 5px;
+    padding: 9px 13px;
+    border: 1px solid #e0ebe2;
+    border-radius: 12px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    span {
+      color: #899a8d;
+      font-size: .75rem;
     }
 
-    .page-hero {
-        padding-top: 50px;
-        padding-bottom: 42px;
+    strong {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #08705f;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      line-height: 1;
     }
-
-    .traveler-banner {
-        grid-template-columns: auto minmax(0, 1fr);
-        padding: 26px;
-    }
-
-    .traveler-total {
-        grid-column: 1 / -1;
-        width: 100%;
-        padding: 15px 0 0;
-        border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        justify-items: start;
-
-        strong {
-            justify-self: end;
-        }
-    }
+  }
 }
+
+/* ==========================================
+   RESPONSIVE - MÓVIL
+========================================== */
 
 @media (max-width: 650px) {
-    .profile-page {
-        padding: 0 16px 60px;
+  .profile-page {
+    padding: 0 16px 60px;
+  }
+
+  .page-hero {
+    padding: 125px 5px 38px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+    font-size: .85rem;
+    letter-spacing: .13em;
+
+    &::before,
+    &::after {
+      width: 24px;
+    }
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+  }
+
+  .page-hero p {
+    max-width: 350px;
+    font-size: .88rem;
+  }
+
+  .traveler-banner {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 12px;
+    padding: 19px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+  }
+
+  .traveler-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .traveler-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .banner-eyebrow {
+    margin-bottom: 5px;
+    font-size: .68rem;
+    letter-spacing: .12em;
+  }
+
+  .traveler-copy h2 {
+    margin-bottom: 6px;
+    font-size: 1.65rem;
+    line-height: 1.05;
+  }
+
+  .traveler-copy p {
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+
+  .traveler-total {
+    grid-column: 1 / -1;
+    min-height: 53px;
+    margin-top: 8px;
+    padding: 7px 11px;
+
+    strong {
+      width: 35px;
+      height: 35px;
+      font-size: 1.25rem;
+    }
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .reservation-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
 
-    .page-hero {
-        padding: 43px 5px 38px;
+    button {
+      flex-shrink: 0;
     }
+  }
 
-    .eyebrow {
-        gap: 9px;
-        font-size: 0.7rem;
-        letter-spacing: 0.13em;
+  .reservation-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
 
-        &::before,
-        &::after {
-            width: 23px;
-        }
-    }
+  .card-heading {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
 
-    .page-hero h1 {
-        font-size: clamp(2.8rem, 12vw, 4rem);
-    }
+  .reservation-card mat-card-content {
+    padding: 17px 18px !important;
+  }
 
-    .page-hero p {
-        font-size: 0.87rem;
-    }
-
-    .hero-decoration {
-        margin-top: 27px;
-    }
-
-    .traveler-banner {
-        margin-bottom: 43px;
-        padding: 23px;
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .traveler-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-    }
-
-    .traveler-copy h2 {
-        font-size: 1.8rem;
-    }
-
-    .traveler-total {
-        grid-column: auto;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 9px;
-    }
-
-    .reservation-count {
-        padding: 0;
-    }
-
-    .reservation-filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        margin-right: -2px;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        button {
-            flex-shrink: 0;
-        }
-    }
-
-    .reservation-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .card-heading {
-        padding: 18px;
-        flex-wrap: wrap;
-    }
-
-    .reservation-card mat-card-content {
-        padding: 17px 18px !important;
-    }
-
-    .reservation-card mat-card-actions {
-        padding: 0 18px 18px !important;
-    }
+  .reservation-card mat-card-actions {
+    padding: 0 18px 18px !important;
+  }
 }
+
+/* ==========================================
+   PANTALLAS MUY PEQUEÑAS
+========================================== */
 
 @media (max-width: 420px) {
-    .reservation-data {
-        grid-template-columns: 1fr;
-    }
+  .reservation-data {
+    grid-template-columns: 1fr;
+  }
 
-    .empty-actions {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-    }
+  .empty-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-    .empty-actions a {
-        width: 100%;
-    }
+  .empty-actions a {
+    width: 100%;
+  }
 
-    .status-badge {
-        font-size: 0.55rem;
-    }
+  .status-badge {
+    font-size: .55rem;
+  }
 
-    .price strong {
-        font-size: 1.55rem;
-    }
+  .price strong {
+    font-size: 1.55rem;
+  }
 }
 
-// ==========================================
-// AJUSTES ANGULAR MATERIAL
-// ==========================================
+@media (max-width: 380px) {
+  .traveler-banner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 17px;
+  }
+
+  .traveler-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .traveler-copy h2 {
+    font-size: 1.55rem;
+  }
+
+  .traveler-total {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reservation-card,
+  .detail-button {
+    transition: none;
+  }
+
+  .reservation-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   ANGULAR MATERIAL
+========================================== */
 
 :host ::ng-deep {
-    .state-container mat-spinner circle,
-    .cancel-button mat-spinner circle {
-        stroke: #08705f;
-    }
-
-    .cancel-button mat-spinner circle {
-        stroke: #a04b43;
-    }
+  .state-container mat-spinner circle,
+  .cancel-button mat-spinner circle {
+    stroke: #08705f;
+  }
 }
