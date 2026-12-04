@@ -1,0 +1,836 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
+
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  background: #ffffff;
+  color: #173e49;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// ==========================================
+// PÁGINA PRINCIPAL
+// ==========================================
+
+.promotion-detail {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  padding: 45px 0 100px;
+  background: #ffffff;
+}
+
+.detail-container {
+  width: min(1320px, calc(100% - 84px));
+  margin: 0 auto;
+}
+
+// ==========================================
+// NAVEGACIÓN
+// ==========================================
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-bottom: 38px;
+  color: #87949a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.82rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #08705f;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 250ms ease;
+
+  &:hover {
+    color: #173e49;
+  }
+}
+
+.back-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1ebe4;
+  border-radius: 50%;
+  background: #f6faf7;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.breadcrumb-separator {
+  color: #c5cfca;
+}
+
+.breadcrumb-current {
+  color: #87949a;
+}
+
+// ==========================================
+// CONTENIDO PRINCIPAL
+// ==========================================
+
+.detail-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(300px, 0.85fr)
+    minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 90px);
+}
+
+// ==========================================
+// TARJETA DE DESCUENTO - PREMIUM SHINE
+// ==========================================
+
+.discount-column {
+  width: 100%;
+  perspective: 1000px;
+}
+
+.discount-card {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 510px;
+  padding: 35px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(128, 183, 126, 0.25),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(0, 135, 111, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #173e49 0%,
+      #07594f 55%,
+      #08705f 100%
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 22px 50px rgba(23, 62, 73, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* Círculos decorativos de fondo */
+
+.discount-card::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+
+  width: 300px;
+  height: 300px;
+
+  right: -120px;
+  bottom: 65px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 25px rgba(255, 255, 255, 0.025),
+    0 0 0 55px rgba(255, 255, 255, 0.02),
+    0 0 45px rgba(128, 183, 126, 0.12);
+
+  pointer-events: none;
+}
+
+/* Reflejo luminoso que atraviesa la tarjeta */
+
+.discount-card::after {
+  content: '';
+
+  position: absolute;
+  z-index: 1;
+
+  top: -60%;
+  left: 0;
+
+  width: 38%;
+  height: 220%;
+
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.06) 65%,
+    transparent 100%
+  );
+
+  transform: translateX(-220%) skewX(-22deg);
+  pointer-events: none;
+
+  animation: discountShine 6s ease-in-out infinite;
+}
+
+/* Contenido por encima de los efectos */
+
+.discount-top,
+.discount-content,
+.discount-footer {
+  position: relative;
+  z-index: 2;
+}
+
+// ==========================================
+// CABECERA DE LA TARJETA
+// ==========================================
+
+.discount-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.discount-brand {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.discount-tag {
+  padding: 9px 15px;
+
+  border: 1px solid rgba(213, 255, 156, 0.45);
+  border-radius: 30px;
+
+  background: rgba(213, 255, 156, 0.12);
+  color: #d5ff9c;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+
+  box-shadow: 0 0 18px rgba(213, 255, 156, 0.08);
+}
+
+// ==========================================
+// PORCENTAJE DE DESCUENTO
+// ==========================================
+
+.discount-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 45px 0;
+}
+
+.discount-type {
+  margin-bottom: 13px;
+  color: #d5ff9c;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.discount-value {
+  display: flex;
+  align-items: flex-start;
+  color: #ffffff;
+}
+
+.discount-value strong {
+  font-size: clamp(6rem, 12vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+.discount-value > span {
+  margin: 4px 0 0 5px;
+  color: #d5ff9c;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+
+  text-shadow: 0 0 20px rgba(213, 255, 156, 0.35);
+}
+
+.discount-label {
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+// ==========================================
+// PIE DE TARJETA
+// ==========================================
+
+.discount-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.discount-footer > span:first-child {
+  color: rgba(255, 255, 255, 0.88);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.discount-decoration {
+  color: #c5f28f;
+  font-size: 2.8rem;
+  font-weight: 800;
+
+  text-shadow:
+    0 0 12px rgba(197, 242, 143, 0.5),
+    0 0 28px rgba(197, 242, 143, 0.25);
+}
+
+// ==========================================
+// ANIMACIÓN DEL BRILLO
+// ==========================================
+
+@keyframes discountShine {
+  0%, 15% {
+    transform: translateX(-220%) skewX(-22deg);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 0.9;
+  }
+
+  85%, 100% {
+    transform: translateX(450%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+// ==========================================
+// EFECTO HOVER DE LA TARJETA
+// ==========================================
+
+.discount-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 30px 60px rgba(23, 62, 73, 0.22),
+    0 0 25px rgba(8, 112, 95, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+// ==========================================
+// INFORMACIÓN DE LA PROMOCIÓN
+// ==========================================
+
+.info-column {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 21px;
+}
+
+.location-label {
+  color: #87949a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.section-eyebrow {
+  display: block;
+  color: #80b77e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+// ==========================================
+// TÍTULOS
+// ==========================================
+
+.info-column h1 {
+  margin: -8px 0 0;
+  color: #173e49;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.product-name {
+  margin: -7px 0 0;
+  color: #08705f;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+// ==========================================
+// DESCRIPCIÓN
+// ==========================================
+
+.description-section {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 22px 0;
+
+  border-top: 1px solid #e6eee8;
+  border-bottom: 1px solid #e6eee8;
+}
+
+.description-section p {
+  margin: 0;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+// ==========================================
+// VIGENCIA DE LA PROMOCIÓN
+// ==========================================
+
+.validity-section {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.date-item {
+  min-width: 0;
+  padding: 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border: 1px solid #e1ebe4;
+  border-radius: 15px;
+
+  background: #f8faf8;
+}
+
+.date-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: #eaf3ec;
+  color: #08705f;
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.date-item div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.date-item div > span {
+  color: #87949a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.76rem;
+}
+
+.date-item strong {
+  color: #173e49;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+// ==========================================
+// ACCIÓN
+// ==========================================
+
+.action-section {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 5px;
+}
+
+.product-button {
+  min-width: 190px;
+  min-height: 52px;
+
+  padding: 0 25px !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border-radius: 30px !important;
+
+  background: #08705f !important;
+  color: #ffffff !important;
+
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+
+  box-shadow: none !important;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    background: #07594e !important;
+  }
+
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.discount-note {
+  max-width: 430px;
+  margin: 0;
+
+  color: #87949a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+// ==========================================
+// ESTADOS: CARGA Y ERROR
+// ==========================================
+
+.state {
+  min-height: 70vh;
+  padding: 40px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  text-align: center;
+}
+
+.state h1 {
+  margin: 0;
+  color: #173e49;
+  font-size: clamp(2.3rem, 5vw, 3.3rem);
+  font-weight: 800;
+}
+
+.state p {
+  max-width: 430px;
+  margin: 0;
+
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.state-eyebrow {
+  color: #80b77e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.state-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: #edf5ed;
+  color: #08705f;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.error-icon {
+  background: #fff0ee;
+  color: #b42318;
+}
+
+.loading-state ::ng-deep .mdc-circular-progress__determinate-circle,
+.loading-state ::ng-deep .mdc-circular-progress__indeterminate-circle-graphic {
+  stroke: #08705f !important;
+}
+
+.back-button {
+  min-width: 165px;
+  margin-top: 8px;
+
+  border-radius: 30px !important;
+
+  background: #08705f !important;
+  color: #ffffff !important;
+
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 700 !important;
+
+  box-shadow: none !important;
+}
+
+// ==========================================
+// RESPONSIVE - TABLET
+// ==========================================
+
+@media (max-width: 1000px) {
+  .detail-container {
+    width: calc(100% - 56px);
+  }
+
+  .detail-grid {
+    gap: 40px;
+  }
+
+  .discount-card {
+    min-height: 450px;
+    padding: 27px;
+  }
+
+  .discount-value strong {
+    font-size: 7rem;
+  }
+}
+
+// ==========================================
+// RESPONSIVE - TABLET PEQUEÑA
+// ==========================================
+
+@media (max-width: 800px) {
+  .promotion-detail {
+    padding-top: 30px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .discount-card {
+    min-height: 370px;
+  }
+
+  .discount-content {
+    margin: 30px 0;
+  }
+
+  .discount-value strong {
+    font-size: clamp(6rem, 17vw, 8rem);
+  }
+
+  .info-column h1 {
+    font-size: clamp(2.8rem, 8vw, 4rem);
+  }
+}
+
+// ==========================================
+// RESPONSIVE - MÓVIL
+// ==========================================
+
+@media (max-width: 560px) {
+  .promotion-detail {
+    padding: 25px 0 65px;
+  }
+
+  .detail-container {
+    width: calc(100% - 34px);
+  }
+
+  .breadcrumb {
+    gap: 9px;
+    margin-bottom: 25px;
+    font-size: 0.73rem;
+  }
+
+  .discount-card {
+    min-height: 340px;
+    padding: 23px;
+    border-radius: 21px;
+  }
+
+  .discount-value strong {
+    font-size: 6rem;
+  }
+
+  .discount-value > span {
+    font-size: 2.5rem;
+  }
+
+  .discount-content {
+    margin: 28px 0;
+  }
+
+  .info-column {
+    gap: 17px;
+  }
+
+  .info-column h1 {
+    font-size: 2.9rem;
+  }
+
+  .product-name {
+    font-size: 1.35rem;
+  }
+
+  .dates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .date-item {
+    padding: 14px;
+  }
+
+  .product-button {
+    width: 100%;
+  }
+
+  .action-section {
+    align-items: stretch;
+  }
+}
+
+// ==========================================
+// MÓVILES PEQUEÑOS
+// ==========================================
+
+@media (max-width: 380px) {
+  .detail-container {
+    width: calc(100% - 28px);
+  }
+
+  .discount-card {
+    min-height: 310px;
+    padding: 19px;
+  }
+
+  .discount-value strong {
+    font-size: 5.3rem;
+  }
+
+  .info-column h1 {
+    font-size: 2.55rem;
+  }
+}
+
+// ==========================================
+// ACCESIBILIDAD
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .discount-card::after {
+    animation: none;
+  }
+
+  .back-link,
+  .product-button,
+  .discount-card {
+    transition: none;
+  }
+
+  .product-button:hover,
+  .discount-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,510 @@
+
+<section class="admin-page">
+
+    <div class="container">
+
+        <!-- NAVEGACIÓN ADMINISTRATIVA -->
+        <nav class="admin-modules">
+
+            <a
+                mat-flat-button
+                routerLink="/admin"
+                class="module-link active">
+                Dashboard
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/destinos"
+                class="module-link">
+                Destinos
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/tours"
+                class="module-link">
+                Tours
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/paquetes"
+                class="module-link">
+                Paquetes
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/disponibilidades"
+                class="module-link">
+                Disponibilidades
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/promociones"
+                class="module-link">
+                Promociones
+            </a>
+
+            <a
+                mat-button
+                routerLink="/admin/itinerarios"
+                class="module-link">
+                Itinerarios
+            </a>
+
+        </nav>
+
+        <!-- CABECERA -->
+        <header class="heading">
+
+            <div class="heading-content">
+
+                <span class="eyebrow">
+                    PANEL DE CONTROL
+                </span>
+
+                <h1>Administración</h1>
+
+                <p>
+                    Gestiona las operaciones de Sumaq Tours desde un solo lugar.
+                    Consulta reservas y administra los servicios turísticos.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- RESUMEN GENERAL -->
+        <section class="summary-section">
+
+            <article class="summary-card main">
+
+                <div class="summary-top">
+                    <span class="summary-label">RESERVAS TOTALES</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalReservas() }}
+                </strong>
+
+                <p>Todas las reservas registradas</p>
+
+            </article>
+
+            <article class="summary-card pending">
+
+                <div class="summary-top">
+                    <span class="summary-label">PENDIENTES</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalPendientes() }}
+                </strong>
+
+                <p>Esperando confirmación</p>
+
+            </article>
+
+            <article class="summary-card confirmed">
+
+                <div class="summary-top">
+                    <span class="summary-label">CONFIRMADAS</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalConfirmadas() }}
+                </strong>
+
+                <p>Reservas confirmadas</p>
+
+            </article>
+
+            <article class="summary-card paid">
+
+                <div class="summary-top">
+                    <span class="summary-label">PAGADAS</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalPagadas() }}
+                </strong>
+
+                <p>Pago completado</p>
+
+            </article>
+
+            <article class="summary-card finished">
+
+                <div class="summary-top">
+                    <span class="summary-label">FINALIZADAS</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalFinalizadas() }}
+                </strong>
+
+                <p>Servicios completados</p>
+
+            </article>
+
+            <article class="summary-card cancelled">
+
+                <div class="summary-top">
+                    <span class="summary-label">CANCELADAS</span>
+                    <span class="summary-indicator"></span>
+                </div>
+
+                <strong class="summary-number">
+                    {{ totalCanceladas() }}
+                </strong>
+
+                <p>Reservas canceladas</p>
+
+            </article>
+
+        </section>
+
+        <!-- GESTIÓN DE RESERVAS -->
+        <section class="reservations-section">
+
+            <!-- ENCABEZADO -->
+            <header class="section-heading">
+
+                <div class="section-title">
+
+                    <span class="eyebrow">
+                        OPERACIONES
+                    </span>
+
+                    <h2>Gestión de reservas</h2>
+
+                    <p>
+                        Consulta y revisa las reservas registradas en el sistema.
+                    </p>
+
+                </div>
+
+                <div class="reservation-count">
+
+                    <strong>{{ reservas().length }}</strong>
+
+                    <span>reservas registradas</span>
+
+                </div>
+
+            </header>
+
+            <!-- FILTROS -->
+            <div class="filter-container">
+
+                <span class="filter-label">
+                    Filtrar por estado
+                </span>
+
+                <div class="filters">
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'TODAS'"
+                        (click)="cambiarFiltro('TODAS')">
+                        Todas
+                    </button>
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'PENDIENTE'"
+                        (click)="cambiarFiltro('PENDIENTE')">
+                        Pendientes
+                    </button>
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'CONFIRMADA'"
+                        (click)="cambiarFiltro('CONFIRMADA')">
+                        Confirmadas
+                    </button>
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'PAGADA'"
+                        (click)="cambiarFiltro('PAGADA')">
+                        Pagadas
+                    </button>
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'FINALIZADA'"
+                        (click)="cambiarFiltro('FINALIZADA')">
+                        Finalizadas
+                    </button>
+
+                    <button
+                        mat-button
+                        type="button"
+                        [class.active]="filtro() === 'CANCELADA'"
+                        (click)="cambiarFiltro('CANCELADA')">
+                        Canceladas
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARGANDO -->
+            @if (loading()) {
+
+                <div class="state loading-state">
+
+                    <mat-spinner diameter="40"></mat-spinner>
+
+                    <h3>Cargando reservas</h3>
+
+                    <p>
+                        Estamos obteniendo la información registrada.
+                    </p>
+
+                </div>
+
+            }
+
+            <!-- ERROR -->
+            @else if (errorMessage()) {
+
+                <div class="state error-state">
+
+                    <h3>No se pudieron cargar las reservas</h3>
+
+                    <p class="error">
+                        {{ errorMessage() }}
+                    </p>
+
+                    <button
+                        mat-flat-button
+                        type="button"
+                        (click)="cargarReservas()">
+                        Reintentar
+                    </button>
+
+                </div>
+
+            }
+
+            <!-- SIN RESULTADOS -->
+            @else if (reservasFiltradas().length === 0) {
+
+                <div class="state empty-state">
+
+                    <span class="empty-mark">—</span>
+
+                    <h3>No hay reservas</h3>
+
+                    <p>
+                        No existen reservas para el filtro seleccionado.
+                    </p>
+
+                </div>
+
+            }
+
+            <!-- LISTADO -->
+            @else {
+
+                <div class="reservation-grid">
+
+                    @for (
+                        reserva of reservasFiltradas();
+                        track reserva.id
+                    ) {
+
+                        <mat-card class="reservation-card">
+
+                            <!-- CABECERA DE RESERVA -->
+                            <mat-card-header class="reservation-header">
+
+                                <div class="reservation-heading">
+
+                                    <span class="reservation-reference">
+                                        RESERVA #{{ reserva.id }}
+                                    </span>
+
+                                    <mat-card-title>
+                                        {{ reserva.servicioNombre }}
+                                    </mat-card-title>
+
+                                </div>
+
+                            </mat-card-header>
+
+                            <mat-card-content>
+
+                                <!-- CLIENTE -->
+                                <div class="client">
+
+                                    <span class="data-label">
+                                        CLIENTE
+                                    </span>
+
+                                    <strong>
+                                        {{ reserva.clienteNombre }}
+                                    </strong>
+
+                                </div>
+
+                                <!-- INFORMACIÓN DE RESERVA -->
+                                <div class="reservation-data">
+
+                                    <div class="data-item">
+
+                                        <span>Tipo de servicio</span>
+
+                                        <strong>
+                                            {{ reserva.tipoReserva }}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="data-item">
+
+                                        <span>Fecha del servicio</span>
+
+                                        <strong>
+                                            {{ reserva.fechaServicio | date:'dd/MM/yyyy' }}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="data-item">
+
+                                        <span>Personas</span>
+
+                                        <strong>
+                                            {{ reserva.cantidadPersonas }}
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="data-item">
+
+                                        <span>Estado</span>
+
+                                        <strong
+                                            class="status-badge"
+                                            [class.pending]="reserva.estado === 'PENDIENTE'"
+                                            [class.confirmed]="reserva.estado === 'CONFIRMADA'"
+                                            [class.paid]="reserva.estado === 'PAGADA'"
+                                            [class.finished]="reserva.estado === 'FINALIZADA'"
+                                            [class.cancelled]="reserva.estado === 'CANCELADA'">
+                                            {{ reserva.estado }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- RESUMEN DE PAGO -->
+                                <div class="price-section">
+
+                                    <span class="price-section-title">
+                                        RESUMEN DE PAGO
+                                    </span>
+
+                                    <div class="price-breakdown">
+
+                                        <div>
+
+                                            <span>Precio base</span>
+
+                                            <strong>
+                                                S/
+                                                {{ reserva.precioBase | number:'1.2-2' }}
+                                            </strong>
+
+                                        </div>
+
+                                        @if (reserva.montoDescuento > 0) {
+
+                                            <div>
+
+                                                <span>Descuento</span>
+
+                                                <strong class="discount-value">
+                                                    - S/
+                                                    {{ reserva.montoDescuento | number:'1.2-2' }}
+                                                </strong>
+
+                                            </div>
+
+                                        }
+
+                                    </div>
+
+                                    <div class="price">
+
+                                        <span>Total de la reserva</span>
+
+                                        <strong>
+                                            S/
+                                            {{ reserva.precioTotal | number:'1.2-2' }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- PROMOCIÓN -->
+                                @if (reserva.promocionTitulo) {
+
+                                    <div class="promotion-info">
+
+                                        <span>PROMOCIÓN APLICADA</span>
+
+                                        <strong>
+                                            {{ reserva.promocionTitulo }}
+                                        </strong>
+
+                                    </div>
+
+                                }
+
+                            </mat-card-content>
+
+                            <!-- ACCIÓN -->
+                            <mat-card-actions class="reservation-actions">
+
+                                <a
+                                    mat-flat-button
+                                    [routerLink]="[
+                                        '/admin/reservas',
+                                        reserva.id
+                                    ]">
+                                    Ver detalle de reserva
+                                </a>
+
+                            </mat-card-actions>
+
+                        </mat-card>
+
+                    }
+
+                </div>
+
+            }
+
+        </section>
+
+    </div>
+
+</section>

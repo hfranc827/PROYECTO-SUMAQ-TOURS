@@ -1,0 +1,422 @@
+
+/* ==========================================
+   FUENTES
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ==========================================
+   TARJETA PRINCIPAL
+========================================== */
+
+.promotion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(220, 235, 227, 0.9) !important;
+  border-radius: 18px !important;
+
+  background: rgba(255, 255, 255, 0.92) !important;
+
+  box-shadow:
+    0 8px 25px rgba(20, 60, 48, 0.055),
+    0 2px 7px rgba(20, 60, 48, 0.025);
+
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.promotion-card,
+.promotion-card * {
+  font-family: 'Inter', sans-serif;
+}
+
+.promotion-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 15px 35px rgba(20, 60, 48, 0.10),
+    0 3px 10px rgba(20, 60, 48, 0.04);
+}
+
+/* ==========================================
+   CABECERA
+========================================== */
+
+.discount-section {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 175px;
+  padding: 22px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(206, 243, 180, 0.40),
+      transparent 40%
+    ),
+    linear-gradient(
+      125deg,
+      #e6f1ed 0%,
+      #f2f8f3 100%
+    );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Círculos decorativos */
+
+.discount-section::before {
+  content: '';
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  top: -115px;
+  right: -55px;
+
+  border: 1px solid rgba(7, 105, 88, 0.12);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 17px rgba(7, 105, 88, 0.025),
+    0 0 0 35px rgba(7, 105, 88, 0.018);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   ETIQUETA TOUR / PAQUETE
+========================================== */
+
+.product-type {
+  position: relative;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 14px;
+
+  border: 1px solid rgba(7, 105, 88, 0.17);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  color: #086653;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   DESCUENTO
+========================================== */
+
+.discount {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 10px;
+
+  color: #076653;
+
+  font-family: 'Barlow', sans-serif !important;
+  font-size: clamp(3.3rem, 5vw, 4.2rem);
+  font-weight: 800;
+
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.discount-label {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 4px;
+
+  color: #456e62;
+
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+mat-card-content {
+  position: relative;
+  flex: 1;
+
+  padding: 20px 22px 16px !important;
+
+  background: #ffffff;
+}
+
+/* ==========================================
+   NOMBRE DEL PRODUCTO
+========================================== */
+
+.product-name {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #08705e;
+
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+
+  text-transform: uppercase;
+}
+
+/* ==========================================
+   TÍTULO PRINCIPAL
+========================================== */
+
+h2 {
+  margin: 0 0 8px;
+
+  color: #19352c;
+
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 24px;
+  font-weight: 700;
+
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================
+   DESCRIPCIÓN
+========================================== */
+
+.description {
+  margin: 0;
+
+  color: #718078;
+
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   VIGENCIA
+========================================== */
+
+.validity {
+  margin-top: 17px;
+  padding-top: 13px;
+
+  border-top: 1px solid #e5eee9;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.validity span {
+  color: #87938c;
+
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.validity strong {
+  color: #08705e;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   ACCIONES Y BOTÓN
+========================================== */
+
+mat-card-actions {
+  padding: 0 20px 18px !important;
+
+  background: #ffffff;
+}
+
+mat-card-actions a {
+  min-height: 40px;
+  padding: 0 16px !important;
+
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  border: none !important;
+  border-radius: 9px !important;
+
+  background: #087663 !important;
+
+  color: #ffffff !important;
+
+  font-family: 'Inter', sans-serif !important;
+  font-size: 14px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(7, 105, 88, 0.12);
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+mat-card-actions a:hover {
+  transform: translateY(-2px);
+
+  background: #075b4d !important;
+
+  box-shadow:
+    0 7px 16px rgba(7, 105, 88, 0.18);
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+  .discount-section {
+    min-height: 160px;
+    padding: 19px;
+  }
+
+  .discount {
+    font-size: 3.7rem;
+  }
+
+  mat-card-content {
+    padding: 18px !important;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   MÓVILES
+========================================== */
+
+@media (max-width: 600px) {
+  .promotion-card {
+    border-radius: 15px !important;
+  }
+
+  .discount-section {
+    min-height: 150px;
+    padding: 17px;
+  }
+
+  .product-type {
+    padding: 5px 11px;
+    font-size: 11px;
+  }
+
+  .discount {
+    font-size: 3.2rem;
+  }
+
+  .discount-label {
+    font-size: 11px;
+  }
+
+  mat-card-content {
+    padding: 16px !important;
+  }
+
+  .product-name {
+    font-size: 12px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .validity {
+    margin-top: 14px;
+    padding-top: 11px;
+  }
+
+  .validity span {
+    font-size: 12px;
+  }
+
+  .validity strong {
+    font-size: 13px;
+  }
+
+  mat-card-actions {
+    padding: 0 15px 15px !important;
+  }
+
+  mat-card-actions a {
+    min-height: 38px;
+    font-size: 13px;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .promotion-card,
+  mat-card-actions a {
+    transition: none !important;
+  }
+}

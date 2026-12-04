@@ -1,0 +1,954 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap');
+
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+}
+
+.tour-form-page {
+    min-height: calc(100vh - 72px);
+    padding: 125px 28px 80px;
+
+    background: #f7faf8;
+    color: #173e49;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+// ==========================================
+// NAVEGACIÓN ADMINISTRATIVA
+// ==========================================
+
+.admin-modules {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 52px;
+    padding: 14px;
+
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(23, 62, 73, 0.05);
+
+    a {
+        min-height: 42px;
+        padding: 0 18px;
+        border-radius: 999px;
+
+        color: #71808a;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+
+        transition: all 0.2s ease;
+
+        &:hover:not(.active) {
+            background: #edf4f0;
+            color: #08705f;
+        }
+
+        &.active {
+            --mdc-filled-button-container-color: #173e49;
+            --mdc-filled-button-label-text-color: #ffffff;
+
+            background: #173e49;
+            color: #ffffff;
+
+            &:hover {
+                --mdc-filled-button-container-color: #08705f;
+                background: #08705f;
+            }
+        }
+    }
+}
+
+// ==========================================
+// CABECERA
+// ==========================================
+
+.heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 36px;
+}
+
+.heading-content {
+    max-width: 680px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #64877d;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.heading h1 {
+    margin: 0 0 12px;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+}
+
+.heading p {
+    max-width: 650px;
+    margin: 0;
+
+    color: #71808a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+// ==========================================
+// BOTÓN VOLVER
+// ==========================================
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 999px;
+
+    color: #173e49;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: #edf4f0;
+        border-color: #cbdcd3;
+    }
+}
+
+// ==========================================
+// FORMULARIO PRINCIPAL
+// ==========================================
+
+.tour-form {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 34px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(23, 62, 73, 0.045);
+}
+
+// ==========================================
+// CABECERA DEL FORMULARIO
+// ==========================================
+
+.form-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 26px;
+    margin-bottom: 28px;
+
+    border-bottom: 1px solid #edf1ee;
+
+    h2 {
+        margin: 7px 0 8px;
+
+        color: #173e49;
+
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    p {
+        margin: 0;
+
+        color: #71808a;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+.form-eyebrow {
+    color: #64877d;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.required-note {
+    flex-shrink: 0;
+    color: #89958e;
+    font-size: 12px;
+}
+
+// ==========================================
+// GRID DE DOS COLUMNAS
+// ==========================================
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 10px;
+
+    width: 100%;
+}
+
+.form-grid > mat-form-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.form-grid > .full {
+    grid-column: 1 / -1;
+}
+
+.form-grid textarea {
+    resize: vertical;
+}
+
+// ==========================================
+// ESTADO DEL TOUR
+// ==========================================
+
+.status-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 22px;
+    margin: 4px 0 12px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 14px;
+
+    background: #f7faf8;
+}
+
+.status-information {
+    display: grid;
+    gap: 5px;
+}
+
+.status-title {
+    color: #173e49;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-description {
+    color: #71808a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+// ==========================================
+// MENSAJES DE ERROR
+// ==========================================
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    margin-top: 20px;
+
+    border: 1px solid #f2d5d2;
+    border-radius: 12px;
+
+    background: #fff5f4;
+
+    p {
+        margin: 0;
+        color: #a33c35;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
+.error-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+    background: #f9dfdc;
+
+    color: #a33c35;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+// ==========================================
+// BOTONES DEL FORMULARIO
+// ==========================================
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding-top: 24px;
+    margin-top: 20px;
+
+    border-top: 1px solid #edf1ee;
+}
+
+.cancel-button {
+    min-height: 42px;
+    padding: 0 22px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 999px;
+
+    color: #64736c;
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover {
+        background: #f7faf8;
+    }
+}
+
+.submit-button {
+    min-height: 42px;
+    padding: 0 25px;
+
+    border-radius: 999px;
+
+    --mdc-filled-button-container-color: #173e49;
+    --mdc-filled-button-label-text-color: #ffffff;
+
+    background: #173e49;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+        --mdc-filled-button-container-color: #08705f;
+        background: #08705f;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+// ==========================================
+// ESTADO DE CARGA
+// ==========================================
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    min-height: 300px;
+    padding: 30px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    p {
+        margin: 0;
+        color: #71808a;
+        font-size: 13px;
+    }
+}
+
+// ==========================================
+// GALERÍA DEL TOUR
+// ==========================================
+
+.gallery-panel,
+.gallery-disabled {
+    margin-top: 30px;
+    padding: 30px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-shadow: 0 10px 30px rgba(23, 62, 73, 0.05);
+}
+
+.gallery-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 26px;
+}
+
+.gallery-eyebrow,
+.gallery-disabled > span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #64877d;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.gallery-heading h2,
+.gallery-disabled h2 {
+    margin: 0 0 7px;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.gallery-heading p,
+.gallery-disabled p {
+    max-width: 570px;
+    margin: 0;
+
+    color: #71808a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.gallery-counter {
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+
+    border: 1px solid #e0ebe4;
+    border-radius: 999px;
+
+    background: #edf4f0;
+    color: #08705f;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+// ==========================================
+// IMAGEN PRINCIPAL
+// ==========================================
+
+.principal-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: center;
+    gap: 22px;
+
+    padding: 16px;
+    margin-bottom: 22px;
+
+    border: 1px solid #e5ece8;
+    border-radius: 14px;
+
+    background: #f7faf8;
+
+    > div:first-child {
+        display: grid;
+        gap: 6px;
+    }
+
+    strong {
+        color: #173e49;
+        font-size: 14px;
+    }
+
+    small {
+        color: #849198;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
+
+.preview-label {
+    color: #64877d;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.principal-image {
+    height: 110px;
+    overflow: hidden;
+
+    border-radius: 10px;
+    background: #e3ebe6;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &.placeholder {
+        display: grid;
+        place-items: center;
+
+        color: #64877d;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+}
+
+// ==========================================
+// FOTOGRAFÍAS ADICIONALES
+// ==========================================
+
+.gallery-slots {
+    display: grid;
+    gap: 14px;
+}
+
+.gallery-slot {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+
+    overflow: hidden;
+
+    border: 1px solid #e5ece8;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: #cbdcd3;
+        box-shadow: 0 8px 22px rgba(23, 62, 73, 0.05);
+    }
+}
+
+.slot-preview {
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+
+    background: #e3ebe6;
+
+    img {
+        position: absolute;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+}
+
+.slot-placeholder {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+
+    background: linear-gradient(135deg, #e3ebe6, #c7d8ce);
+
+    color: #58736a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.slot-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+
+    color: #173e49;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+// ==========================================
+// CONTENIDO DE CADA FOTOGRAFÍA
+// ==========================================
+
+.slot-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 18px;
+}
+
+.slot-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 10px;
+
+    > div > span {
+        display: block;
+        margin-bottom: 4px;
+
+        color: #64877d;
+
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    h3 {
+        margin: 0;
+
+        color: #173e49;
+
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+    }
+}
+
+.saved-badge,
+.empty-badge {
+    flex-shrink: 0;
+
+    padding: 5px 9px;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.saved-badge {
+    background: #e6f3ed;
+    color: #367957;
+}
+
+.empty-badge {
+    background: #eef1ef;
+    color: #71808a;
+}
+
+.gallery-input {
+    width: 100%;
+}
+
+// ==========================================
+// ACCIONES DE GALERÍA
+// ==========================================
+
+.slot-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.save-image-button {
+    min-height: 36px;
+    padding: 0 16px;
+
+    border-radius: 999px !important;
+
+    --mdc-filled-button-container-color: #173e49;
+    --mdc-filled-button-label-text-color: #ffffff;
+
+    background: #173e49 !important;
+    color: #ffffff !important;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    box-shadow: none !important;
+
+    &:hover:not(:disabled) {
+        --mdc-filled-button-container-color: #08705f;
+        background: #08705f !important;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.delete-image-button {
+    min-height: 36px;
+    padding: 0 13px;
+
+    border-radius: 999px;
+
+    color: #a34f4f !important;
+    font-size: 11px;
+    font-weight: 700;
+
+    &:hover:not(:disabled) {
+        background: #fff0ee;
+    }
+}
+
+// ==========================================
+// MENSAJES DE GALERÍA
+// ==========================================
+
+.gallery-message {
+    display: grid;
+    gap: 4px;
+
+    padding: 13px 15px;
+    margin-top: 18px;
+
+    border-radius: 10px;
+
+    strong {
+        font-size: 12px;
+    }
+
+    span {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+.gallery-message.success {
+    border: 1px solid #d2e8dd;
+    background: #edf7f2;
+    color: #17604e;
+}
+
+.gallery-message.error-message {
+    border: 1px solid #efcfcb;
+    background: #fff0ee;
+    color: #973e36;
+}
+
+// ==========================================
+// GALERÍA DESHABILITADA
+// ==========================================
+
+.gallery-disabled {
+    text-align: center;
+
+    h2 {
+        margin-top: 5px;
+    }
+
+    p {
+        margin: 0 auto;
+    }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 900px) {
+
+    .heading {
+        align-items: flex-start;
+    }
+
+    .admin-modules {
+        gap: 6px;
+
+        a {
+            padding: 0 13px;
+        }
+    }
+
+    .gallery-slot {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .tour-form-page {
+        padding: 48px 18px 80px;
+    }
+
+    .admin-modules {
+        flex-direction: column;
+        align-items: stretch;
+        margin-bottom: 38px;
+
+        a {
+            justify-content: flex-start;
+            width: 100%;
+        }
+    }
+
+    .heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .heading h1 {
+        font-size: 42px;
+    }
+
+    .tour-form {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .form-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-grid > .full {
+        grid-column: 1;
+    }
+
+    .status-field {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        a,
+        button {
+            width: 100%;
+            margin: 0;
+        }
+    }
+
+    .gallery-panel,
+    .gallery-disabled {
+        padding: 22px 17px;
+        border-radius: 18px;
+    }
+
+    .gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .principal-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .principal-image {
+        height: 180px;
+    }
+
+    .gallery-slot {
+        grid-template-columns: 1fr;
+    }
+
+    .slot-preview {
+        height: 200px;
+    }
+
+    .slot-content {
+        padding: 16px;
+    }
+
+    .slot-actions {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .slot-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gallery-counter {
+        white-space: normal;
+    }
+
+}
