@@ -1,7 +1,228 @@
-<section>
-    <h1>Contacto</h1>
+<main class="contact-page">
+  <!-- ENCABEZADO -->
+  <section class="contact-hero">
+    <span class="hero-label">
+      <mat-icon>near_me</mat-icon>
+      ESTAMOS AQUÍ PARA AYUDARTE
+    </span>
+
+    <h1>
+      Tu próxima aventura
+      <span>comienza aquí.</span>
+    </h1>
 
     <p>
-        Comunícate con nuestro equipo.
+      ¿Tienes dudas sobre nuestros destinos o paquetes turísticos? Nos encantará ayudarte a
+      planificar una experiencia inolvidable.
     </p>
-</section>
+  </section>
+
+  <!-- DOS TARJETAS PRINCIPALES -->
+  <section class="contact-content">
+    <!-- =====================================
+         TARJETA IZQUIERDA: INFORMACIÓN
+    ====================================== -->
+    <aside class="contact-info-container">
+      <div class="info-heading">
+        <span class="section-number">SUMAQ TOURS</span>
+
+        <h2>Información de contacto</h2>
+
+        <p>
+          ¿Tienes alguna consulta? Estamos aquí para ayudarte. Comunícate con nuestro equipo y te
+          acompañaremos en la planificación de tu próximo viaje.
+        </p>
+      </div>
+
+      <!-- DATOS DE CONTACTO -->
+      <div class="contact-info-list">
+        <!-- TELÉFONO -->
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <mat-icon>call</mat-icon>
+          </div>
+
+          <div class="contact-info-text">
+            <strong>Teléfono</strong>
+            <a href="tel:+51966364437">+51 999 999 999</a>
+          </div>
+        </div>
+
+        <!-- CORREO -->
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <mat-icon>mail_outline</mat-icon>
+          </div>
+
+          <div class="contact-info-text">
+            <strong>Correo electrónico</strong>
+            <a href="mailto:info.titicacatours@gmail.com"> info.sumaqtours@gmail.com </a>
+          </div>
+        </div>
+
+        <!-- WHATSAPP -->
+        <a
+          class="contact-info-item contact-info-link"
+          href="https://wa.me/51966364437"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="contact-info-icon">
+            <mat-icon>chat</mat-icon>
+          </div>
+
+          <div class="contact-info-text">
+            <strong>WhatsApp</strong>
+            <span>Chatea con nuestro equipo</span>
+          </div>
+
+          <mat-icon class="contact-arrow">north_east</mat-icon>
+        </a>
+
+        <!-- DIRECCIÓN -->
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <mat-icon>location_on</mat-icon>
+          </div>
+
+          <div class="contact-info-text">
+            <strong>Dirección</strong>
+            <span>Av. Lurigancho 990, Lima 15427, Perú</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div class="social-section">
+        <span class="section-number">NUESTRA COMUNIDAD</span>
+
+        <h3>Conecta con nosotros</h3>
+
+        <div class="social-list">
+          <div class="social-item">
+            <div class="social-icon">
+              <mat-icon>photo_camera</mat-icon>
+            </div>
+
+            <div>
+              <strong>Instagram</strong>
+              <p>Momentos y destinos que inspiran.</p>
+            </div>
+          </div>
+
+          <div class="social-item">
+            <div class="social-icon">
+              <mat-icon>music_note</mat-icon>
+            </div>
+
+            <div>
+              <strong>TikTok</strong>
+              <p>Descubre nuevas formas de viajar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENSAJE FINAL -->
+      <div class="info-footer">
+        <mat-icon>explore</mat-icon>
+        <p>El mundo tiene mucho por descubrir.</p>
+      </div>
+    </aside>
+
+    <!-- =====================================
+         TARJETA DERECHA: FORMULARIO
+    ====================================== -->
+    <div class="contact-form-container">
+      <div class="section-heading">
+        <span class="section-number">
+          <mat-icon>edit_note</mat-icon>
+          ESCRÍBENOS
+        </span>
+
+        <h2>Envíanos un mensaje</h2>
+
+        <p>
+          Nos encantaría conocer tus planes. Completa el formulario y cuéntanos qué experiencia
+          estás buscando.
+        </p>
+      </div>
+
+      <form class="contact-form" novalidate>
+        <!-- NOMBRE Y CORREO -->
+        <div class="form-row">
+          <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+            <mat-label>Nombre completo</mat-label>
+
+            <mat-icon matPrefix>person_outline</mat-icon>
+
+            <input matInput type="text" placeholder="Escribe tu nombre" autocomplete="name" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+            <mat-label>Correo electrónico</mat-label>
+
+            <mat-icon matPrefix>mail_outline</mat-icon>
+
+            <input matInput type="email" placeholder="ejemplo@correo.com" autocomplete="email" />
+          </mat-form-field>
+        </div>
+
+        <!-- ASUNTO -->
+        <mat-form-field appearance="outline" floatLabel="always" class="full-width">
+          <mat-label>¿Sobre qué deseas consultar?</mat-label>
+
+          <mat-icon matPrefix>travel_explore</mat-icon>
+
+          <mat-select>
+            <mat-option value="tours"> Información sobre tours </mat-option>
+
+            <mat-option value="paquetes"> Paquetes turísticos </mat-option>
+
+            <mat-option value="reservas"> Reservas y disponibilidad </mat-option>
+
+            <mat-option value="pagos"> Consultas sobre pagos </mat-option>
+
+            <mat-option value="otros"> Otras consultas </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- MENSAJE -->
+        <mat-form-field appearance="outline" floatLabel="always" class="full-width message-field">
+          <mat-label>Tu mensaje</mat-label>
+
+          <textarea
+            matInput
+            rows="5"
+            maxlength="500"
+            placeholder="Cuéntanos qué experiencia estás buscando..."
+          >
+          </textarea>
+
+          <mat-hint align="end"> Máximo 500 caracteres </mat-hint>
+        </mat-form-field>
+
+        <!-- BOTÓN VISUAL -->
+        <div class="form-actions">
+          <div class="submit-button">
+            <span>Enviar mensaje</span>
+
+            <mat-icon>arrow_forward</mat-icon>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- WHATSAPP FLOTANTE -->
+<a
+  class="floating-whatsapp"
+  href="https://wa.me/51966364437"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chatea con nosotros por WhatsApp"
+  title="Escríbenos por WhatsApp"
+>
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+</a>

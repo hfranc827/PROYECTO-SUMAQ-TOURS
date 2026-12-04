@@ -1,0 +1,337 @@
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* ==========================================
+   TARJETA PRINCIPAL
+========================================== */
+
+.package-card {
+  width: 100%;
+  height: 250px;
+
+  padding: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 16px;
+
+  background: #063b3b !important;
+
+  box-shadow:
+    0 6px 18px rgba(10, 45, 38, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.package-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(201, 246, 154, 0.8) !important;
+
+  box-shadow:
+    0 14px 30px rgba(10, 45, 38, 0.22);
+}
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.package-layout,
+.image-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #063b3b;
+}
+
+/* ==========================================
+   IMAGEN
+========================================== */
+
+.package-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 750ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.package-card:hover .package-image {
+  transform: scale(1.055);
+}
+
+/* IMAGEN DE RESPALDO */
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(
+    135deg,
+    #174f48,
+    #91b69b
+  );
+
+  color: white;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   DEGRADADO INFERIOR
+========================================== */
+
+.package-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 28, 29, 0.94) 0%,
+    rgba(0, 39, 38, 0.76) 28%,
+    rgba(0, 39, 38, 0.24) 57%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   INFORMACIÓN SOBRE LA IMAGEN
+========================================== */
+
+.package-content {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 17px 16px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  /* Cristal más transparente */
+  background: rgba(0, 58, 53, 0.20);
+
+  transition: background 300ms ease;
+
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(3px);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================
+   INFORMACIÓN DEL PAQUETE
+========================================== */
+
+.package-information {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+/* NOMBRE */
+
+.package-content h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  text-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   DURACIÓN
+========================================== */
+
+.duration {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.duration-icon {
+  color: #c9f69a;
+
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* ==========================================
+   PRECIO
+========================================== */
+
+.price {
+  margin-top: 7px;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 8px;
+}
+
+.price span {
+  color: rgba(255, 255, 255, 0.82);
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.price strong {
+  color: #c9f69a;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================
+   BOTÓN CIRCULAR
+========================================== */
+
+.detail-button {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  min-height: 43px;
+
+  flex-shrink: 0;
+
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 50% !important;
+
+  background: #c9f69a !important;
+
+  color: #064b40 !important;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.2) !important;
+
+  transition:
+    transform 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.detail-button:hover {
+  transform: scale(1.09);
+
+  background: #e0ffba !important;
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .package-card {
+    height: 225px;
+  }
+
+  .package-content {
+    padding: 13px;
+  }
+
+  .package-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .price strong {
+    font-size: 1.55rem;
+  }
+
+  .detail-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .package-card,
+  .package-image,
+  .detail-button {
+    transition: none;
+  }
+
+}

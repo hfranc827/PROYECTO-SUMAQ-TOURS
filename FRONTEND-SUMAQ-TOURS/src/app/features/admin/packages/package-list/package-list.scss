@@ -1,0 +1,660 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap');
+
+// ==========================================
+// CONFIGURACIÓN GENERAL
+// ==========================================
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+}
+
+.admin-packages {
+    min-height: calc(100vh - 72px);
+    padding: 125px 28px 80px;
+
+    background: #f7faf8;
+    color: #173e49;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+}
+
+
+// ==========================================
+// NAVEGACIÓN ADMINISTRATIVA
+// ==========================================
+
+.admin-modules {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 52px;
+    padding: 14px;
+
+    border-radius: 22px;
+    background: #ffffff;
+
+    box-shadow: 0 10px 35px rgba(23, 62, 73, 0.05);
+
+    a {
+        min-height: 42px;
+        padding: 0 18px;
+
+        border-radius: 999px;
+
+        color: #71808a;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+
+        text-decoration: none;
+
+        transition: all 180ms ease;
+
+        &:hover:not(.active) {
+            background: #edf4f0;
+            color: #173e49;
+        }
+
+        &.active {
+            --mdc-filled-button-container-color: #173e49;
+            --mdc-filled-button-label-text-color: #ffffff;
+
+            background: #173e49;
+            color: #ffffff;
+
+            &:hover {
+                --mdc-filled-button-container-color: #245663;
+                background: #245663;
+            }
+        }
+    }
+}
+
+
+// ==========================================
+// CABECERA
+// ==========================================
+
+.heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 32px;
+}
+
+.heading-content {
+    max-width: 750px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #64877d;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.heading h1 {
+    margin: 0 0 12px;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+}
+
+.heading p {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: #71808a;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+// ==========================================
+// BOTÓN NUEVO PAQUETE
+// ==========================================
+
+.heading-actions {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.heading-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 22px;
+
+    border-radius: 999px;
+
+    --mdc-filled-button-container-color: #08705f;
+    --mdc-filled-button-label-text-color: #ffffff;
+
+    background: #08705f;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: all 180ms ease;
+
+    &:hover {
+        --mdc-filled-button-container-color: #173e49;
+        background: #173e49;
+    }
+}
+
+
+// ==========================================
+// ERROR DE ACCIÓN
+// ==========================================
+
+.action-error {
+    margin-bottom: 24px;
+    padding: 15px 18px;
+
+    border: 1px solid #efdada;
+    border-radius: 12px;
+
+    background: #f9eded;
+    color: #a34f4f;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+// ==========================================
+// SECCIÓN DE PAQUETES
+// ==========================================
+
+.packages-section {
+    display: grid;
+    gap: 28px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+.section-heading p {
+    margin: 10px 0 0;
+
+    color: #71808a;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+// ==========================================
+// CONTADOR
+// ==========================================
+
+.package-count {
+    flex-shrink: 0;
+
+    padding: 7px 14px;
+
+    border-radius: 999px;
+
+    background: #eaf0ec;
+    color: #536b60;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+// ==========================================
+// GRID DE PAQUETES
+// ==========================================
+
+.package-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 24px;
+}
+
+
+// ==========================================
+// TARJETAS
+// ==========================================
+
+.package-card {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #f6f6f8;
+
+    box-shadow: none;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.package-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 45px rgba(23, 62, 73, 0.08);
+}
+
+
+// ==========================================
+// IMÁGENES
+// ==========================================
+
+.package-image {
+    width: 100%;
+    height: 210px;
+
+    overflow: hidden;
+
+    background: #e8eeea;
+}
+
+.package-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 250ms ease;
+}
+
+.package-card:hover .package-image img {
+    transform: scale(1.035);
+}
+
+.image-placeholder {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(135deg, #dce8e1, #b8cec1);
+
+    color: #58736a;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+// ==========================================
+// CABECERA DE TARJETA
+// ==========================================
+
+.package-card mat-card-header {
+    padding: 22px 22px 0;
+}
+
+.package-card mat-card-title {
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.15;
+}
+
+
+// ==========================================
+// CONTENIDO DE TARJETA
+// ==========================================
+
+.package-card mat-card-content {
+    flex: 1;
+
+    padding: 0 22px 22px;
+}
+
+.package-status {
+    margin-top: 18px;
+}
+
+
+// ==========================================
+// ESTADOS
+// ==========================================
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    padding: 6px 11px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.status-badge.active {
+    background: #e3f1e6;
+    color: #28663a;
+}
+
+.status-badge.inactive {
+    background: #e8e8e8;
+    color: #666666;
+}
+
+
+// ==========================================
+// DESCRIPCIÓN
+// ==========================================
+
+.package-description {
+    display: -webkit-box;
+
+    margin: 16px 0;
+
+    overflow: hidden;
+
+    color: #71808a;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+
+// ==========================================
+// INFORMACIÓN DEL PAQUETE
+// ==========================================
+
+.package-info {
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(23, 62, 73, 0.10);
+}
+
+.price-information {
+    display: grid;
+    gap: 6px;
+}
+
+.price-information span {
+    color: #71808a;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+.price-information strong {
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+
+// ==========================================
+// ACCIONES DE TARJETA
+// ==========================================
+
+.package-card mat-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0 14px 14px;
+    margin-top: auto;
+}
+
+.package-card mat-card-actions a {
+    min-height: 38px;
+    padding: 0 18px;
+
+    border-radius: 999px;
+
+    --mdc-filled-button-container-color: #173e49;
+    --mdc-filled-button-label-text-color: #ffffff;
+
+    background: #173e49;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover {
+        --mdc-filled-button-container-color: #245663;
+        background: #245663;
+    }
+}
+
+.package-card mat-card-actions button {
+    min-height: 38px;
+    padding: 0 14px;
+
+    border-radius: 999px;
+
+    color: #71808a;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+        background: #f0e9e9;
+        color: #a34f4f;
+    }
+
+    &:disabled {
+        color: #a1aaa5;
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+}
+
+
+// ==========================================
+// ESTADOS GENERALES
+// ==========================================
+
+.state {
+    display: grid;
+
+    place-items: center;
+    align-content: center;
+
+    gap: 18px;
+
+    min-height: 300px;
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    text-align: center;
+}
+
+.state h3 {
+    margin: 0;
+
+    color: #173e49;
+
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.state p {
+    max-width: 450px;
+
+    margin: 0;
+
+    color: #71808a;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.state .error {
+    color: #a34f4f;
+}
+
+.state button,
+.state a {
+    min-height: 38px;
+    padding: 0 18px;
+
+    border-radius: 999px;
+
+    --mdc-filled-button-container-color: #173e49;
+    --mdc-filled-button-label-text-color: #ffffff;
+
+    background: #173e49;
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+// ==========================================
+// RESPONSIVE - TABLET
+// ==========================================
+
+@media (max-width: 1000px) {
+
+    .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+// ==========================================
+// RESPONSIVE - MÓVIL
+// ==========================================
+
+@media (max-width: 650px) {
+
+    .admin-packages {
+        padding: 48px 18px 80px;
+    }
+
+    .admin-modules {
+        flex-direction: column;
+        align-items: stretch;
+
+        margin-bottom: 38px;
+
+        a {
+            width: 100%;
+        }
+    }
+
+    .heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .heading-actions {
+        width: 100%;
+
+        a {
+            width: 100%;
+        }
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package-image {
+        height: 210px;
+    }
+
+}

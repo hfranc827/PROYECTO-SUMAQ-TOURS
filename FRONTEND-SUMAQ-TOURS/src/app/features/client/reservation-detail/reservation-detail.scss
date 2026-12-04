@@ -1,0 +1,1563 @@
+
+/* ==========================================
+   SUMAQ TOURS - DETALLE DE RESERVA
+   Diseño moderno, elegante y responsive
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #f7faf8;
+  color: #173e49;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select,
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button {
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+/* ==========================================
+   CONTENEDOR GENERAL
+========================================== */
+
+.reservation-page {
+  min-height: 100vh;
+  padding: 0 28px 85px;
+  background: #f7faf8;
+}
+
+.container {
+  width: min(1320px, 100%);
+  margin: 0 auto;
+}
+
+/* ==========================================
+   CABECERA PRINCIPAL
+========================================== */
+
+.page-hero {
+  padding: 125px 20px 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .88rem;
+  font-weight: 900;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: '';
+    width: 42px;
+    height: 2px;
+    background: #83a985;
+  }
+}
+
+.page-hero h1 {
+  margin: 0 0 13px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.025em;
+}
+
+.page-hero p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #7b898e;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+
+.hero-decoration {
+  width: 68px;
+  height: 5px;
+  margin: 30px auto 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e7eee8;
+
+  span {
+    display: block;
+    width: 33px;
+    height: 100%;
+    margin: auto;
+    border-radius: inherit;
+    background: #83a985;
+  }
+}
+
+/* ==========================================
+   IDENTIFICACIÓN DE RESERVA
+========================================== */
+
+.reservation-topbar {
+  margin-bottom: 24px;
+  padding: 19px 23px;
+  border: 1px solid #e5ece7;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(23, 62, 73, .04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.reservation-reference {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 11px;
+
+  .reference-label {
+    grid-column: 1 / -1;
+    color: #8b9892;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .13em;
+  }
+
+  strong {
+    color: #08705f;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  .reservation-service {
+    min-width: 0;
+    color: #526a67;
+    font-size: .82rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.heading-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-button {
+  color: #08705f !important;
+  font-size: .75rem;
+  font-weight: 800;
+
+  span {
+    margin-right: 5px;
+    font-size: 1rem;
+  }
+}
+
+.cancel-reservation-button {
+  min-height: 39px;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
+  background: #fff1ef !important;
+  color: #a34b43 !important;
+  font-size: .72rem;
+  font-weight: 800;
+  box-shadow: none !important;
+
+  &:hover {
+    background: #fbe3df !important;
+  }
+
+  &:disabled {
+    opacity: .6;
+  }
+}
+
+/* ==========================================
+   RESUMEN GENERAL
+========================================== */
+
+.summary-card {
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid #e5ece7;
+  border-radius: 15px !important;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(23, 62, 73, .045);
+}
+
+.summary-card mat-card-content {
+  padding: 23px 25px !important;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.summary-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  > div {
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+  }
+
+  > div > span {
+    color: #8a9690;
+    font-size: .61rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  > div > strong {
+    color: #314b4b;
+    font-size: .8rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+}
+
+.summary-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.total-item > div > strong {
+  color: #08705f !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.35rem !important;
+}
+
+.reservation-status {
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: .61rem !important;
+  font-weight: 800;
+}
+
+.status-pending {
+  background: #fff4d9;
+  color: #936a13 !important;
+}
+
+.status-confirmed {
+  background: #eaf4ee;
+  color: #287253 !important;
+}
+
+.status-paid {
+  background: #08705f;
+  color: #fff !important;
+}
+
+.status-cancelled {
+  background: #fff0ee;
+  color: #a64d45 !important;
+}
+
+.status-finished {
+  background: #edf1ef;
+  color: #63716a !important;
+}
+
+/* ==========================================
+   PAGO COMPLETADO
+========================================== */
+
+.paid-section {
+  margin-bottom: 25px;
+  padding: 25px 27px;
+  border: 1px solid #dcebe1;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #f3f9f4, #edf6ef);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 19px;
+}
+
+.paid-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
+  background: #dceee2;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.paid-content {
+  min-width: 0;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.paid-content h2 {
+  margin: 0 0 7px;
+  color: #174d40;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.paid-content > p {
+  margin: 0;
+  color: #71827a;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.paid-data {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #dce9df;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px 22px;
+
+  div {
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+  }
+
+  span {
+    color: #84938a;
+    font-size: .6rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #245b49;
+    font-size: .76rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================
+   PAGO PENDIENTE - NUEVO DISEÑO
+========================================== */
+
+.payment-section {
+  position: relative;
+  margin-bottom: 25px;
+  padding: 29px 30px;
+  overflow: hidden;
+  border: 1px solid #e4ece6;
+  border-radius: 17px;
+  background: #fff;
+  color: #173e49;
+  box-shadow: 0 8px 26px rgba(23, 62, 73, .055);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, .72fr);
+  align-items: center;
+  gap: 28px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #08705f;
+  }
+}
+
+.payment-description {
+  max-width: 620px;
+  min-width: 0;
+}
+
+.payment-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.payment-description h2 {
+  margin: 0 0 9px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.015em;
+}
+
+.payment-description > p {
+  max-width: 540px;
+  margin: 0;
+  color: #788780;
+  font-size: .8rem;
+  line-height: 1.7;
+}
+
+.payment-action {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e7eee8;
+  border-radius: 13px;
+  background: #f8faf8;
+  display: grid;
+  gap: 13px;
+
+  button {
+    width: 100%;
+    min-height: 47px;
+    padding: 0 19px !important;
+    border-radius: 9px !important;
+    background: #08705f !important;
+    color: #fff !important;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: .76rem;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(8, 112, 95, .15) !important;
+    transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+
+    span {
+      margin-left: 8px;
+      font-size: 1rem;
+    }
+
+    &:hover {
+      background: #06594c !important;
+      transform: translateY(-1px);
+      box-shadow: 0 7px 16px rgba(8, 112, 95, .2) !important;
+    }
+
+    &:disabled {
+      opacity: .55;
+      transform: none;
+      box-shadow: none !important;
+    }
+  }
+
+  > small {
+    color: #89958e;
+    font-size: .64rem;
+    text-align: center;
+  }
+}
+
+.payment-total {
+  display: grid;
+  gap: 5px;
+
+  span {
+    color: #87948d;
+    font-size: .62rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: #08705f;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.7rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+}
+
+.passenger-warning,
+.passenger-ready {
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  > div {
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  strong {
+    font-size: .73rem;
+    font-weight: 800;
+  }
+
+  span:not(.notice-icon) {
+    font-size: .68rem;
+    line-height: 1.5;
+  }
+}
+
+.passenger-warning {
+  border: 1px solid #f0e5c9;
+  background: #fffaf0;
+  color: #8c6a25;
+}
+
+.passenger-ready {
+  border: 1px solid #dcebe1;
+  background: #f0f7f2;
+  color: #287253;
+}
+
+.notice-icon {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f5ebd3;
+  color: #a17a2c;
+  display: grid;
+  place-items: center;
+  font-size: .76rem;
+  font-weight: 900;
+}
+
+.passenger-ready .notice-icon {
+  background: #dceee2;
+  color: #287253;
+}
+
+/* ==========================================
+   ERRORES
+========================================== */
+
+.payment-error,
+.global-error {
+  margin: 0 0 23px;
+  padding: 13px 16px;
+  border: 1px solid #f0d5d1;
+  border-radius: 10px;
+  background: #fff3f1;
+  color: #963e36;
+  font-size: .75rem;
+  line-height: 1.6;
+}
+
+.payment-error strong {
+  margin-right: 5px;
+}
+
+.global-error {
+  margin: 0;
+}
+
+/* ==========================================
+   DISTRIBUCIÓN PRINCIPAL
+========================================== */
+
+.traveler-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, .75fr);
+  align-items: start;
+  gap: 25px;
+}
+
+.passenger-section {
+  min-width: 0;
+  display: grid;
+  gap: 17px;
+}
+
+/* ==========================================
+   ENCABEZADO DE PASAJEROS
+========================================== */
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+
+  h2 {
+    margin: 0;
+    color: #173e49;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  p {
+    max-width: 540px;
+    margin: 8px 0 0;
+    color: #84908b;
+    font-size: .76rem;
+    line-height: 1.6;
+  }
+}
+
+.counter {
+  flex-shrink: 0;
+  min-width: 55px;
+  padding: 8px 12px;
+  border: 1px solid #dcebe1;
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #08705f;
+  font-size: .72rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* ==========================================
+   LISTA DE PASAJEROS
+========================================== */
+
+.passenger-list {
+  display: grid;
+  gap: 11px;
+}
+
+.passenger-card {
+  border: 1px solid #e5ece7;
+  border-radius: 13px !important;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(23, 62, 73, .04);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    border-color: #d4e4d9;
+    box-shadow: 0 7px 20px rgba(23, 62, 73, .07);
+  }
+}
+
+.passenger-card mat-card-content {
+  padding: 17px 19px !important;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.passenger-avatar {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.passenger-data {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.passenger-name {
+  display: grid;
+  gap: 4px;
+
+  strong {
+    color: #173e49;
+    font-size: .84rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    color: #83918b;
+    font-size: .68rem;
+  }
+}
+
+.passenger-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+
+  span {
+    color: #85918c;
+    font-size: .66rem;
+  }
+}
+
+.passenger-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  button {
+    min-width: auto;
+    padding: 0 9px;
+    font-size: .69rem;
+    font-weight: 800;
+  }
+
+  button:first-child {
+    color: #08705f !important;
+  }
+
+  button:last-child {
+    color: #a34b43 !important;
+  }
+}
+
+/* ==========================================
+   SIN PASAJEROS
+========================================== */
+
+.empty-message {
+  padding: 28px 20px;
+  border: 1px dashed #d7e4da;
+  border-radius: 13px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+
+  strong {
+    color: #38554d;
+    font-size: .82rem;
+  }
+
+  p {
+    max-width: 390px;
+    margin: 0;
+    color: #87938d;
+    font-size: .73rem;
+    line-height: 1.6;
+  }
+}
+
+.empty-passenger-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 3px;
+  border-radius: 13px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ==========================================
+   FORMULARIO DE PASAJEROS
+========================================== */
+
+.passenger-form {
+  padding: 23px;
+  border: 1px solid #e3ebe5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(23, 62, 73, .04);
+}
+
+.form-heading {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  h3 {
+    margin: 0;
+    color: #173e49;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1.05;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #84908b;
+    font-size: .71rem;
+    line-height: 1.5;
+  }
+}
+
+.form-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 15px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.form-actions {
+  margin-top: 7px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.form-actions button {
+  min-height: 40px;
+  padding: 0 17px !important;
+  border-radius: 9px !important;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.form-actions .save-button {
+  background: #08705f !important;
+  color: #fff !important;
+
+  &:hover {
+    background: #06594c !important;
+  }
+
+  &:disabled {
+    opacity: .55;
+  }
+}
+
+.form-actions .form-cancel-button {
+  color: #718079 !important;
+}
+
+/* ==========================================
+   MENSAJES DE PASAJEROS
+========================================== */
+
+.passengers-complete,
+.locked-message {
+  padding: 14px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.passengers-complete {
+  border: 1px solid #dcebe1;
+  background: #f0f7f2;
+  color: #17624e;
+
+  > div {
+    display: grid;
+    gap: 4px;
+  }
+
+  strong {
+    font-size: .75rem;
+  }
+
+  p {
+    margin: 0;
+    color: #71877b;
+    font-size: .69rem;
+    line-height: 1.5;
+  }
+}
+
+.complete-icon {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dceee2;
+  display: grid;
+  place-items: center;
+  font-size: .75rem;
+  font-weight: 900;
+}
+
+.locked-message {
+  border: 1px solid #e5eae6;
+  background: #f3f6f3;
+  color: #718079;
+
+  p {
+    margin: 0;
+    font-size: .72rem;
+    line-height: 1.6;
+  }
+
+  strong {
+    color: #536d60;
+  }
+}
+
+.lock-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e4ebe5;
+  display: grid;
+  place-items: center;
+  font-size: .72rem;
+  font-weight: 900;
+}
+
+/* ==========================================
+   RESUMEN LATERAL
+========================================== */
+
+.service-summary {
+  position: sticky;
+  top: 105px;
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e4ece6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 23px rgba(23, 62, 73, .055);
+}
+
+.service-summary > h2 {
+  margin: 0 0 15px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+}
+
+.summary-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+/* ==========================================
+   IMAGEN DEL PAQUETE
+========================================== */
+
+.summary-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e3ece5;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 300ms ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.summary-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e0ebe2, #b8cdbd);
+  color: #58766a;
+  display: grid;
+  place-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.service-summary > h3 {
+  margin: 16px 0 8px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.service-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+
+  span {
+    color: #788780;
+    font-size: .68rem;
+    font-weight: 700;
+  }
+}
+
+.service-description {
+  margin: 14px 0 0;
+  color: #75837d;
+  font-size: .73rem;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================
+   PRECIO LATERAL
+========================================== */
+
+.summary-price {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #e3ece5;
+  border-radius: 12px;
+  background: #f7faf7;
+  display: grid;
+  gap: 6px;
+
+  > span {
+    color: #89968f;
+    font-size: .6rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+  }
+
+  > strong {
+    color: #08705f;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  small {
+    color: #87938d;
+    font-size: .63rem;
+    line-height: 1.55;
+  }
+}
+
+/* ==========================================
+   PASAJEROS SELECCIONADOS
+========================================== */
+
+.selected-passengers {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  span {
+    color: #718079;
+    font-size: .68rem;
+    font-weight: 700;
+  }
+
+  strong {
+    min-width: 36px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: #edf5ef;
+    color: #08705f;
+    font-size: .7rem;
+    font-weight: 900;
+    text-align: center;
+  }
+}
+
+/* ==========================================
+   RESUMEN SIMPLE PARA TOURS
+========================================== */
+
+.simple-summary > h2 {
+  margin-bottom: 19px;
+  overflow-wrap: anywhere;
+}
+
+.simple-summary-data {
+  padding: 15px 0;
+  border-top: 1px solid #edf1ee;
+  border-bottom: 1px solid #edf1ee;
+  display: grid;
+  gap: 13px;
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  span {
+    color: #84908b;
+    font-size: .69rem;
+  }
+
+  strong {
+    color: #314b4b;
+    font-size: .72rem;
+    text-align: right;
+  }
+}
+
+/* ==========================================
+   ESTADOS DE CARGA Y ERROR
+========================================== */
+
+.state {
+  min-height: calc(100vh - 76px);
+  padding: 45px 22px;
+  background: #f7faf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    color: #173e49;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    font-weight: 900;
+  }
+
+  h2 {
+    margin: 0;
+    color: #173e49;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+  }
+
+  p {
+    max-width: 480px;
+    margin: 0;
+    color: #7b8984;
+    font-size: .83rem;
+    line-height: 1.6;
+  }
+}
+
+.state-eyebrow {
+  color: #83a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+
+.state-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #edf5ef;
+  color: #08705f;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.error-icon {
+  background: #fff0ee;
+  color: #a64d45;
+}
+
+.error-state .primary-button {
+  margin-top: 5px;
+}
+
+.primary-button {
+  min-height: 41px;
+  padding: 0 20px !important;
+  border-radius: 9px !important;
+  background: #08705f !important;
+  color: #fff !important;
+  font-size: .74rem;
+  font-weight: 800;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   ANGULAR MATERIAL
+========================================== */
+
+:host ::ng-deep {
+  .state mat-spinner circle {
+    stroke: #08705f;
+  }
+
+  .passenger-form .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  .passenger-form .mdc-text-field--outlined {
+    border-radius: 9px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .traveler-layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+
+  .paid-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .traveler-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-summary {
+    position: static;
+  }
+
+  .payment-section {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .payment-action {
+    width: 100%;
+  }
+
+  .reservation-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heading-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - MÓVIL
+========================================== */
+
+@media (max-width: 650px) {
+  .reservation-page {
+    padding: 0 17px 60px;
+  }
+
+  .page-hero {
+    padding: 115px 5px 36px;
+  }
+
+  .eyebrow {
+    gap: 9px;
+    font-size: .69rem;
+    letter-spacing: .13em;
+
+    &::before,
+    &::after {
+      width: 23px;
+    }
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .page-hero p {
+    font-size: .87rem;
+  }
+
+  .hero-decoration {
+    margin-top: 26px;
+  }
+
+  .reservation-topbar {
+    padding: 17px;
+  }
+
+  .reservation-reference {
+    width: 100%;
+  }
+
+  .heading-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .heading-actions a,
+  .heading-actions button {
+    width: 100%;
+  }
+
+  .summary-card mat-card-content {
+    padding: 18px !important;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 13px;
+  }
+
+  .summary-item {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .summary-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .summary-item > div > span {
+    font-size: .56rem;
+  }
+
+  .summary-item > div > strong {
+    font-size: .72rem;
+  }
+
+  .paid-section {
+    padding: 20px;
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .paid-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .payment-section {
+    padding: 23px 20px;
+    grid-template-columns: 1fr;
+  }
+
+  .payment-description h2 {
+    font-size: 2rem;
+  }
+
+  .payment-action {
+    padding: 17px;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .passenger-card mat-card-content {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .passenger-actions {
+    width: 100%;
+    padding-left: 58px;
+  }
+
+  .passenger-form {
+    padding: 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 430px) {
+  .reservation-page {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .summary-grid,
+  .paid-data {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-item {
+    align-items: center;
+  }
+
+  .passenger-details {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .counter {
+    align-self: flex-start;
+  }
+
+  .service-summary {
+    padding: 18px;
+  }
+
+  .reservation-reference strong {
+    font-size: 1.4rem;
+  }
+
+  .reservation-reference .reservation-service {
+    font-size: .75rem;
+  }
+
+  .payment-description h2 {
+    font-size: 1.85rem;
+  }
+
+  .paid-content h2 {
+    font-size: 1.65rem;
+  }
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

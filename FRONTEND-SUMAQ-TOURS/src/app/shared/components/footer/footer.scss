@@ -1,62 +1,371 @@
-.site-footer {
-    background: #111513;
-    color: #ffffff;
-    padding: 48px 24px;
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   FOOTER - SUMAQ TOURS
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  color: #173e49;
 }
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.site-footer {
+  width: 100%;
+  background: #ffffff;
+  color: #173e49;
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+   CONTENEDOR GENERAL
+========================================= */
 
 .footer-container {
-    width: min(1200px, 100%);
-    margin: 0 auto;
-
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    gap: 48px;
+  width: min(1240px, calc(100% - 60px));
+  margin: 0 auto;
 }
 
-.footer-brand strong {
-    font-size: 1.2rem;
-    letter-spacing: 0.08em;
+/* =========================================
+   CABECERA DEL FOOTER
+========================================= */
+
+.footer-header {
+  min-height: 125px;
+  padding: 25px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+
+  border-bottom: 1px solid #e7eee9;
 }
 
-.footer-brand strong span {
-    font-weight: 400;
+/* LOGO */
+
+.footer-logo {
+  width: 190px;
+  height: 65px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  text-decoration: none;
 }
 
-.footer-brand p {
-    margin: 8px 0 0;
-    opacity: 0.65;
+.footer-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: left center;
 }
 
-.footer-links {
-    display: flex;
-    gap: 24px;
+/* INVITACIÓN */
+
+.footer-cta {
+  text-align: right;
 }
 
-.footer-links a {
-    opacity: 0.7;
-    transition: opacity 180ms ease;
+.footer-cta > span {
+  color: #80a985;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
-.footer-links a:hover {
-    opacity: 1;
+.footer-cta p {
+  margin: 5px 0 12px;
+
+  color: #173e49;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
 }
 
-.footer-copy {
-    font-size: 0.875rem;
-    opacity: 0.55;
+.footer-contact-button {
+  min-height: 39px;
+  padding: 0 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  border-radius: 6px;
+  background: #08705f;
+  color: #ffffff;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 760px) {
+.footer-contact-button:hover {
+  background: #06594c;
+  transform: translateY(-2px);
+}
 
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 24px;
-    }
+.footer-contact-button span {
+  font-size: 1.05rem;
+  transition: transform 0.2s ease;
+}
 
-    .footer-links {
-        justify-content: center;
-    }
+.footer-contact-button:hover span {
+  transform: translateX(3px);
+}
 
+/* =========================================
+   COLUMNAS
+========================================= */
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr 1fr;
+  gap: 40px;
+
+  padding: 39px 0 43px;
+}
+
+.footer-column {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+/* TÍTULOS DE COLUMNAS */
+
+.footer-column h3 {
+  margin: 0 0 7px;
+
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+/* ENLACES */
+
+.footer-column > a {
+  color: #71808a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-column > a:hover {
+  color: #08705f;
+  transform: translateX(3px);
+}
+
+/* =========================================
+   REDES SOCIALES
+========================================= */
+
+.footer-social-column p {
+  max-width: 220px;
+  margin: 0;
+
+  color: #71808a;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.7;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 5px;
+}
+
+.footer-socials a {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e5ece7;
+  border-radius: 50%;
+
+  background: #f7faf8;
+  color: #526b65;
+
+  transition: all 0.2s ease;
+}
+
+.footer-socials svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.footer-socials a:hover {
+  border-color: #08705f;
+  background: #08705f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   FRANJA INFERIOR
+========================================= */
+
+.footer-bottom {
+  width: 100%;
+  padding: 19px 30px;
+
+  background: #173e49;
+  color: #ffffff;
+}
+
+.footer-bottom-container {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-bottom-container > span {
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.78);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: #b6d5ad;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 45px;
+  }
+
+  .footer-header {
+    min-height: 110px;
+  }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+  .footer-container {
+    width: calc(100% - 40px);
+  }
+
+  .footer-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 27px 0;
+  }
+
+  .footer-logo {
+    width: 165px;
+    height: 55px;
+  }
+
+  .footer-cta {
+    text-align: left;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    padding: 32px 0;
+  }
+
+  .footer-column {
+    gap: 12px;
+  }
+
+  .footer-column h3 {
+    font-size: 1.15rem;
+  }
+
+  .footer-column > a {
+    font-size: 0.72rem;
+  }
+
+  .footer-bottom {
+    padding: 22px 20px;
+  }
+
+  .footer-bottom-container {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-bottom-links {
+    gap: 12px 18px;
+  }
+}
+
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
+
+@media (max-width: 380px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .footer-social-column {
+    margin-top: 3px;
+  }
 }

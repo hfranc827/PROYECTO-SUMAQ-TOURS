@@ -1,0 +1,146 @@
+
+<section class="promotions-page">
+
+  <!-- CABECERA PRINCIPAL -->
+  <header class="page-hero">
+
+    <span class="eyebrow">
+      OPORTUNIDADES
+    </span>
+
+    <h1>
+      Viaja más, aprovecha más
+    </h1>
+
+    <p>
+      Descubre promociones especiales para nuestros tours
+      y paquetes turísticos. Vive nuevas experiencias
+      mientras aprovechas nuestras ofertas.
+    </p>
+
+    <div class="hero-decoration">
+      <span></span>
+    </div>
+
+  </header>
+
+
+  <!-- CONTENIDO -->
+  <div class="promotions-container">
+
+    @if (loading()) {
+
+      <!-- ESTADO DE CARGA -->
+      <section class="state loading-state">
+
+        <mat-spinner diameter="46"></mat-spinner>
+
+        <h2>Preparando tus promociones</h2>
+
+        <p>
+          Estamos buscando las mejores oportunidades para tu próximo viaje.
+        </p>
+
+      </section>
+
+    } @else if (errorMessage()) {
+
+      <!-- ESTADO DE ERROR -->
+      <section class="state error-state">
+
+        <div class="state-icon error-icon">
+          !
+        </div>
+
+        <span class="section-label">
+          SUMAQ TOURS
+        </span>
+
+        <h2>No pudimos cargar las promociones</h2>
+
+        <p class="error">
+          {{ errorMessage() }}
+        </p>
+
+        <button
+          mat-flat-button
+          type="button"
+          class="retry-button"
+          (click)="cargarPromociones()"
+        >
+          Reintentar
+        </button>
+
+      </section>
+
+    } @else if (promociones().length === 0) {
+
+      <!-- ESTADO SIN PROMOCIONES -->
+      <section class="state empty-state">
+
+        <div class="state-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 12.5 12 21l-9-9V3h9l8.5 8.5a1.4 1.4 0 0 1 0 2Z"></path>
+            <circle cx="7.5" cy="7.5" r="1"></circle>
+          </svg>
+        </div>
+
+        <span class="section-label">
+          NUEVAS EXPERIENCIAS
+        </span>
+
+        <h2>No hay promociones vigentes</h2>
+
+        <p>
+          Explora nuestros tours y paquetes mientras preparamos
+          nuevas ofertas para ti.
+        </p>
+
+      </section>
+
+    } @else {
+
+      <!-- ENCABEZADO DEL LISTADO -->
+      <div class="list-heading">
+
+        <div class="heading-info">
+
+          <span class="section-label">
+            OFERTAS PARA TI
+          </span>
+
+          <h2>
+            Promociones disponibles
+          </h2>
+
+        </div>
+
+        <span class="promotion-count">
+          {{ promociones().length }}
+          {{ promociones().length === 1 ? 'promoción disponible' : 'promociones disponibles' }}
+        </span>
+
+      </div>
+
+
+      <!-- TARJETAS DE PROMOCIONES -->
+      <div class="promotion-grid">
+
+        @for (
+          promocion of promociones();
+          track promocion.id
+        ) {
+
+          <app-promocion-card
+            [promocion]="promocion"
+          />
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

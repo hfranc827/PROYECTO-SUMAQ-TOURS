@@ -1,7 +1,846 @@
-<section>
-    <h1>Sumaq Tours</h1>
+
+<!-- ============================================
+     HERO PRINCIPAL
+============================================ -->
+
+<section class="hero">
+
+  <!-- FONDO DINÁMICO -->
+  <div
+    class="hero-background"
+    [style.backgroundImage]="'url(' + destinoActivo().imagen + ')'"
+  ></div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-container">
+
+    <div class="hero-layout">
+
+      <!-- CONTENIDO IZQUIERDO -->
+      <div class="hero-content">
+
+        <div class="hero-kicker">
+          <span class="kicker-line"></span>
+          <span>TURISMO PERUANO</span>
+        </div>
+
+        <h1>
+          <span class="hero-title-line">
+            {{ destinoActivo().tituloLinea1 }}
+          </span>
+
+          <span class="hero-title-line">
+            {{ destinoActivo().tituloLinea2 }}
+          </span>
+        </h1>
+
+        <p class="hero-description">
+          {{ destinoActivo().descripcion }}
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            mat-flat-button
+            routerLink="/destinos"
+            class="primary-button"
+          >
+            Explorar destinos
+            <span class="button-arrow">›</span>
+          </a>
+
+          <a
+            mat-stroked-button
+            routerLink="/paquetes"
+            class="secondary-button"
+          >
+            Ver paquetes
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- CARRUSEL DERECHO -->
+      <div class="hero-showcase">
+
+        <div class="destination-carousel">
+
+          @for (
+            destino of destinosDestacados;
+            track destino.id;
+            let i = $index
+          ) {
+
+            <button
+              type="button"
+              class="destination-slide"
+              [class.active]="activeSlide() === i"
+              [style.backgroundImage]="'url(' + destino.imagenTarjeta + ')'"
+              (click)="seleccionarDestino(i)"
+              [attr.aria-label]="'Explorar ' + destino.nombre"
+              [attr.aria-pressed]="activeSlide() === i"
+            >
+
+              <span class="slide-overlay"></span>
+
+              <span class="slide-content">
+
+                <span class="slide-line"></span>
+
+                <span class="slide-location">
+                  {{ destino.ubicacion }}
+                </span>
+
+                <span class="slide-title">
+                  {{ destino.nombreLinea1 }}
+                  <span>{{ destino.nombreLinea2 }}</span>
+                </span>
+
+              </span>
+
+            </button>
+
+          }
+
+        </div>
+
+        <!-- CONTROLES DEL CARRUSEL -->
+        <div class="carousel-controls">
+
+          <div class="carousel-arrows">
+
+            <button
+              type="button"
+              aria-label="Destino anterior"
+              (click)="anteriorDestino()"
+            >
+              <span>‹</span>
+            </button>
+
+            <button
+              type="button"
+              aria-label="Destino siguiente"
+              (click)="siguienteDestino()"
+            >
+              <span>›</span>
+            </button>
+
+          </div>
+
+          <!-- PROGRESO -->
+          <div class="carousel-progress">
+
+            <div class="progress-track">
+
+              <div
+                class="progress-fill"
+                [style.width.%]="((activeSlide() + 1) / destinosDestacados.length) * 100"
+              ></div>
+
+            </div>
+
+          </div>
+
+          <!-- CONTADOR -->
+          <div class="carousel-counter">
+
+            <strong>
+              0{{ activeSlide() + 1 }}
+            </strong>
+
+            <span>/ 04</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============================================
+     BUSCADOR PRINCIPAL
+============================================ -->
+
+<section class="home-search">
+
+  <div class="search-container">
+
+    <!-- DESTINO -->
+    <div class="search-field">
+
+      <div class="field-icon">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"></path>
+          <circle cx="12" cy="10" r="2"></circle>
+        </svg>
+
+      </div>
+
+      <div class="field-content">
+
+        <label>¿A dónde quieres ir?</label>
+
+        <input
+          type="text"
+          placeholder="Buscar destinos"
+        >
+
+      </div>
+
+    </div>
+
+    <!-- FECHA -->
+    <div class="search-field date-field">
+
+      <div class="field-icon">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M16 3v4"></path>
+          <path d="M8 3v4"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+
+      </div>
+
+      <div class="field-content">
+
+        <label>Fecha de viaje</label>
+
+        <button
+          type="button"
+          class="field-trigger"
+          (click)="calendarioAbierto.update(v => !v); pasajerosAbierto.set(false)"
+          [attr.aria-expanded]="calendarioAbierto()"
+        >
+          {{ fechaTexto() }}
+        </button>
+
+        <!-- CALENDARIO -->
+        @if (calendarioAbierto()) {
+
+          <div class="calendar-dropdown">
+
+            <div class="calendar-header">
+
+              <button
+                type="button"
+                class="calendar-nav"
+                aria-label="Mes anterior"
+                [disabled]="mesAnteriorDeshabilitado()"
+                (click)="cambiarMes(-1)"
+              >
+                ‹
+              </button>
+
+              <span>
+                {{ nombreMes() }}
+              </span>
+
+              <button
+                type="button"
+                class="calendar-nav"
+                aria-label="Mes siguiente"
+                (click)="cambiarMes(1)"
+              >
+                ›
+              </button>
+
+            </div>
+
+            <!-- DÍAS DE LA SEMANA -->
+            <div class="calendar-weekdays">
+              <span>L</span>
+              <span>M</span>
+              <span>M</span>
+              <span>J</span>
+              <span>V</span>
+              <span>S</span>
+              <span>D</span>
+            </div>
+
+            <!-- DÍAS DEL MES -->
+            <div class="calendar-days">
+
+              @for (
+                dia of diasCalendario();
+                track $index
+              ) {
+
+                @if (dia) {
+
+                  <button
+                    type="button"
+                    class="calendar-day"
+                    [class.selected]="esFechaSeleccionada(dia)"
+                    [class.disabled]="esFechaPasada(dia)"
+                    [disabled]="esFechaPasada(dia)"
+                    (click)="seleccionarFecha(dia)"
+                  >
+                    {{ dia.getDate() }}
+                  </button>
+
+                } @else {
+
+                  <span class="calendar-empty"></span>
+
+                }
+
+              }
+
+            </div>
+
+            <!-- PIE DEL CALENDARIO -->
+            <div class="calendar-footer">
+
+              <button
+                type="button"
+                (click)="fechaSeleccionada.set(null)"
+              >
+                Limpiar fecha
+              </button>
+
+              <button
+                type="button"
+                class="calendar-close"
+                (click)="calendarioAbierto.set(false)"
+              >
+                Cerrar
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- PASAJEROS -->
+    <div class="search-field passenger-field">
+
+      <div class="field-icon">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3"></circle>
+          <path d="M3 20v-2a6 6 0 0 1 12 0v2"></path>
+          <circle cx="17" cy="9" r="2"></circle>
+          <path d="M16 14a5 5 0 0 1 5 5"></path>
+        </svg>
+
+      </div>
+
+      <div class="field-content">
+
+        <label>Viajeros</label>
+
+        <button
+          type="button"
+          class="field-trigger"
+          (click)="pasajerosAbierto.update(v => !v); calendarioAbierto.set(false)"
+          [attr.aria-expanded]="pasajerosAbierto()"
+        >
+          {{ pasajerosTexto() }}
+        </button>
+
+        <!-- SELECTOR DE PASAJEROS -->
+        @if (pasajerosAbierto()) {
+
+          <div class="passenger-dropdown">
+
+            <div class="passenger-header">
+
+              <div>
+
+                <strong>¿Cuántos viajarán?</strong>
+
+                <span>
+                  Selecciona el número de viajeros
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- CONTADOR -->
+            <div class="passenger-counter">
+
+              <div class="passenger-info">
+
+                <strong>Adultos</strong>
+
+                <span>
+                  Viajeros del grupo
+                </span>
+
+              </div>
+
+              <div class="counter-controls">
+
+                <button
+                  type="button"
+                  aria-label="Disminuir pasajeros"
+                  [disabled]="cantidadPasajeros() <= 1"
+                  (click)="disminuirPasajeros()"
+                >
+                  −
+                </button>
+
+                <strong>
+                  {{ cantidadPasajeros() }}
+                </strong>
+
+                <button
+                  type="button"
+                  aria-label="Aumentar pasajeros"
+                  [disabled]="cantidadPasajeros() >= 10"
+                  (click)="aumentarPasajeros()"
+                >
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+            <!-- APLICAR -->
+            <div class="passenger-footer">
+
+              <button
+                type="button"
+                (click)="pasajerosAbierto.set(false)"
+              >
+                Aplicar
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- BOTÓN BUSCAR -->
+    <a
+      mat-flat-button
+      routerLink="/paquetes"
+      class="search-button"
+    >
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+
+      Buscar
+
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- ============================================
+     ESTADOS DE CARGA Y ERROR
+============================================ -->
+
+@if (loading()) {
+
+  <section class="home-state">
+
+    <mat-spinner diameter="48"></mat-spinner>
 
     <p>
-        Descubre experiencias inolvidables por el Perú.
+      Preparando tu próxima aventura...
     </p>
+
+  </section>
+
+} @else if (errorMessage()) {
+
+  <section class="home-state">
+
+    <p class="error">
+      {{ errorMessage() }}
+    </p>
+
+    <button
+      mat-flat-button
+      type="button"
+      (click)="cargarHome()"
+    >
+      Reintentar
+    </button>
+
+  </section>
+
+} @else {
+
+  <!-- ============================================
+       FONDO COMPARTIDO
+       DESTINOS + PAQUETES
+  ============================================ -->
+
+  <div class="discover-background">
+
+    <!-- ============================================
+         DESTINOS DESTACADOS
+    ============================================ -->
+
+    @if (destinos().length > 0) {
+
+      <section class="home-section destinations-section">
+
+       
+<div class="section-heading">
+
+  <div class="heading-center">
+
+    <div class="section-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span>TOP DESTINATIONS</span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h2>Destinos destacados</h2>
+
+    <p>
+      Descubre lugares extraordinarios y vive experiencias
+      inolvidables por el Perú.
+    </p>
+
+  </div>
+
+  <a
+    mat-button
+    routerLink="/destinos"
+    class="see-all"
+  >
+    Ver todos
+    <span class="see-all-arrow">→</span>
+  </a>
+
+</div>
+
+
+        <div class="destination-grid">
+
+          @for (
+            destino of destinos();
+            track destino.id
+          ) {
+
+            <app-destino-card
+              [destino]="destino"
+            />
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+    <!-- ============================================
+         PAQUETES DESTACADOS
+    ============================================ -->
+
+    @if (paquetes().length > 0) {
+
+      <section class="home-section packages-section">
+
+        
+<div class="section-heading">
+
+  <div class="heading-center">
+
+    <div class="section-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span>TRAVEL EXPERIENCES</span>
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h2>Paquetes destacados</h2>
+
+    <p>
+      Explora nuestros paquetes y encuentra tu próxima aventura.
+    </p>
+
+  </div>
+
+  <a
+    mat-button
+    routerLink="/paquetes"
+    class="see-all"
+  >
+    Ver todos
+    <span class="see-all-arrow">→</span>
+  </a>
+
+</div>
+
+
+        <div class="package-home-grid">
+
+          @for (
+            paquete of paquetes();
+            track paquete.id
+          ) {
+
+            <app-paquete-card
+              [paquete]="paquete"
+            />
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+  </div>
+
+
+  <!-- ============================================
+       TOURS Y EXPERIENCIAS
+  ============================================ -->
+
+@if (tours().length > 0) {
+  <section class="home-section experiences-section">
+    <div class="section-heading">
+      <div class="heading-center">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>TRAVEL EXPERIENCES</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h2>Experiencias para descubrir</h2>
+
+        <p>
+          Vive nuevas aventuras y descubre experiencias inolvidables
+          en los mejores destinos del Perú.
+        </p>
+      </div>
+
+      <a mat-button routerLink="/tours" class="see-all">
+        Ver todos
+        <span class="see-all-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="card-grid">
+      @for (tour of tours(); track tour.id) {
+        <app-tour-card [tour]="tour" />
+      }
+    </div>
+  </section>
+}
+
+
+  <!-- ============================================
+       PROMOCIONES
+  ============================================ -->
+
+@if (promociones().length > 0) {
+
+    <section class="home-section promotion-section">
+
+        <!-- ENCABEZADO DE PROMOCIONES -->
+        <div class="section-heading promotion-heading">
+
+            <div class="title-wrapper">
+
+                <span class="promotion-eyebrow">
+                    OFERTAS ESPECIALES
+                </span>
+
+                <h2>
+                    Promociones para tu próximo viaje
+                </h2>
+
+            </div>
+
+            <a
+                mat-button
+                routerLink="/promociones"
+                class="promotion-link">
+
+                Ver promociones
+
+                <span class="see-all-arrow">→</span>
+
+            </a>
+
+        </div>
+
+        <!-- TARJETAS DE PROMOCIONES -->
+        <div class="card-grid">
+
+            @for (
+                promocion of promociones();
+                track promocion.id
+            ) {
+
+                <app-promocion-card
+                    [promocion]="promocion"
+                />
+
+            }
+
+        </div>
+
+    </section>
+
+}
+
+
+  <!-- ============================================
+       CTA FINAL
+  ============================================ -->
+
+  
+<section class="final-cta">
+
+  <div class="cta-panel">
+
+    <!-- MENSAJE PRINCIPAL -->
+    <div class="cta-intro">
+
+      <span class="cta-eyebrow">
+        DESCUBRE SUMAQ TOURS
+      </span>
+
+      <h2>
+        Viaja con Sumaq,
+        <span>disfruta cada momento.</span>
+      </h2>
+
+      <p>
+        Descubre el Perú a través de experiencias únicas.
+        Nosotros te acompañamos en cada etapa de tu aventura.
+      </p>
+
+      <a
+        mat-flat-button
+        routerLink="/destinos"
+        class="cta-button"
+      >
+        Explorar destinos
+        <span class="cta-arrow">→</span>
+      </a>
+
+    </div>
+
+    <!-- EXPERIENCIAS -->
+    <div class="cta-showcase">
+
+      <!-- TARJETA 1 -->
+      <article class="cta-card">
+
+        <div class="cta-image">
+          <img
+            src="/images/home/preparar-viaje.png"
+            alt="Planifica tu próxima aventura"
+          >
+        </div>
+
+        <div class="cta-card-content">
+
+          <span class="cta-number">01 / PLANIFICA</span>
+
+          <h3>Prepara tu viaje</h3>
+
+          <p>
+            Encuentra tu próximo destino y organiza tu experiencia.
+          </p>
+
+          <a routerLink="/destinos">
+            Conoce más <span>→</span>
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- TARJETA 2 -->
+      <article class="cta-card">
+
+        <div class="cta-image">
+          <img
+            src="/images/home/tour-transporte.png"
+            alt="Paisajes turísticos del Perú"
+          >
+        </div>
+
+        <div class="cta-card-content">
+
+          <span class="cta-number">02 / DESCUBRE</span>
+
+          <h3>Explora el Perú</h3>
+
+          <p>
+            Conoce lugares increíbles y descubre nuevas culturas.
+          </p>
+
+          <a routerLink="/destinos">
+            Conoce más <span>→</span>
+          </a>
+
+        </div>
+
+      </article>
+
+      <!-- TARJETA 3 -->
+      <article class="cta-card">
+
+        <div class="cta-image">
+          <img
+            src="/images/home/vive-la-experiencia.png"
+            alt="Experiencias de viaje inolvidables"
+          >
+        </div>
+
+        <div class="cta-card-content">
+
+          <span class="cta-number">03 / DISFRUTA</span>
+
+          <h3>Vive la experiencia</h3>
+
+          <p>
+            Disfruta cada momento y crea recuerdos inolvidables.
+          </p>
+
+          <a routerLink="/tours">
+            Conoce más <span>→</span>
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
 </section>
+
+
+}

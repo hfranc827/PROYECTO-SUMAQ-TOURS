@@ -1,0 +1,1232 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  background: #ffffff;
+  color: #173e49;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.packages-page {
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  padding-bottom: 100px;
+  background: #ffffff;
+}
+
+
+/* =========================================
+   CABECERA PRINCIPAL
+========================================= */
+
+.page-hero {
+  position: relative;
+  padding: 125px 24px 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 17px;
+  color: #80b77e;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 43px;
+  height: 2px;
+  background: #80b77e;
+}
+
+.page-hero h1 {
+  margin: 0 0 13px;
+  color: #173e49;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.2rem, 6vw, 4.7rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.page-hero p {
+  max-width: 690px;
+  margin: 0 auto;
+  color: #71808a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.hero-decoration {
+  width: 55px;
+  height: 4px;
+  margin-top: 29px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e7f0e7;
+}
+
+.hero-decoration span {
+  display: block;
+  width: 27px;
+  height: 100%;
+  margin: 0 auto;
+  border-radius: inherit;
+  background: #80b77e;
+}
+
+
+/* =========================================
+   BUSCADOR Y FILTROS
+========================================= */
+
+.search-section {
+  width: min(1050px, calc(100% - 84px));
+  margin: 0 auto 68px;
+}
+
+.search-box {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(200px, 0.9fr)
+    115px
+    auto;
+  align-items: center;
+  gap: 0;
+
+  padding: 13px;
+
+  border: 1px solid rgba(23, 62, 73, 0.07);
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 28px rgba(23, 62, 73, 0.07),
+    0 2px 6px rgba(23, 62, 73, 0.025);
+}
+
+
+/* =========================================
+   CAMPO DE BÚSQUEDA
+========================================= */
+
+.search-input {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+  height: 49px;
+
+  padding: 0 15px;
+
+  border: 1px solid #e5ebe7;
+  border-radius: 8px 0 0 8px;
+
+  background: #ffffff;
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.search-input:focus-within {
+  position: relative;
+  z-index: 2;
+
+  border-color: #80b77e;
+
+  box-shadow:
+    0 0 0 3px rgba(128, 183, 126, 0.12);
+}
+
+.search-icon {
+  display: flex;
+  flex-shrink: 0;
+
+  width: 19px;
+  height: 19px;
+
+  color: #80b77e;
+}
+
+.search-icon svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-input input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #173e49;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.82rem;
+}
+
+.search-input input::placeholder {
+  color: #98a3a0;
+}
+
+
+/* BOTÓN PARA LIMPIAR TEXTO */
+
+.clear-search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f0f5ef;
+  color: #658275;
+
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.clear-search:hover {
+  background: #e1eddf;
+}
+
+.clear-search svg {
+  width: 13px;
+  height: 13px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+
+/* =========================================
+   FILTRO DE PRECIO
+========================================= */
+
+.price-filter {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+  height: 49px;
+
+  padding: 0 12px;
+
+  border: 1px solid #e5ebe7;
+  border-left: none;
+
+  background: #ffffff;
+}
+
+.filter-icon {
+  display: flex;
+  flex-shrink: 0;
+
+  width: 17px;
+  height: 17px;
+
+  color: #80b77e;
+}
+
+.filter-icon svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.price-filter select {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  padding: 0 18px 0 0;
+
+  border: none;
+  outline: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: transparent;
+
+  color: #52645d;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+
+  cursor: pointer;
+}
+
+.price-filter select option {
+  background: #ffffff;
+  color: #173e49;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+
+  display: flex;
+  width: 13px;
+  height: 13px;
+
+  color: #80b77e;
+
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.select-arrow svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================
+   BOTÓN BUSCAR
+========================================= */
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 49px;
+
+  margin-left: 9px;
+  padding: 0 14px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #08705f;
+  color: #ffffff;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.search-button:hover {
+  transform: translateY(-1px);
+  background: #07584c;
+}
+
+.search-button svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition: transform 200ms ease;
+}
+
+.search-button:hover svg {
+  transform: translateX(3px);
+}
+
+
+/* =========================================
+   BOTÓN LIMPIAR
+========================================= */
+
+.clear-button {
+  min-height: 40px;
+
+  margin-left: 8px;
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #84928b;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background: #f1f6ef;
+  color: #08705f;
+}
+
+.clear-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.packages-container {
+  width: min(1440px, calc(100% - 84px));
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   CABECERA DEL LISTADO
+========================================= */
+
+.list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.heading-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.section-label {
+  color: #80b77e;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+}
+
+.list-heading h2 {
+  margin: 0;
+
+  color: #173e49;
+
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.package-count {
+  padding-bottom: 5px;
+
+  color: #87949a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   GRID DE PAQUETES
+========================================= */
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+
+.package-card {
+  width: 100%;
+  height: 390px;
+
+  padding: 0;
+  overflow: hidden;
+
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: #063b3b;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+
+  transition:
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+
+.package-card:hover {
+  transform: translateY(-7px);
+
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ENLACE */
+
+.package-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* =========================================
+   IMAGEN
+========================================= */
+
+.image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #063b3b;
+}
+
+.package-image,
+.image-placeholder {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.package-card:hover .package-image {
+  transform: scale(1.08);
+}
+
+
+/* IMAGEN DE RESPALDO */
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(135deg, #174f48, #91b69b);
+
+  color: #ffffff;
+
+  font-size: 1rem;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
+
+
+/* =========================================
+   DEGRADADO
+========================================= */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 20, 22, 0.82) 0%,
+    rgba(0, 25, 28, 0.38) 48%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   PANEL GLASSMORPHISM
+========================================= */
+
+.package-content {
+  position: absolute;
+
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+
+  min-height: 145px;
+
+  padding: 17px 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  background: rgba(255, 255, 255, 0.24);
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 21px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    background 350ms ease;
+}
+
+.package-card:hover .package-content {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+
+/* =========================================
+   INFORMACIÓN DEL PAQUETE
+========================================= */
+
+.package-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 7px;
+}
+
+.package-label {
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+}
+
+
+/* NOMBRE */
+
+.package-name {
+  max-width: 100%;
+
+  margin: 0;
+  overflow: hidden;
+
+  color: #ffffff;
+
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-weight: 800;
+
+  line-height: 1.05;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+
+/* DURACIÓN */
+
+.duration {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.clock-icon {
+  display: flex;
+
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  color: #d5ff9c;
+}
+
+.clock-icon svg {
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* PRECIO */
+
+.package-price {
+  display: flex;
+  align-items: baseline;
+
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 3px;
+}
+
+.package-price span {
+  color: rgba(255, 255, 255, 0.92);
+
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.package-price strong {
+  color: #d5ff9c;
+
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
+  font-weight: 800;
+
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   FLECHA CIRCULAR
+========================================= */
+
+.package-arrow {
+  width: 49px;
+  height: 49px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.36);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  color: #ffffff;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  transition:
+    transform 300ms ease,
+    background 300ms ease,
+    color 300ms ease;
+}
+
+.package-arrow svg {
+  width: 23px;
+  height: 23px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.package-card:hover .package-arrow {
+  transform: translateX(4px);
+
+  background: #d5ff9c;
+
+  color: #064b40;
+}
+
+
+/* =========================================
+   ESTADOS
+========================================= */
+
+.state {
+  min-height: 380px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  text-align: center;
+}
+
+.state h2 {
+  margin: 0;
+
+  color: #173e49;
+
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.state p {
+  max-width: 440px;
+
+  margin: 0;
+
+  color: #71808a;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.state-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #edf5ed;
+
+  color: #08705f;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.state-icon svg {
+  width: 27px;
+  height: 27px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.retry-button {
+  min-width: 130px;
+  min-height: 42px;
+
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #08705f;
+  color: #ffffff;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background 180ms ease;
+}
+
+.retry-button:hover {
+  background: #07584c;
+}
+
+
+/* SPINNER */
+
+.loading-state ::ng-deep .mdc-circular-progress__determinate-circle,
+.loading-state ::ng-deep .mdc-circular-progress__indeterminate-circle-graphic {
+  stroke: #08705f !important;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .packages-container {
+    width: calc(100% - 56px);
+  }
+
+  .search-section {
+    width: calc(100% - 56px);
+  }
+
+  .search-box {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(180px, 0.9fr)
+      105px
+      auto;
+  }
+
+  .package-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .package-card {
+    height: 370px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET PEQUEÑA
+========================================= */
+
+@media (max-width: 850px) {
+
+  .search-box {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.8fr);
+    gap: 9px;
+  }
+
+  .search-input {
+    border-radius: 8px;
+  }
+
+  .price-filter {
+    border: 1px solid #e5ebe7;
+    border-radius: 8px;
+  }
+
+  .search-button {
+    margin-left: 0;
+  }
+
+  .clear-button {
+    margin-left: 0;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .page-hero {
+    padding: 125px 22px 52px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.8rem, 8vw, 3.8rem);
+  }
+
+  .page-hero p {
+    font-size: 0.95rem;
+  }
+
+  .search-section {
+    width: calc(100% - 40px);
+    margin-bottom: 52px;
+  }
+
+  .packages-container {
+    width: calc(100% - 40px);
+  }
+
+  .package-card {
+    height: 340px;
+    border-radius: 21px;
+  }
+
+  .package-content {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    min-height: 135px;
+
+    padding: 14px;
+  }
+
+  .package-name {
+    font-size: 1.65rem;
+  }
+
+  .package-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MÓVIL
+========================================= */
+
+@media (max-width: 560px) {
+
+  .packages-page {
+    padding-bottom: 65px;
+  }
+
+  .page-hero {
+    padding: 125px 20px 42px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    width: 24px;
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+  }
+
+  .page-hero p {
+    max-width: 350px;
+    font-size: 0.88rem;
+  }
+
+  .hero-decoration {
+    margin-top: 22px;
+  }
+
+
+  /* BUSCADOR MÓVIL */
+
+  .search-section {
+    width: calc(100% - 34px);
+    margin-bottom: 42px;
+  }
+
+  .search-box {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .search-input {
+    height: 47px;
+  }
+
+  .price-filter {
+    height: 47px;
+  }
+
+  .search-button {
+    min-height: 46px;
+    width: 100%;
+  }
+
+  .clear-button {
+    min-height: 35px;
+    width: 100%;
+  }
+
+
+  /* LISTADO */
+
+  .packages-container {
+    width: calc(100% - 34px);
+  }
+
+  .list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .list-heading h2 {
+    font-size: 2.2rem;
+  }
+
+  .package-count {
+    font-size: 0.72rem;
+  }
+
+  .package-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .package-card {
+    height: 340px;
+    border-radius: 21px;
+  }
+
+  .package-content {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    min-height: 125px;
+  }
+
+  .package-name {
+    font-size: 1.7rem;
+  }
+
+}
+
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .page-hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .package-card {
+    height: 310px;
+  }
+
+  .package-content {
+    min-height: 115px;
+    padding: 12px;
+  }
+
+  .package-name {
+    font-size: 1.45rem;
+  }
+
+  .package-label {
+    font-size: 0.67rem;
+  }
+
+  .package-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .package-price strong {
+    font-size: 1.55rem;
+  }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .package-card,
+  .package-image,
+  .package-content,
+  .package-arrow,
+  .search-button,
+  .search-button svg {
+    transition: none;
+  }
+
+  .package-card:hover {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,684 @@
+
+<section class="package-form-page">
+
+    <div class="container">
+
+        <!-- NAVEGACIÓN ADMINISTRATIVA -->
+        <nav class="admin-modules">
+
+            <a mat-button routerLink="/admin">Dashboard</a>
+            <a mat-button routerLink="/admin/destinos">Destinos</a>
+            <a mat-button routerLink="/admin/tours">Tours</a>
+
+            <a mat-flat-button routerLink="/admin/paquetes" class="active">
+                Paquetes
+            </a>
+
+            <a mat-button routerLink="/admin/disponibilidades">Disponibilidades</a>
+            <a mat-button routerLink="/admin/promociones">Promociones</a>
+            <a mat-button routerLink="/admin/itinerarios">Itinerarios</a>
+
+        </nav>
+
+
+        <!-- CABECERA -->
+        <header class="heading">
+
+            <div class="heading-content">
+
+                <span class="eyebrow">
+                    ADMINISTRACIÓN / PAQUETES
+                </span>
+
+                @if (editingId() === null) {
+
+                    <h1>Nuevo paquete</h1>
+
+                    <p>
+                        Crea una nueva experiencia combinando
+                        uno o más tours.
+                    </p>
+
+                } @else {
+
+                    <h1>Editar paquete</h1>
+
+                    <p>
+                        Actualiza los datos, tours incluidos
+                        y fotografías del paquete.
+                    </p>
+
+                }
+
+            </div>
+
+            <a
+                mat-button
+                routerLink="/admin/paquetes"
+                class="back-button">
+                Volver a paquetes
+            </a>
+
+        </header>
+
+
+        <!-- CARGANDO -->
+        @if (loading()) {
+
+            <section class="state">
+
+                <mat-spinner diameter="44"></mat-spinner>
+
+                <p>Cargando información...</p>
+
+            </section>
+
+        } @else {
+
+            <!-- FORMULARIO PRINCIPAL -->
+            <form
+                [formGroup]="form"
+                (ngSubmit)="guardar()"
+                class="package-form">
+
+                <div class="form-heading">
+
+                    <div>
+                        <span class="form-eyebrow">
+                            INFORMACIÓN GENERAL
+                        </span>
+
+                        <h2>Detalles del paquete</h2>
+
+                        <p>
+                            Completa los datos y selecciona
+                            los tours que formarán parte
+                            de esta experiencia.
+                        </p>
+                    </div>
+
+                    <span class="required-note">
+                        * Campos obligatorios
+                    </span>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- NOMBRE -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Nombre</mat-label>
+
+                        <input
+                            matInput
+                            formControlName="nombre"
+                            placeholder="Ej. Aventura en Cusco">
+
+                        @if (
+                            form.controls.nombre.hasError('required') &&
+                            form.controls.nombre.touched
+                        ) {
+                            <mat-error>
+                                El nombre es obligatorio.
+                            </mat-error>
+                        }
+
+                        @if (form.controls.nombre.hasError('maxlength')) {
+                            <mat-error>
+                                El nombre no puede superar los 150 caracteres.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- PRECIO -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Precio</mat-label>
+
+                        <input
+                            matInput
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            formControlName="precio">
+
+                        <span matTextPrefix>S/&nbsp;</span>
+
+                        @if (
+                            form.controls.precio.invalid &&
+                            form.controls.precio.touched
+                        ) {
+                            <mat-error>
+                                Ingresa un precio mayor a 0.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- DESCRIPCIÓN -->
+                    <mat-form-field appearance="outline" class="full">
+
+                        <mat-label>Descripción</mat-label>
+
+                        <textarea
+                            matInput
+                            rows="5"
+                            formControlName="descripcion"
+                            placeholder="Describe la experiencia turística...">
+                        </textarea>
+
+                        @if (
+                            form.controls.descripcion.hasError('required') &&
+                            form.controls.descripcion.touched
+                        ) {
+                            <mat-error>
+                                La descripción es obligatoria.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- DURACIÓN EN DÍAS -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Duración en días</mat-label>
+
+                        <input
+                            matInput
+                            type="number"
+                            min="1"
+                            formControlName="duracionDias">
+
+                        @if (
+                            form.controls.duracionDias.invalid &&
+                            form.controls.duracionDias.touched
+                        ) {
+                            <mat-error>
+                                La duración debe ser de al menos 1 día.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- DURACIÓN EN NOCHES -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Duración en noches</mat-label>
+
+                        <input
+                            matInput
+                            type="number"
+                            min="0"
+                            formControlName="duracionNoches">
+
+                        @if (
+                            form.controls.duracionNoches.invalid &&
+                            form.controls.duracionNoches.touched
+                        ) {
+                            <mat-error>
+                                Las noches no pueden ser negativas.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- CAPACIDAD -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Capacidad máxima</mat-label>
+
+                        <input
+                            matInput
+                            type="number"
+                            min="1"
+                            formControlName="capacidadMaxima">
+
+                        @if (
+                            form.controls.capacidadMaxima.invalid &&
+                            form.controls.capacidadMaxima.touched
+                        ) {
+                            <mat-error>
+                                La capacidad debe ser mayor a 0.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- TOURS -->
+                    <mat-form-field appearance="outline">
+
+                        <mat-label>Tours incluidos</mat-label>
+
+                        <mat-select formControlName="tourIds" multiple>
+
+                            @for (
+                                tour of toursActivos();
+                                track tour.id
+                            ) {
+
+                                <mat-option [value]="tour.id">
+                                    {{ tour.nombre }} — {{ tour.destinoNombre }}
+                                </mat-option>
+
+                            }
+
+                        </mat-select>
+
+                        @if (
+                            form.controls.tourIds.value.length === 0 &&
+                            form.controls.tourIds.touched
+                        ) {
+                            <mat-error>
+                                Selecciona al menos un tour.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- IMAGEN PRINCIPAL -->
+                    <mat-form-field appearance="outline" class="full">
+
+                        <mat-label>URL de imagen principal</mat-label>
+
+                        <input
+                            matInput
+                            formControlName="imagenPrincipalUrl"
+                            placeholder="https://...">
+
+                        <mat-hint>
+                            Esta imagen será la portada del paquete.
+                        </mat-hint>
+
+                        @if (
+                            form.controls.imagenPrincipalUrl.hasError('maxlength')
+                        ) {
+                            <mat-error>
+                                La URL no puede superar los 500 caracteres.
+                            </mat-error>
+                        }
+
+                    </mat-form-field>
+
+
+                    <!-- INCLUYE -->
+                    <mat-form-field appearance="outline" class="full">
+
+                        <mat-label>¿Qué incluye?</mat-label>
+
+                        <textarea
+                            matInput
+                            rows="4"
+                            formControlName="incluye"
+                            placeholder="Detalla los servicios incluidos...">
+                        </textarea>
+
+                    </mat-form-field>
+
+
+                    <!-- NO INCLUYE -->
+                    <mat-form-field appearance="outline" class="full">
+
+                        <mat-label>¿Qué no incluye?</mat-label>
+
+                        <textarea
+                            matInput
+                            rows="4"
+                            formControlName="noIncluye"
+                            placeholder="Detalla los servicios no incluidos...">
+                        </textarea>
+
+                    </mat-form-field>
+
+
+                    <!-- ESTADO -->
+                    @if (editingId() !== null) {
+
+                        <div class="status-field full">
+
+                            <div class="status-information">
+
+                                <span class="status-title">
+                                    Estado del paquete
+                                </span>
+
+                                <span class="status-description">
+                                    Controla si este paquete se encuentra
+                                    disponible en el catálogo.
+                                </span>
+
+                            </div>
+
+                            <mat-slide-toggle formControlName="activo">
+                                Paquete activo
+                            </mat-slide-toggle>
+
+                        </div>
+
+                    }
+
+                </div>
+
+
+                <!-- ERROR -->
+                @if (errorMessage()) {
+
+                    <div class="error-message">
+
+                        <span class="error-icon">!</span>
+
+                        <div>
+                            <strong>Revisa el formulario</strong>
+                            <p>{{ errorMessage() }}</p>
+                        </div>
+
+                    </div>
+
+                }
+
+
+                <!-- ACCIONES -->
+                <div class="form-actions">
+
+                    <a
+                        mat-button
+                        routerLink="/admin/paquetes"
+                        class="cancel-button">
+                        Cancelar
+                    </a>
+
+                    <button
+                        mat-flat-button
+                        type="submit"
+                        class="submit-button"
+                        [disabled]="saving()">
+
+                        @if (saving()) {
+
+                            Guardando...
+
+                        } @else if (editingId() === null) {
+
+                            Crear paquete
+
+                        } @else {
+
+                            Guardar cambios
+
+                        }
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- =====================================
+                 GALERÍA DEL PAQUETE
+            ====================================== -->
+
+            @if (editingId() !== null) {
+
+                <section class="gallery-panel">
+
+                    <header class="gallery-heading">
+
+                        <div>
+
+                            <span class="gallery-eyebrow">
+                                GALERÍA DEL PAQUETE
+                            </span>
+
+                            <h2>Fotografías adicionales</h2>
+
+                            <p>
+                                Administra las fotografías que complementan
+                                la portada de tu paquete turístico.
+                                Cada fotografía se guarda individualmente.
+                            </p>
+
+                        </div>
+
+                        <span class="gallery-counter">
+                            {{ imagenes().length }} / 3 adicionales
+                        </span>
+
+                    </header>
+
+
+                    <!-- PORTADA -->
+                    <section class="principal-preview">
+
+                        <div>
+
+                            <span class="preview-label">
+                                IMAGEN PRINCIPAL
+                            </span>
+
+                            <strong>Portada del paquete</strong>
+
+                            <small>
+                                Corresponde a la URL de imagen principal
+                                del formulario superior.
+                            </small>
+
+                        </div>
+
+                        @if (
+                            form.controls.imagenPrincipalUrl.value;
+                            as principal
+                        ) {
+
+                            <div class="principal-image">
+                                <img
+                                    [src]="principal"
+                                    alt="Imagen principal del paquete">
+                            </div>
+
+                        } @else {
+
+                            <div class="principal-image placeholder">
+                                SIN IMAGEN
+                            </div>
+
+                        }
+
+                    </section>
+
+
+                    <!-- FOTOGRAFÍAS ADICIONALES -->
+                    <div class="gallery-slots">
+
+                        @for (
+                            orden of [1, 2, 3];
+                            track orden
+                        ) {
+
+                            <article class="gallery-slot">
+
+                                <!-- VISTA PREVIA -->
+                                <div class="slot-preview">
+
+                                    @if (
+                                        controlGaleria(orden).value;
+                                        as url
+                                    ) {
+
+                                        <img
+                                            [src]="url"
+                                            [alt]="'Foto ' + (orden + 1) + ' del paquete'">
+
+                                    } @else {
+
+                                        <div class="slot-placeholder">
+                                            FOTO {{ orden + 1 }}
+                                        </div>
+
+                                    }
+
+                                    <span class="slot-number">
+                                        {{ orden + 1 }}
+                                    </span>
+
+                                </div>
+
+
+                                <!-- CONTENIDO -->
+                                <div class="slot-content">
+
+                                    <div class="slot-title">
+
+                                        <div>
+                                            <span>IMAGEN ADICIONAL</span>
+                                            <h3>Foto {{ orden + 1 }}</h3>
+                                        </div>
+
+                                        @if (imagenPorOrden(orden)) {
+
+                                            <span class="saved-badge">
+                                                Guardada
+                                            </span>
+
+                                        } @else {
+
+                                            <span class="empty-badge">
+                                                Vacía
+                                            </span>
+
+                                        }
+
+                                    </div>
+
+
+                                    <mat-form-field
+                                        appearance="outline"
+                                        class="gallery-input">
+
+                                        <mat-label>
+                                            URL de la foto {{ orden + 1 }}
+                                        </mat-label>
+
+                                        <input
+                                            matInput
+                                            [formControl]="controlGaleria(orden)"
+                                            placeholder="https://...">
+
+                                    </mat-form-field>
+
+
+                                    <!-- ACCIONES DE FOTO -->
+                                    <div class="slot-actions">
+
+                                        <button
+                                            mat-flat-button
+                                            type="button"
+                                            class="save-image-button"
+                                            [disabled]="
+                                                guardandoImagen() === orden ||
+                                                !controlGaleria(orden).value.trim()
+                                            "
+                                            (click)="guardarImagen(orden)">
+
+                                            @if (guardandoImagen() === orden) {
+
+                                                Guardando...
+
+                                            } @else if (imagenPorOrden(orden)) {
+
+                                                Actualizar foto
+
+                                            } @else {
+
+                                                Guardar foto
+
+                                            }
+
+                                        </button>
+
+
+                                        @if (imagenPorOrden(orden)) {
+
+                                            <button
+                                                mat-button
+                                                type="button"
+                                                class="delete-image-button"
+                                                [disabled]="guardandoImagen() === orden"
+                                                (click)="eliminarImagen(orden)">
+                                                Eliminar
+                                            </button>
+
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        }
+
+                    </div>
+
+
+                    <!-- MENSAJE DE ÉXITO -->
+                    @if (galeriaSuccess()) {
+
+                        <div class="gallery-message success">
+
+                            <strong>Galería actualizada</strong>
+
+                            <span>{{ galeriaSuccess() }}</span>
+
+                        </div>
+
+                    }
+
+
+                    <!-- MENSAJE DE ERROR -->
+                    @if (galeriaError()) {
+
+                        <div class="gallery-message error-message">
+
+                            <strong>No pudimos actualizar la galería</strong>
+
+                            <span>{{ galeriaError() }}</span>
+
+                        </div>
+
+                    }
+
+                </section>
+
+            } @else {
+
+                <section class="gallery-disabled">
+
+                    <span>GALERÍA DEL PAQUETE</span>
+
+                    <h2>Guarda primero el paquete</h2>
+
+                    <p>
+                        Después de crear el paquete podrás agregar
+                        hasta tres fotografías adicionales desde
+                        la pantalla de edición.
+                    </p>
+
+                </section>
+
+            }
+
+        }
+
+    </div>
+
+</section>

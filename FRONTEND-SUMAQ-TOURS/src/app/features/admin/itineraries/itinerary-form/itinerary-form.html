@@ -1,0 +1,252 @@
+
+<section class="itinerary-form-page">
+  <div class="container">
+
+    <nav class="admin-modules">
+      <a mat-button routerLink="/admin">Dashboard</a>
+      <a mat-button routerLink="/admin/destinos">Destinos</a>
+      <a mat-button routerLink="/admin/tours">Tours</a>
+      <a mat-button routerLink="/admin/paquetes">Paquetes</a>
+      <a mat-button routerLink="/admin/disponibilidades">Disponibilidades</a>
+      <a mat-button routerLink="/admin/promociones">Promociones</a>
+      <a mat-flat-button routerLink="/admin/itinerarios" class="active">Itinerarios</a>
+    </nav>
+
+    <header class="heading">
+      <div class="heading-content">
+        <span class="eyebrow">ADMINISTRACIÓN</span>
+
+        @if (editingId() === null) {
+          <h1>Nueva actividad</h1>
+          <p>Agrega una actividad al itinerario de un paquete.</p>
+        } @else {
+          <h1>Editar actividad</h1>
+          <p>Actualiza la información de esta actividad.</p>
+        }
+      </div>
+
+      <a mat-stroked-button routerLink="/admin/itinerarios" class="back-button">
+        <span class="back-arrow">←</span>
+        Volver
+      </a>
+    </header>
+
+    @if (loading()) {
+      <div class="state loading-state">
+        <mat-spinner diameter="44"></mat-spinner>
+        <p>Cargando información...</p>
+      </div>
+    } @else {
+
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+
+        <div class="form-heading">
+          <div>
+            <span class="form-eyebrow">INFORMACIÓN DE LA ACTIVIDAD</span>
+            <h2>Detalles del itinerario</h2>
+            <p>Completa los datos para organizar la actividad dentro del paquete.</p>
+          </div>
+          <span class="required-note">* Campos obligatorios</span>
+        </div>
+
+        <div class="form-grid">
+
+          <!-- PAQUETE -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Paquete</mat-label>
+
+            <mat-select
+              formControlName="paqueteId"
+              (selectionChange)="cambiarPaquete()">
+
+              @for (paquete of paquetes(); track paquete.id) {
+                <mat-option [value]="paquete.id">
+                  {{ paquete.nombre }}
+                  — {{ paquete.duracionDias }} días /
+                  {{ paquete.duracionNoches }} noches
+
+                  @if (!paquete.activo) {
+                    — INACTIVO
+                  }
+                </mat-option>
+              }
+            </mat-select>
+
+            @if (form.controls.paqueteId.hasError('min')) {
+              <mat-error>Selecciona un paquete.</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- TOUR OPCIONAL -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Tour relacionado (opcional)</mat-label>
+
+            <mat-select formControlName="tourId">
+              <mat-option [value]="0">Sin tour asociado</mat-option>
+
+              @for (tour of toursDelPaquete(); track tour.id) {
+                <mat-option [value]="tour.id">
+                  {{ tour.nombre }} — {{ tour.destinoNombre }}
+                </mat-option>
+              }
+            </mat-select>
+
+            <mat-hint>
+              Solo aparecen los tours pertenecientes al paquete.
+            </mat-hint>
+          </mat-form-field>
+
+          <!-- DÍA -->
+          <mat-form-field appearance="outline">
+            <mat-label>Día</mat-label>
+
+            <input
+              matInput
+              type="number"
+              min="1"
+              [max]="duracionPaquete() ?? 999"
+              formControlName="dia">
+
+            @if (duracionPaquete()) {
+              <mat-hint>
+                Máximo: {{ duracionPaquete() }} días
+              </mat-hint>
+            }
+          </mat-form-field>
+
+          <!-- ORDEN -->
+          <mat-form-field appearance="outline">
+            <mat-label>Orden</mat-label>
+
+            <input
+              matInput
+              type="number"
+              min="1"
+              formControlName="orden">
+
+            <mat-hint>
+              Posición de la actividad dentro del día.
+            </mat-hint>
+          </mat-form-field>
+
+          <!-- HORA -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Hora de inicio</mat-label>
+
+            <input
+              matInput
+              type="time"
+              formControlName="horaInicio">
+
+            <mat-hint>Opcional</mat-hint>
+          </mat-form-field>
+
+          <!-- TÍTULO -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Título de la actividad</mat-label>
+
+            <input matInput formControlName="titulo">
+
+            @if (form.controls.titulo.hasError('required')) {
+              <mat-error>El título es obligatorio.</mat-error>
+            }
+
+            @if (form.controls.titulo.hasError('maxlength')) {
+              <mat-error>
+                El título no puede superar los 150 caracteres.
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- DESCRIPCIÓN -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Descripción</mat-label>
+
+            <textarea
+              matInput
+              rows="5"
+              formControlName="descripcion"
+              placeholder="Describe brevemente qué se realizará durante esta actividad...">
+            </textarea>
+          </mat-form-field>
+
+          <!-- INFORMACIÓN -->
+          <div class="information full">
+            <div class="information-icon">i</div>
+
+            <div class="information-content">
+              <strong>Organización del itinerario</strong>
+              <p>
+                El día debe encontrarse dentro de la duración del paquete.
+                Además, no pueden existir dos actividades con el mismo día y orden.
+              </p>
+            </div>
+          </div>
+
+          <!-- RESUMEN DEL PAQUETE -->
+          @if (paqueteSeleccionado()) {
+            <div class="package-summary full">
+              <div class="summary-heading">
+                <span class="summary-indicator"></span>
+                <strong>Resumen del paquete seleccionado</strong>
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span>PAQUETE</span>
+                  <strong>{{ paqueteSeleccionado()?.nombre }}</strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>DURACIÓN</span>
+                  <strong>
+                    {{ paqueteSeleccionado()?.duracionDias }} días /
+                    {{ paqueteSeleccionado()?.duracionNoches }} noches
+                  </strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>TOURS DISPONIBLES</span>
+                  <strong>{{ toursDelPaquete().length }}</strong>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- ERROR -->
+          @if (errorMessage()) {
+            <div class="error-message full">
+              <span class="error-icon">!</span>
+              <p>{{ errorMessage() }}</p>
+            </div>
+          }
+
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="form-actions">
+          <a mat-button routerLink="/admin/itinerarios" class="cancel-button">
+            Cancelar
+          </a>
+
+          <button
+            mat-flat-button
+            type="submit"
+            class="submit-button"
+            [disabled]="saving() || form.invalid">
+
+            @if (saving()) {
+              Guardando...
+            } @else if (editingId() === null) {
+              Crear actividad
+            } @else {
+              Guardar cambios
+            }
+          </button>
+        </div>
+
+      </form>
+    }
+
+  </div>
+</section>

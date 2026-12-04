@@ -1,0 +1,170 @@
+<section class="availability-form-page">
+  <div class="container">
+    <!-- NAVEGACIÓN ADMINISTRATIVA -->
+    <nav class="admin-modules">
+      <a mat-button routerLink="/admin">Dashboard</a>
+      <a mat-button routerLink="/admin/destinos">Destinos</a>
+      <a mat-button routerLink="/admin/tours">Tours</a>
+      <a mat-button routerLink="/admin/paquetes">Paquetes</a>
+      <a mat-flat-button routerLink="/admin/disponibilidades" class="active"> Disponibilidades </a>
+      <a mat-button routerLink="/admin/promociones">Promociones</a>
+      <a mat-button routerLink="/admin/itinerarios">Itinerarios</a>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="heading">
+      <div class="heading-content">
+        <span class="eyebrow">ADMINISTRACIÓN / OPERACIONES</span>
+
+        @if (editingId() === null) {
+          <h1>Nueva disponibilidad</h1>
+          <p>
+            Registra una nueva fecha disponible para
+            {{ tipo() === 'tour' ? 'un tour' : 'un paquete turístico' }}.
+          </p>
+        } @else {
+          <h1>Editar disponibilidad</h1>
+          <p>Actualiza la capacidad, los cupos y el estado de la disponibilidad.</p>
+        }
+      </div>
+
+      <a mat-button routerLink="/admin/disponibilidades" class="back-button">
+        Volver a disponibilidades
+      </a>
+    </header>
+
+    <!-- CARGA -->
+    @if (loading()) {
+      <div class="state">
+        <mat-spinner diameter="44"></mat-spinner>
+        <p>Cargando información...</p>
+      </div>
+    } @else {
+      <!-- FORMULARIO -->
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <div class="form-heading">
+          <div>
+            <span class="form-eyebrow">INFORMACIÓN GENERAL</span>
+
+            <h2>
+              {{
+                editingId() === null ? 'Datos de la disponibilidad' : 'Actualizar disponibilidad'
+              }}
+            </h2>
+
+            <p>Completa los campos necesarios para gestionar los cupos.</p>
+          </div>
+
+          <span class="required-note">* Campos obligatorios</span>
+        </div>
+
+        <div class="form-grid">
+          <!-- TOUR O PAQUETE -->
+          @if (editingId() === null) {
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>
+                {{ tipo() === 'tour' ? 'Seleccionar tour' : 'Seleccionar paquete' }}
+              </mat-label>
+
+              <mat-select formControlName="recursoId">
+                @if (tipo() === 'tour') {
+                  @for (tour of toursActivos(); track tour.id) {
+                    <mat-option [value]="tour.id">
+                      {{ tour.nombre }} — {{ tour.destinoNombre }}
+                    </mat-option>
+                  }
+                } @else {
+                  @for (paquete of paquetesActivos(); track paquete.id) {
+                    <mat-option [value]="paquete.id">
+                      {{ paquete.nombre }}
+                    </mat-option>
+                  }
+                }
+              </mat-select>
+
+              <mat-hint> Solo se muestran los elementos activos. </mat-hint>
+            </mat-form-field>
+          }
+
+          <!-- FECHA -->
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de disponibilidad</mat-label>
+            <input matInput type="date" formControlName="fecha" />
+            <mat-hint>Selecciona el día de la actividad.</mat-hint>
+          </mat-form-field>
+
+          <!-- CAPACIDAD -->
+          <mat-form-field appearance="outline">
+            <mat-label>Capacidad total</mat-label>
+            <input matInput type="number" min="1" formControlName="capacidadTotal" />
+            <mat-hint>Número máximo de participantes.</mat-hint>
+          </mat-form-field>
+
+          <!-- CAMPOS DE EDICIÓN -->
+          @if (editingId() !== null) {
+            <mat-form-field appearance="outline">
+              <mat-label>Cupos disponibles</mat-label>
+              <input matInput type="number" min="0" formControlName="cuposDisponibles" />
+              <mat-hint>Cantidad de cupos aún disponibles.</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Estado de disponibilidad</mat-label>
+              <mat-select formControlName="estado">
+                @for (estado of estados; track estado) {
+                  <mat-option [value]="estado">
+                    {{ estado }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+
+          <!-- INFORMACIÓN DE CREACIÓN -->
+          @if (editingId() === null) {
+            <div class="information full">
+              <div class="information-icon">i</div>
+
+              <div class="information-content">
+                <strong>Estado inicial de la disponibilidad</strong>
+                <p>
+                  Al crear el registro, todos los cupos estarán disponibles y el estado se
+                  establecerá automáticamente como
+                  <strong>DISPONIBLE</strong>.
+                </p>
+              </div>
+            </div>
+          }
+
+          <!-- ERROR -->
+          @if (errorMessage()) {
+            <div class="error-message full">
+              <span class="error-icon">!</span>
+              <p>{{ errorMessage() }}</p>
+            </div>
+          }
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="form-actions">
+          <a mat-button routerLink="/admin/disponibilidades" class="cancel-button"> Cancelar </a>
+
+          <button
+            mat-flat-button
+            type="submit"
+            class="submit-button"
+            [disabled]="saving() || form.invalid"
+          >
+            @if (saving()) {
+              Guardando...
+            } @else if (editingId() === null) {
+              Crear disponibilidad
+            } @else {
+              Guardar cambios
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

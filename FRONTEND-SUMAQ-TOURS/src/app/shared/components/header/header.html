@@ -1,39 +1,130 @@
-<header class="site-header">
+<header
+  class="site-header"
+  [class.header-home]="isHome"
+  [class.header-glass]="isAuthPage"
+  [class.header-scrolled]="isScrolled"
+  [class.header-inner]="!isHome && !isAuthPage"
+  [class.menu-open]="menuAbierto"
+>
+  <div class="header-container">
+    <!-- LOGO DINÁMICO -->
+    <a routerLink="/" class="brand" (click)="cerrarMenu()">
+      @if ((isHome && !isScrolled) || isAuthPage) {
+        <img src="/images/logo-sumaq-tours.png" alt="Sumaq Tours" class="brand-logo" />
+      } @else {
+        <img src="/images/home/branding/sumaq-logo.png" alt="Sumaq Tours" class="brand-logo" />
+      }
+    </a>
 
-    <div class="header-container">
-
-        <a routerLink="/" class="brand" aria-label="Sumaq Tours - Inicio">
-            SUMAQ <span>TOURS</span>
+    <!-- NAVEGACIÓN Y AUTENTICACIÓN -->
+    <div class="header-menu">
+      <!-- NAVEGACIÓN -->
+      <nav class="navigation">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="cerrarMenu()"
+        >
+          Inicio
         </a>
 
-        <nav class="navigation" aria-label="Navegación principal">
+        <a routerLink="/destinos" routerLinkActive="active" (click)="cerrarMenu()"> Destinos </a>
 
-            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-                Inicio
+        <a routerLink="/tours" routerLinkActive="active" (click)="cerrarMenu()"> Tours </a>
+
+        <a routerLink="/paquetes" routerLinkActive="active" (click)="cerrarMenu()"> Paquetes </a>
+
+        <a routerLink="/promociones" routerLinkActive="active" (click)="cerrarMenu()">
+          Promociones
+        </a>
+
+        <a routerLink="/nosotros" routerLinkActive="active" (click)="cerrarMenu()"> Nosotros </a>
+
+        <a routerLink="/contacto" routerLinkActive="active" (click)="cerrarMenu()"> Contacto </a>
+
+
+      </nav>
+
+      <!-- AUTENTICACIÓN -->
+      
+<div class="auth-actions">
+  @if (!isAuthenticated()) {
+    <a mat-button routerLink="/login" class="login-button" (click)="cerrarMenu()">
+      Iniciar sesión
+    </a>
+
+    <a mat-flat-button routerLink="/registro" class="register-button" (click)="cerrarMenu()">
+      Crear cuenta
+    </a>
+  } @else {
+    <div class="profile-dropdown">
+      
+<button
+  type="button"
+  class="profile-trigger"
+  [class.active]="perfilMenuAbierto"
+  [attr.aria-expanded]="perfilMenuAbierto"
+  (click)="togglePerfilMenu()"
+>
+  <span class="profile-icon">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="3.5"></circle>
+      <path d="M5 20c0-3.8 2.8-6 7-6s7 2.2 7 6"></path>
+    </svg>
+  </span>
+
+  <span class="profile-name">{{ getUserLabel() }}</span>
+
+  <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m7 10 5 5 5-5"></path>
+  </svg>
+</button>
+
+
+      @if (perfilMenuAbierto) {
+        <div class="profile-menu">
+          @if (getRole() === 'ROLE_CLIENTE') {
+            <a routerLink="/mi-cuenta" (click)="cerrarPerfilMenu()">
+              Mi cuenta
             </a>
+          }
 
-            <a routerLink="/nosotros" routerLinkActive="active">
-                Nosotros
+          @if (getRole() === 'ROLE_ADMIN') {
+            <a routerLink="/admin" (click)="cerrarPerfilMenu()">
+              Panel de administración
             </a>
+          }
 
-            <a routerLink="/contacto" routerLinkActive="active">
-                Contacto
+          @if (getRole() === 'ROLE_ASESOR') {
+            <a routerLink="/asesor" (click)="cerrarPerfilMenu()">
+              Panel de asesor
             </a>
+          }
 
-        </nav>
-
-        <div class="auth-actions">
-
-            <a mat-button routerLink="/login">
-                Ingresar
-            </a>
-
-            <a mat-flat-button routerLink="/registro">
-                Registrarse
-            </a>
-
+          <button type="button" class="profile-logout" (click)="logout()">
+            Cerrar sesión
+          </button>
         </div>
+      }
+    </div>
+  }
+</div>
 
     </div>
 
+    <!-- BOTÓN HAMBURGUESA -->
+    <button
+      type="button"
+      class="menu-toggle"
+      [class.active]="menuAbierto"
+      [attr.aria-expanded]="menuAbierto"
+      [attr.aria-label]="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
 </header>
